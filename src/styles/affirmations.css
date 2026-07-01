@@ -1,0 +1,151 @@
+.affirmation-page {
+  min-height: 100vh;
+  padding: 75px 20px 55px;
+  text-align: center;
+  color: white;
+}
+
+.affirmation-back-btn {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.affirmation-back-btn:hover {
+  opacity: 0.75;
+}
+
+.affirmation-header {
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.affirmation-header h1 {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  text-shadow: 0 0 25px rgba(190, 150, 255, 0.55);
+}
+
+.affirmation-header p {
+  opacity: 0.75;
+  line-height: 1.7;
+}
+
+.affirmation-card {
+  width: calc(100% - 20px);
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 42px 34px;
+  border-radius: 32px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.07)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  animation: affirmationCardIn 0.45s ease;
+}
+
+.affirmation-emoji {
+  font-size: 4.4rem;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 22px rgba(255, 180, 220, 0.3));
+}
+
+.affirmation-category {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding: 8px 16px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1e9ff;
+
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+}
+
+.affirmation-card h2 {
+  font-size: 1.55rem;
+  line-height: 1.55;
+  margin-bottom: 30px;
+}
+
+.affirmation-card button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+
+  background: white;
+  color: #2c2340;
+
+  font-weight: 800;
+  transition: 0.25s;
+}
+
+.affirmation-card button:hover {
+  transform: translateY(-3px);
+}
+
+.affirmation-mini-row {
+  max-width: 600px;
+  margin: 35px auto 0;
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.affirmation-mini-row span {
+  padding: 12px 18px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+
+  opacity: 0.8;
+}
+
+.affirmation-footer {
+  margin-top: 45px;
+  opacity: 0.6;
+  font-style: italic;
+}
+
+@keyframes affirmationCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .affirmation-header h1 {
+    font-size: 2.35rem;
+  }
+
+  .affirmation-card h2 {
+    font-size: 1.3rem;
+  }
+}

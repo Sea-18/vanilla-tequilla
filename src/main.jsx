@@ -22,12 +22,15 @@ import "./styles/petals.css";
 import "./styles/cursor.css";
 import "./styles/rain.css";
 import "./styles/fog.css";
-import { WeatherProvider } from "./context/WeatherContext";
 import "./styles/weather.css";
-import "./styles/snow.css";
-import "./styles/memoryWall.css";
+import "./styles/memorywall.css";
 import "./styles/voicemails.css";
+import "./styles/cat.css";
+import "./styles/breathing.css";
+import "./styles/affirmations.css";
+import "./styles/secretMessage.css";
 
+import { WeatherProvider } from "./context/WeatherContext";
 import App from "./App";
 
 createRoot(document.getElementById("root")).render(

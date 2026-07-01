@@ -6,6 +6,10 @@ import Wheel from "./pages/Wheel";
 import Tulips from "./pages/Tulips";
 import MemoryWall from "./pages/MemoryWall";
 import Voicemails from "./pages/Voicemails";
+import Cat from "./pages/Cat";
+import Breathing from "./pages/Breathing";
+import Affirmations from "./pages/Affirmations";
+import SecretMessage from "./pages/SecretMessage";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -43,6 +47,10 @@ function App() {
         <Route path="/tulips" element={<Tulips />} />
         <Route path="/memories" element={<MemoryWall />} />
         <Route path="/voicemails" element={<Voicemails />} />
+        <Route path="/cat" element={<Cat />} />
+        <Route path="/breathing" element={<Breathing />} />
+        <Route path="/affirmations" element={<Affirmations />} />
+        <Route path="/secret" element={<SecretMessage />} />
       </Routes>
     </>
   );

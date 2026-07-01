@@ -202,13 +202,28 @@ musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
               <h2>Voicemails</h2>
               <p>Tiny voice-note style comfort messages.</p>
             </Link>
+            <Link className="menu-card" to="/breathing">
+              ☁️
+              <h2>Breathe With Me</h2>
+              <p>A tiny breathing reset for loud moments.</p>
+            </Link>
+            <Link className="menu-card" to="/affirmations">
+              🌸
+              <h2>Daily Affirmations</h2>
+              <p>Soft reminders for difficult moments.</p>
+            </Link>
+            <Link className="menu-card" to="/secret">
+              💌
+              <h2>Secret Message</h2>
+              <p>Open one tiny hidden reminder.</p>
+            </Link>
 
-            <div className="menu-card disabled">
+            <Link className="menu-card" to="/cat">
               🐈
               <h2>Emergency Cat</h2>
-              <p>Coming Soon</p>
+              <p>Cat therapy for dramatic brain moments.</p>
+            </Link>
             </div>
-          </div>
         </>
       )}
 
