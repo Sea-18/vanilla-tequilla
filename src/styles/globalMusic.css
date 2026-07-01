@@ -1,0 +1,88 @@
+.global-music-btn {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 40;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 13px 18px;
+  border-radius: 999px;
+
+  text-decoration: none;
+  color: white;
+  font-weight: 800;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.08)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.3),
+    0 0 28px rgba(180, 120, 255, 0.18);
+
+  transition: 0.25s ease;
+}
+
+.global-music-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0.1)
+  );
+}
+
+@media (max-width: 600px) {
+  .global-music-btn {
+    right: 18px;
+    bottom: 18px;
+    padding: 12px 14px;
+  }
+
+  .global-music-btn span {
+    display: none;
+  }
+}
+/* ==========================
+   GLOBAL MUSIC FINAL TOUCH
+========================== */
+
+.global-music-btn {
+  animation: globalMusicIn 0.45s ease both;
+}
+
+.global-music-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: rgba(190, 130, 255, 0.16);
+  filter: blur(14px);
+  z-index: -1;
+  opacity: 0;
+  transition: 0.25s;
+}
+
+.global-music-btn:hover::after {
+  opacity: 1;
+}
+
+@keyframes globalMusicIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

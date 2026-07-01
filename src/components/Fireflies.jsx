@@ -1,5 +1,16 @@
 import { useWeather } from "../context/WeatherContext";
 
+const fireflies = Array.from({ length: 34 }, (_, index) => {
+  return {
+    id: index,
+    left: (index * 29) % 100,
+    top: 18 + ((index * 17) % 72),
+    delay: (index % 9) * 0.55,
+    duration: 6 + (index % 6),
+    size: index % 4 === 0 ? "big" : "small",
+  };
+});
+
 export default function Fireflies() {
   const { weather } = useWeather();
 
@@ -7,15 +18,15 @@ export default function Fireflies() {
 
   return (
     <div className="fireflies">
-      {Array.from({ length: 30 }).map((_, i) => (
+      {fireflies.map((firefly) => (
         <span
-          key={i}
-          className="firefly"
+          key={firefly.id}
+          className={`firefly ${firefly.size}`}
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 6}s`,
-            animationDuration: `${5 + Math.random() * 5}s`,
+            left: `${firefly.left}%`,
+            top: `${firefly.top}%`,
+            animationDelay: `${firefly.delay}s`,
+            animationDuration: `${firefly.duration}s`,
           }}
         />
       ))}

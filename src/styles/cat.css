@@ -36,32 +36,56 @@
 }
 
 .cat-card {
+  position: relative;
   width: calc(100% - 20px);
-  max-width: 480px;
+  max-width: 500px;
   margin: 0 auto;
-  padding: 34px 30px;
-  border-radius: 30px;
+  padding: 38px 30px 34px;
+  border-radius: 34px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.17),
-    rgba(255, 255, 255, 0.07)
-  );
+  background:
+    radial-gradient(circle at top, rgba(255, 210, 160, 0.16), transparent 36%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.07)
+    );
 
   border: 1px solid rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(18px);
 
   box-shadow:
-    0 22px 60px rgba(0, 0, 0, 0.35),
+    0 24px 70px rgba(0, 0, 0, 0.36),
+    0 0 36px rgba(255, 190, 130, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 
   animation: catCardIn 0.45s ease;
 }
 
+.cat-card::before,
+.cat-card::after {
+  content: "🐾";
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.35;
+}
+
+.cat-card::before {
+  left: 24px;
+  top: 22px;
+  transform: rotate(-18deg);
+}
+
+.cat-card::after {
+  right: 24px;
+  bottom: 22px;
+  transform: rotate(18deg);
+}
+
 .cat-face {
-  font-size: 5rem;
+  font-size: 5.2rem;
   margin-bottom: 8px;
-  filter: drop-shadow(0 0 22px rgba(255, 210, 140, 0.25));
+  filter: drop-shadow(0 0 24px rgba(255, 210, 140, 0.3));
   animation: catFloat 4s ease-in-out infinite;
 }
 
@@ -73,20 +97,20 @@
 
 .cat-card h2 {
   margin: 8px 0 16px;
-  font-size: 1.6rem;
+  font-size: 1.65rem;
 }
 
 .cat-message {
   line-height: 1.75;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .cat-action-box {
-  margin-top: 22px;
-  padding: 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 24px;
+  padding: 19px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .cat-action-box span {
@@ -117,7 +141,7 @@
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   color: #2c2340;
   background: white;
@@ -131,8 +155,8 @@
 
 .cat-mini-grid {
   width: 100%;
-  max-width: 580px;
-  margin: 35px auto 0;
+  max-width: 600px;
+  margin: 36px auto 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
@@ -143,7 +167,13 @@
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(12px);
-  opacity: 0.8;
+  opacity: 0.82;
+  transition: 0.25s;
+}
+
+.cat-mini-card:hover {
+  transform: translateY(-4px);
+  opacity: 1;
 }
 
 .cat-footer {

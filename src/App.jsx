@@ -10,6 +10,7 @@ import Cat from "./pages/Cat";
 import Breathing from "./pages/Breathing";
 import Affirmations from "./pages/Affirmations";
 import SecretMessage from "./pages/SecretMessage";
+import FinalLetter from "./pages/FinalLetter";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -21,6 +22,7 @@ import Rain from "./components/Rain";
 import Fog from "./components/Fog";
 import WeatherToggle from "./components/WeatherToggle";
 import Snow from "./components/Snow";
+import GlobalMusicButton from "./components/GlobalMusicButton";
 
 import useParallax from "./hooks/useParallax";
 
@@ -39,6 +41,7 @@ function App() {
       <Snow />
       <Fog />
       <WeatherToggle />
+      <GlobalMusicButton />
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -51,6 +54,7 @@ function App() {
         <Route path="/breathing" element={<Breathing />} />
         <Route path="/affirmations" element={<Affirmations />} />
         <Route path="/secret" element={<SecretMessage />} />
+        <Route path="/final-letter" element={<FinalLetter />} />
       </Routes>
     </>
   );

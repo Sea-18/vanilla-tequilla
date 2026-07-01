@@ -95,3 +95,58 @@ body::after{
     pointer-events:none;
 
 }
+/* ==========================
+   FINAL GLOBAL POLISH
+========================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(255, 190, 230, 0.35);
+  color: white;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 8, 24, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(220, 190, 255, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 190, 255, 0.55);
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-bottom: 95px;
+  }
+}

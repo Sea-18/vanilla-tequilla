@@ -38,22 +38,71 @@
 }
 
 .tulips-field {
+  position: relative;
   width: 100%;
-  max-width: 850px;
+  max-width: 880px;
+  padding: 34px 24px;
+  border-radius: 34px;
+
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-  gap: 28px 22px;
+  gap: 30px 22px;
   place-items: center;
+
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 150, 220, 0.13), transparent 38%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.03)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.23),
+    0 0 36px rgba(255, 150, 220, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.tulips-field::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 12px;
+  height: 55px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(120, 230, 150, 0.12),
+    transparent
+  );
+
+  filter: blur(14px);
+  pointer-events: none;
 }
 
 .tulips-flower {
+  position: relative;
+  z-index: 2;
   border: none;
   background: transparent;
-  font-size: 2.7rem;
+  font-size: 2.75rem;
   cursor: pointer;
   animation: tulipSway 4.5s ease-in-out infinite;
   transition: 0.3s;
-  filter: drop-shadow(0 0 12px rgba(255, 120, 210, 0.22));
+  filter: drop-shadow(0 0 12px rgba(255, 120, 210, 0.26));
+}
+
+.tulips-flower:nth-child(3n) {
+  font-size: 2.55rem;
+}
+
+.tulips-flower:nth-child(4n) {
+  font-size: 2.95rem;
 }
 
 .tulips-flower:hover {
@@ -172,9 +221,10 @@
   .tulips-field {
     grid-template-columns: repeat(auto-fit, minmax(55px, 1fr));
     gap: 24px 14px;
+    padding: 26px 16px;
   }
 
   .tulips-flower {
-    font-size: 2.3rem;
+    font-size: 2.35rem;
   }
 }

@@ -1,0 +1,147 @@
+.final-letter-page {
+  min-height: 100vh;
+  padding: 75px 20px 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.final-letter-back-btn {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.final-letter-back-btn:hover {
+  opacity: 0.75;
+}
+
+.final-letter-card {
+  width: calc(100% - 20px);
+  max-width: 680px;
+  padding: 44px 38px;
+  border-radius: 34px;
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.07)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.42),
+    0 0 45px rgba(180, 130, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  animation: finalLetterIn 0.5s ease;
+}
+
+.final-letter-emoji {
+  font-size: 3.8rem;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 25px rgba(255, 230, 170, 0.28));
+}
+
+.final-letter-label {
+  margin: 0 0 14px;
+  opacity: 0.65;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.final-letter-card h1 {
+  font-size: 2.4rem;
+  margin-bottom: 28px;
+  text-shadow: 0 0 24px rgba(190, 150, 255, 0.45);
+}
+
+.final-letter-text {
+  text-align: left;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.final-letter-text p {
+  line-height: 1.8;
+  opacity: 0.88;
+  margin-bottom: 18px;
+}
+
+.final-letter-text p:first-child {
+  font-weight: 800;
+  color: #fff0ff;
+}
+
+.final-letter-signature {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  color: #f0dcff;
+}
+
+.final-letter-signature span {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.final-letter-signature strong {
+  font-size: 1.08rem;
+}
+
+.final-letter-song {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 24px;
+  border-radius: 999px;
+
+  color: #2c2340;
+  background: white;
+  text-decoration: none;
+  font-weight: 800;
+
+  transition: 0.25s;
+}
+
+.final-letter-song:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes finalLetterIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .final-letter-card {
+    padding: 36px 26px;
+  }
+
+  .final-letter-card h1 {
+    font-size: 2rem;
+  }
+}

@@ -7,6 +7,8 @@ export default function Home() {
   const [selectedMood, setSelectedMood] = useState(null);
   const [envelopeOpening, setEnvelopeOpening] = useState(false);
 
+  const noWayBackUrl = "https://www.youtube.com/watch?v=3s3BVG798aU";
+
   const moods = [
     {
       emoji: "😭",
@@ -26,7 +28,7 @@ Let it out.
 After the storm comes the calm.
 
 I'm here with you. 💛`,
-musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
+      musicUrl: noWayBackUrl,
     },
     {
       emoji: "😔",
@@ -46,7 +48,7 @@ Text someone. Call someone.
 Or just sit with this for a moment.
 
 You matter. 💌`,
-musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
+      musicUrl: noWayBackUrl,
     },
     {
       emoji: "😤",
@@ -66,7 +68,7 @@ The story you're telling yourself right now is just that—a story.
 Not reality.
 
 You're okay. 🤍`,
-musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
+      musicUrl: noWayBackUrl,
     },
     {
       emoji: "🌸",
@@ -86,7 +88,7 @@ You're stronger than you realize.
 And you're never too broken to be loved.
 
 Rest now. You've earned it. 🌸`,
-musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
+      musicUrl: noWayBackUrl,
     },
     {
       emoji: "🌙",
@@ -108,7 +110,7 @@ Listen to something soft.
 Let your thoughts float away like clouds.
 
 Tomorrow is waiting. 🌙`,
-musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
+      musicUrl: noWayBackUrl,
     },
     {
       emoji: "💛",
@@ -128,7 +130,58 @@ Braver than you believe.
 More loved than you know.
 
 Don't forget that. 💛`,
-musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
+      musicUrl: noWayBackUrl,
+    },
+  ];
+
+  const features = [
+    {
+      emoji: "🎡",
+      title: "Wheel of Happiness",
+      text: "Spin for comfort activities.",
+      path: "/wheel",
+    },
+    {
+      emoji: "🌷",
+      title: "Tulip Garden",
+      text: "Pick a flower.",
+      path: "/tulips",
+    },
+    {
+      emoji: "📸",
+      title: "Memory Wall",
+      text: "Small jokes and soft reminders.",
+      path: "/memories",
+    },
+    {
+      emoji: "🎙️",
+      title: "Voicemails",
+      text: "Tiny voice-note style comfort messages.",
+      path: "/voicemails",
+    },
+    {
+      emoji: "🐈",
+      title: "Emergency Cat",
+      text: "Cat therapy for dramatic brain moments.",
+      path: "/cat",
+    },
+    {
+      emoji: "☁️",
+      title: "Breathe With Me",
+      text: "A tiny breathing reset for loud moments.",
+      path: "/breathing",
+    },
+    {
+      emoji: "🌸",
+      title: "Daily Affirmations",
+      text: "Soft reminders for difficult moments.",
+      path: "/affirmations",
+    },
+    {
+      emoji: "💌",
+      title: "Secret Message",
+      text: "Open one tiny hidden reminder.",
+      path: "/secret",
     },
   ];
 
@@ -162,69 +215,59 @@ musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
       {opened && <div className="letter-focus-overlay"></div>}
 
       {!opened && (
-        <>
+        <div className="home-content">
           <h1 className="title">🌙 Vanilla Tequila</h1>
 
           <p className="subtitle">
             A tiny corner of the internet made just for you.
           </p>
 
-          <div className="menu">
-            {moods.map((mood, index) => (
-              <div
-                key={index}
-                className="mood-card"
-                onClick={() => handleMoodClick(mood)}
-              >
-                <div className="mood-emoji">{mood.emoji}</div>
-                <div className="mood-name">Open when {mood.name}</div>
-              </div>
-            ))}
-
-            <Link className="menu-card" to="/wheel">
-              🎡
-              <h2>Wheel of Happiness</h2>
-              <p>Spin for comfort activities</p>
-            </Link>
-
-            <Link className="menu-card" to="/tulips">
-              🌷
-              <h2>Tulip Garden</h2>
-              <p>Pick a flower.</p>
-            </Link>
-            <Link className="menu-card" to="/memories">
-              📸
-              <h2>Memory Wall</h2>
-              <p>Small jokes and soft reminders.</p>
-            </Link>
-            <Link className="menu-card" to="/voicemails">
-              🎙️
-              <h2>Voicemails</h2>
-              <p>Tiny voice-note style comfort messages.</p>
-            </Link>
-            <Link className="menu-card" to="/breathing">
-              ☁️
-              <h2>Breathe With Me</h2>
-              <p>A tiny breathing reset for loud moments.</p>
-            </Link>
-            <Link className="menu-card" to="/affirmations">
-              🌸
-              <h2>Daily Affirmations</h2>
-              <p>Soft reminders for difficult moments.</p>
-            </Link>
-            <Link className="menu-card" to="/secret">
-              💌
-              <h2>Secret Message</h2>
-              <p>Open one tiny hidden reminder.</p>
-            </Link>
-
-            <Link className="menu-card" to="/cat">
-              🐈
-              <h2>Emergency Cat</h2>
-              <p>Cat therapy for dramatic brain moments.</p>
-            </Link>
+          <section className="home-section">
+            <div className="section-heading">
+              <span>💌</span>
+              <h2>Open When...</h2>
+              <p>Letters for moments that feel a little too heavy.</p>
             </div>
-        </>
+
+            <div className="mood-grid">
+              {moods.map((mood, index) => (
+                <button
+                  key={index}
+                  className="mood-card"
+                  onClick={() => handleMoodClick(mood)}
+                >
+                  <div className="mood-emoji">{mood.emoji}</div>
+                  <div className="mood-name">Open when {mood.name}</div>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="home-section">
+            <div className="section-heading">
+              <span>✨</span>
+              <h2>Little Comfort Corners</h2>
+              <p>Small pages for smiles, calm, and tiny emotional resets.</p>
+            </div>
+
+            <div className="feature-grid">
+              {features.map((feature, index) => (
+                <Link key={index} className="menu-card" to={feature.path}>
+                  {feature.emoji}
+                  <h2>{feature.title}</h2>
+                  <p>{feature.text}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <p className="home-footer-note">
+            made with care by just a hehehehehe guy
+            <Link className="home-footer-secret-link" to="/final-letter">
+              🕯️
+            </Link>
+          </p>
+        </div>
       )}
 
       {opened && selectedMood && (
@@ -250,7 +293,7 @@ musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
 
               <div className="letter-signature">
                 <span>with care,</span>
-                <strong>Just a hehehehehehe guy</strong>
+                <strong>just a hehehehehe guy</strong>
               </div>
             </div>
           </div>

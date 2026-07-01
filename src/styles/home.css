@@ -340,3 +340,177 @@ font-size:.9rem;
   position: relative;
   z-index: 2;
 }
+/* ==========================
+   HOMEPAGE FINAL POLISH
+========================== */
+
+.home-content {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.home-section {
+  width: 100%;
+  margin-top: 55px;
+}
+
+.section-heading {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.section-heading span {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.section-heading h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  opacity: 0.68;
+  line-height: 1.6;
+}
+
+.mood-grid,
+.feature-grid {
+  width: 100%;
+  display: grid;
+  gap: 22px;
+}
+
+.mood-grid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.feature-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.mood-grid .mood-card {
+  width: 100%;
+  min-height: 150px;
+  border: none;
+}
+
+.feature-grid .menu-card {
+  min-height: 170px;
+}
+
+@media (max-width: 700px) {
+  .home-section {
+    margin-top: 42px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.5rem;
+  }
+}
+/* ==========================
+   HOMEPAGE TITLE ALIGN FIX
+========================== */
+
+.home-content .title {
+  width: 100%;
+  display: block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-content .subtitle {
+  width: 100%;
+  max-width: 650px;
+  display: block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* ==========================
+   SMALL BEAUTY TOUCHES
+========================== */
+
+.home-section {
+  position: relative;
+}
+
+.home-section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  width: 120px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+}
+
+.home-footer-note {
+  margin: 55px auto 10px;
+  opacity: 0.55;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: center;
+}
+/* ==========================
+   HOMEPAGE HIDDEN FINAL LETTER LINK
+========================== */
+
+.home-footer-note {
+  display: block;
+}
+
+.home-footer-secret-link {
+  margin-left: 6px;
+  color: inherit;
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.home-footer-secret-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+/* ==========================
+   FINAL HOMEPAGE CARD POLISH
+========================== */
+
+.mood-card,
+.menu-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-card::before,
+.menu-card::before {
+  content: "";
+  position: absolute;
+  left: -80%;
+  top: 0;
+  width: 45%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  transition: 0.65s;
+}
+
+.mood-card:hover::before,
+.menu-card:hover::before {
+  left: 130%;
+}
