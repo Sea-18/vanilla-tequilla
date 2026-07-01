@@ -1,0 +1,259 @@
+.voicemail-page {
+  min-height: 100vh;
+  padding: 75px 20px 55px;
+  text-align: center;
+  color: white;
+}
+
+.voicemail-back-btn {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.voicemail-back-btn:hover {
+  opacity: 0.75;
+}
+
+.voicemail-header {
+  max-width: 680px;
+  margin: 0 auto 50px;
+}
+
+.voicemail-header h1 {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  text-shadow: 0 0 25px rgba(190, 150, 255, 0.55);
+}
+
+.voicemail-header p {
+  opacity: 0.75;
+  line-height: 1.7;
+}
+
+.voicemail-list {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+}
+
+.voicemail-card {
+  width: 100%;
+  padding: 20px 22px;
+  border: none;
+  border-radius: 24px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.06)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  animation: voicemailIn 0.5s ease both;
+  transition: 0.25s ease;
+}
+
+.voicemail-card:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.08)
+  );
+}
+
+.voicemail-emoji {
+  font-size: 2rem;
+}
+
+.voicemail-info h2 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.voicemail-info p {
+  font-size: 0.9rem;
+  opacity: 0.65;
+}
+
+.voicemail-duration {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.voicemail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 18, 0.48);
+  backdrop-filter: blur(4px);
+  z-index: 900;
+}
+
+.voicemail-player {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: calc(100% - 40px);
+  max-width: 430px;
+  transform: translate(-50%, -50%);
+
+  padding: 34px;
+  border-radius: 26px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.09)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(190, 130, 255, 0.18);
+
+  z-index: 1000;
+  animation: voicemailPlayerIn 0.32s ease;
+}
+
+.voicemail-player-emoji {
+  font-size: 2.6rem;
+}
+
+.voicemail-playing {
+  margin: 10px 0 6px;
+  opacity: 0.65;
+  font-size: 0.9rem;
+}
+
+.voicemail-player h2 {
+  font-size: 1.35rem;
+  margin-bottom: 20px;
+}
+
+.voicemail-wave {
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.voicemail-wave span {
+  width: 7px;
+  height: 18px;
+  border-radius: 999px;
+  background: white;
+  opacity: 0.8;
+  animation: voicemailWave 1s ease-in-out infinite;
+}
+
+.voicemail-wave span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.voicemail-wave span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.voicemail-wave span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.voicemail-wave span:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.voicemail-message {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.voicemail-player button {
+  margin-top: 18px;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  background: white;
+  color: #2c2340;
+}
+
+.voicemail-footer {
+  margin-top: 50px;
+  opacity: 0.6;
+  font-style: italic;
+}
+
+@keyframes voicemailWave {
+  0%,
+  100% {
+    height: 16px;
+  }
+
+  50% {
+    height: 42px;
+  }
+}
+
+@keyframes voicemailIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes voicemailPlayerIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .voicemail-header h1 {
+    font-size: 2.35rem;
+  }
+
+  .voicemail-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .voicemail-duration {
+    display: none;
+  }
+}

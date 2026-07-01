@@ -25,6 +25,8 @@ import "./styles/fog.css";
 import { WeatherProvider } from "./context/WeatherContext";
 import "./styles/weather.css";
 import "./styles/snow.css";
+import "./styles/memoryWall.css";
+import "./styles/voicemails.css";
 
 import App from "./App";
 

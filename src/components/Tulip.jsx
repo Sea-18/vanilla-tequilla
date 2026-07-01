@@ -1,20 +1,63 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-export default function Tulip({ message }) {
-  const [open, setOpen] = useState(false);
+import Butterflies from "../components/Butterflies";
+import tulips from "../data/tulips";
+
+export default function Tulips() {
+  const [selectedMessage, setSelectedMessage] = useState(null);
 
   return (
-    <div
-      className={`tulip ${open ? "bloom" : ""}`}
-      onClick={() => setOpen(!open)}
-    >
-      <div className="flower">🌷</div>
+    <main className="tulips-page">
+      <Link to="/" className="tulips-back-btn">
+        ← Back
+      </Link>
 
-      {open && (
-        <div className="tulip-note">
-          {message}
-        </div>
+      <section className="tulips-header">
+        <h1>🌷 Tulip Garden</h1>
+
+        <p>
+          Pick a flower. Every tulip is keeping a tiny piece of kindness.
+        </p>
+      </section>
+
+      <Butterflies />
+
+      <section className="tulips-field">
+        {tulips.map((message, index) => (
+          <button
+            key={index}
+            className="tulips-flower"
+            onClick={() => setSelectedMessage(message)}
+            style={{ animationDelay: `${index * 0.08}s` }}
+          >
+            🌷
+          </button>
+        ))}
+      </section>
+
+      {selectedMessage && (
+        <>
+          <div
+            className="tulips-overlay"
+            onClick={() => setSelectedMessage(null)}
+          ></div>
+
+          <div className="tulips-message">
+            <span className="tulips-message-flower">🌷</span>
+
+            <p>{selectedMessage}</p>
+
+            <button onClick={() => setSelectedMessage(null)}>
+              Close
+            </button>
+          </div>
+        </>
       )}
-    </div>
+
+      <p className="tulips-quote">
+        "Some flowers bloom quietly... just like healing."
+      </p>
+    </main>
   );
 }

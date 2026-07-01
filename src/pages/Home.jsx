@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTypeEffect } from "../useTypeEffect";
-import { useAudio } from "../useAudio";
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
@@ -27,7 +26,7 @@ Let it out.
 After the storm comes the calm.
 
 I'm here with you. 💛`,
-      musicUrl: "", // ADD YOUR MUSIC URL HERE
+musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
     },
     {
       emoji: "😔",
@@ -47,7 +46,7 @@ Text someone. Call someone.
 Or just sit with this for a moment.
 
 You matter. 💌`,
-      musicUrl: "", // ADD YOUR MUSIC URL HERE
+musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
     },
     {
       emoji: "😤",
@@ -67,7 +66,7 @@ The story you're telling yourself right now is just that—a story.
 Not reality.
 
 You're okay. 🤍`,
-      musicUrl: "", // ADD YOUR MUSIC URL HERE
+musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
     },
     {
       emoji: "🌸",
@@ -87,7 +86,7 @@ You're stronger than you realize.
 And you're never too broken to be loved.
 
 Rest now. You've earned it. 🌸`,
-      musicUrl: "", // ADD YOUR MUSIC URL HERE
+musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
     },
     {
       emoji: "🌙",
@@ -109,7 +108,7 @@ Listen to something soft.
 Let your thoughts float away like clouds.
 
 Tomorrow is waiting. 🌙`,
-      musicUrl: "", // ADD YOUR MUSIC URL HERE
+musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
     },
     {
       emoji: "💛",
@@ -129,14 +128,9 @@ Braver than you believe.
 More loved than you know.
 
 Don't forget that. 💛`,
-      musicUrl: "", // ADD YOUR MUSIC URL HERE
+musicUrl: "https://www.youtube.com/watch?v=3s3BVG798aU",
     },
   ];
-
-  const { isPlaying, toggleMusic } = useAudio(
-    selectedMood?.musicUrl || "",
-    envelopeOpening
-  );
 
   const typedLetter = useTypeEffect(
     selectedMood?.letter || "",
@@ -147,12 +141,14 @@ Don't forget that. 💛`,
   const handleMoodClick = (mood) => {
     setSelectedMood(mood);
     setEnvelopeOpening(false);
+
     setTimeout(() => {
       setOpened(true);
+
       setTimeout(() => {
         setEnvelopeOpening(true);
       }, 400);
-    }, 300);
+    }, 250);
   };
 
   const handleClose = () => {
@@ -162,75 +158,104 @@ Don't forget that. 💛`,
   };
 
   return (
-    <main className="home">
-      <h1 className="title">🌙 Vanilla Tequila</h1>
+    <main className={`home ${opened ? "letter-mode" : ""}`}>
+      {opened && <div className="letter-focus-overlay"></div>}
 
-      <p className="subtitle">
-        A tiny corner of the internet made just for you.
-      </p>
+      {!opened && (
+        <>
+          <h1 className="title">🌙 Vanilla Tequila</h1>
 
-      {!opened ? (
-        <div className="menu">
-          {moods.map((mood, index) => (
-            <div
-              key={index}
-              className="mood-card"
-              onClick={() => handleMoodClick(mood)}
-            >
-              <div className="mood-emoji">{mood.emoji}</div>
-              <div className="mood-name">Open when {mood.name}</div>
+          <p className="subtitle">
+            A tiny corner of the internet made just for you.
+          </p>
+
+          <div className="menu">
+            {moods.map((mood, index) => (
+              <div
+                key={index}
+                className="mood-card"
+                onClick={() => handleMoodClick(mood)}
+              >
+                <div className="mood-emoji">{mood.emoji}</div>
+                <div className="mood-name">Open when {mood.name}</div>
+              </div>
+            ))}
+
+            <Link className="menu-card" to="/wheel">
+              🎡
+              <h2>Wheel of Happiness</h2>
+              <p>Spin for comfort activities</p>
+            </Link>
+
+            <Link className="menu-card" to="/tulips">
+              🌷
+              <h2>Tulip Garden</h2>
+              <p>Pick a flower.</p>
+            </Link>
+            <Link className="menu-card" to="/memories">
+              📸
+              <h2>Memory Wall</h2>
+              <p>Small jokes and soft reminders.</p>
+            </Link>
+            <Link className="menu-card" to="/voicemails">
+              🎙️
+              <h2>Voicemails</h2>
+              <p>Tiny voice-note style comfort messages.</p>
+            </Link>
+
+            <div className="menu-card disabled">
+              🐈
+              <h2>Emergency Cat</h2>
+              <p>Coming Soon</p>
             </div>
-          ))}
-
-          <Link className="menu-card" to="/wheel">
-            🎡
-            <h2>Wheel of Happiness</h2>
-            <p>Spin for comfort activities</p>
-          </Link>
-          <Link className="menu-card" to="/tulips">
-           🌷
-           <h2>Tulip Garden</h2>
-           <p>Pick a flower.</p>
-          </Link>
-          <div className="menu-card disabled">
-            🐈
-            <h2>Emergency Cat</h2>
-            <p>Coming Soon</p>
           </div>
-        </div>
-      ) : selectedMood ? (
+        </>
+      )}
+
+      {opened && selectedMood && (
         <div className="envelope-container">
+          <div className="opened-mood-label">
+            <span>{selectedMood.emoji}</span>
+            <p>Open when {selectedMood.name}</p>
+          </div>
+
           <div className={`envelope ${envelopeOpening ? "opening" : ""}`}>
-            {/* ENVELOPE FLAP */}
             <div className="envelope-flap"></div>
 
-            {/* ENVELOPE BODY */}
             <div className="envelope-body"></div>
 
-            {/* LETTER CONTENT */}
-            <div className={`letter-content ${envelopeOpening ? "slide-out" : ""}`}>
+            <div
+              className={`letter-content ${
+                envelopeOpening ? "slide-out" : ""
+              }`}
+            >
               {typedLetter.split("\n").map((line, index) => (
                 <p key={index}>{line}</p>
               ))}
+
+              <div className="letter-signature">
+                <span>with care,</span>
+                <strong>Just a hehehehehehe guy</strong>
+              </div>
             </div>
           </div>
 
-          {/* MUSIC TOGGLE BUTTON */}
-          {envelopeOpening && (
-            <button 
-              className={`music-btn ${isPlaying ? "playing" : ""}`}
-              onClick={toggleMusic}
-              title="Add your own music"
+          {envelopeOpening && selectedMood.musicUrl && (
+            <a
+              className="music-btn"
+              href={selectedMood.musicUrl}
+              target="_blank"
+              rel="noreferrer"
             >
               🎵
-            </button>
+            </a>
           )}
 
           <button className="close-btn" onClick={handleClose}>
             ← back to moods
           </button>
         </div>
-      ) : null}
+      )}
     </main>
   );
 }

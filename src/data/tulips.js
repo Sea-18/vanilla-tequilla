@@ -1,34 +1,24 @@
 const tulips = [
-  {
-    id: 1,
-    message:
-      "You're doing better than you think.\nTake one more step today. 🌷",
-  },
-  {
-    id: 2,
-    message:
-      "Someone is smiling because you exist.\nDon't forget that. 💛",
-  },
-  {
-    id: 3,
-    message:
-      "Slow down.\nThe moon isn't rushing either. 🌙",
-  },
-  {
-    id: 4,
-    message:
-      "One day you'll miss this version of yourself.\nBe kind to them.",
-  },
-  {
-    id: 5,
-    message:
-      "Everything doesn't have to be figured out tonight. ✨",
-  },
-  {
-    id: 6,
-    message:
-      "Drink some water.\nFuture you will be thankful. ☕",
-  },
+  "You're doing better than you think 🌷",
+  "Rest is productive too 🌙",
+  "Cloudy days end ☁️",
+  "You deserve kindness 💛",
+  "Drink some water 🌊",
+  "You are loved 🌸",
+  "Take a deep breath 🌷",
+  "Your pace is enough 🌿",
+  "Small steps matter 🌙",
+  "The moon is proud of you 🌕",
+  "Be gentle with yourself 🤍",
+  "Healing is not linear 🌸",
+  "Flowers bloom in their own time 🌷",
+  "You don't have to rush 🌙",
+  "You're stronger than today made you feel 💛",
+  "The stars are still shining ✨",
+  "You deserve rest 🌸",
+  "One step at a time 🌷",
+  "You matter more than you know 🤍",
+  "The world is better with you in it 🌕"
 ];
 
 export default tulips;

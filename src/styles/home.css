@@ -298,3 +298,45 @@ font-size:.9rem;
 }
 
 }
+/* ==========================
+   OPEN LETTER FOCUS MODE
+========================== */
+
+.home.letter-mode {
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.letter-focus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 18, 0.45);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.opened-mood-label {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: fadeInUp 0.5s ease;
+}
+
+.opened-mood-label span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.opened-mood-label p {
+  margin: 0;
+  color: #e6defa;
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+.envelope-container {
+  position: relative;
+  z-index: 2;
+}
