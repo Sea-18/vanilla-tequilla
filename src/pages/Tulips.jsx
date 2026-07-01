@@ -1,41 +1,66 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import Tulip from "../components/Tulip";
 import Butterflies from "../components/Butterflies";
-import Sparkles from "../components/Sparkles";
-
 import tulips from "../data/tulips";
 
 export default function Tulips() {
-  return (
-    <main className="tulip-page">
+  const [selectedMessage, setSelectedMessage] = useState(null);
 
-      <Butterflies />
-        <Sparkles />
-        
-      <Link to="/" className="back-link">
+  return (
+    <main className="tulips-page">
+      <Link to="/" className="tulips-back-btn">
         ← Back
       </Link>
 
-      <h1 className="garden-title">
-        🌷 Tulip Garden
-      </h1>
+      <section className="tulips-header">
+        <h1>🌷 Tulip Garden</h1>
+        <p>
+          Pick a flower. Every tulip is keeping a tiny piece of kindness.
+        </p>
+      </section>
 
-      <p className="garden-subtitle">
-        Pick a flower.
+      <Butterflies />
+
+      <section className="tulips-field">
+        {tulips.map((item, index) => {
+          const message = typeof item === "string" ? item : item.message;
+
+          return (
+            <button
+              key={item.id || index}
+              className="tulips-flower"
+              onClick={() => setSelectedMessage(message)}
+              style={{ animationDelay: `${index * 0.08}s` }}
+            >
+              🌷
+            </button>
+          );
+        })}
+      </section>
+
+      {selectedMessage && (
+        <>
+          <div
+            className="tulips-overlay"
+            onClick={() => setSelectedMessage(null)}
+          ></div>
+
+          <div className="tulips-message">
+            <span className="tulips-message-flower">🌷</span>
+
+            <p>{selectedMessage}</p>
+
+            <button onClick={() => setSelectedMessage(null)}>
+              Close
+            </button>
+          </div>
+        </>
+      )}
+
+      <p className="tulips-quote">
+        "Some flowers bloom quietly... just like healing."
       </p>
-
-      <div className="garden">
-
-        {tulips.map((flower) => (
-          <Tulip
-            key={flower.id}
-            message={flower.message}
-          />
-        ))}
-
-      </div>
-
     </main>
   );
 }
