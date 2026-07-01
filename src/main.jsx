@@ -21,6 +21,7 @@ import "./styles/sparkles.css";
 import "./styles/petals.css";
 import "./styles/cursor.css";
 import "./styles/rain.css";
+import "./styles/snow.css";
 import "./styles/fog.css";
 import "./styles/weather.css";
 import "./styles/memorywall.css";

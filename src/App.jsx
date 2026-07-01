@@ -36,7 +36,7 @@ function App() {
       <Petals />
       <HeartCursor />
       <Rain />
-      {/* <Snow /> */}
+      <Snow />
       <Fog />
       <WeatherToggle />
 

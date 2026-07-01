@@ -1,55 +1,38 @@
-.rain{
-position:fixed;
-inset:0;
-pointer-events:none;
-overflow:hidden;
-z-index:2;
+.rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
 }
 
-.drop{
+.drop {
+  position: absolute;
+  top: -120px;
 
-position:absolute;
+  width: 2px;
+  height: 18px;
 
-top:-120px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0)
+  );
 
-width:2px;
+  border-radius: 50%;
+  opacity: 0.45;
 
-height:18px;
+  transform: rotate(12deg);
 
-background:linear-gradient(
-to bottom,
-rgba(255,255,255,.9),
-rgba(255,255,255,0)
-);
-
-border-radius:50%;
-
-opacity:.55;
-
-transform:rotate(12deg);
-
-animation:rainFall linear infinite;
-
+  animation: rainFall linear infinite;
 }
 
-@keyframes rainFall{
+@keyframes rainFall {
+  0% {
+    transform: translateY(-120px) translateX(0) rotate(12deg);
+  }
 
-0%{
-
-transform:
-translateY(-120px)
-translateX(0)
-rotate(12deg);
-
-}
-
-100%{
-
-transform:
-translateY(120vh)
-translateX(40px)
-rotate(12deg);
-
-}
-
+  100% {
+    transform: translateY(120vh) translateX(40px) rotate(12deg);
+  }
 }

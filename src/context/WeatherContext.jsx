@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from "react";
 const WeatherContext = createContext();
 
 export function WeatherProvider({ children }) {
-  const [weather, setWeather] = useState("snow");
+  const [weather, setWeather] = useState("clear");
 
   return (
     <WeatherContext.Provider
