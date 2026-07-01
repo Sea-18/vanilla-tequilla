@@ -1,0 +1,175 @@
+/* ===========================================
+   PREMIUM GLASS CARDS
+=========================================== */
+
+.mood-card,
+.menu-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:180px;
+
+    border-radius:28px;
+
+    background:
+    linear-gradient(
+        145deg,
+        rgba(255,255,255,.12),
+        rgba(255,255,255,.05)
+    );
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.25),
+
+    inset 0 1px 1px rgba(255,255,255,.18);
+
+    transition:
+
+    transform .35s,
+
+    box-shadow .35s,
+
+    border .35s;
+
+}
+
+/* glow */
+
+.mood-card::before,
+.menu-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    background:
+    radial-gradient(
+        rgba(170,140,255,.28),
+        transparent 70%
+    );
+
+    top:-120px;
+    left:-120px;
+
+    transition:.45s;
+
+}
+
+.mood-card:hover::before,
+.menu-card:hover::before{
+
+    transform:scale(1.4);
+
+}
+
+/* hover */
+
+.mood-card:hover,
+.menu-card:hover{
+
+    transform:
+
+    translateY(-12px)
+
+    scale(1.03);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+
+    0 35px 60px rgba(0,0,0,.35),
+
+    0 0 30px rgba(150,110,255,.18);
+
+}
+
+/* emoji */
+
+.mood-emoji{
+
+    font-size:3rem;
+
+    transition:.35s;
+
+}
+
+.mood-card:hover .mood-emoji{
+
+    transform:
+
+    translateY(-6px)
+
+    scale(1.18)
+
+    rotate(-5deg);
+
+}
+
+/* title */
+
+.mood-name{
+
+    font-size:.95rem;
+
+    text-align:center;
+
+    line-height:1.5;
+
+    font-weight:500;
+
+}
+
+/* wheel + emergency */
+
+.menu-card h2{
+
+    font-size:1.2rem;
+
+    margin-top:10px;
+
+}
+
+.menu-card p{
+
+    text-align:center;
+
+    opacity:.72;
+
+    line-height:1.4;
+
+}
+
+.disabled{
+
+    opacity:.45;
+
+}
+/* Remove default link styling */
+
+.menu-card,
+.menu-card:visited,
+.menu-card:hover,
+.menu-card:active {
+  color: white;
+  text-decoration: none;
+}
+
+.menu-card h2,
+.menu-card p {
+  color: white;
+  text-decoration: none;
+}
+
+.menu-card * {
+  text-decoration: none;
+}

@@ -1,0 +1,236 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useTypeEffect } from "../useTypeEffect";
+import { useAudio } from "../useAudio";
+
+export default function Home() {
+  const [opened, setOpened] = useState(false);
+  const [selectedMood, setSelectedMood] = useState(null);
+  const [envelopeOpening, setEnvelopeOpening] = useState(false);
+
+  const moods = [
+    {
+      emoji: "😭",
+      name: "You're crying",
+      letter: `hey…
+
+I know today probably felt like too much.
+
+You don't have to be strong right now.
+
+It's okay to feel.
+
+Cry if you need to.
+
+Let it out.
+
+After the storm comes the calm.
+
+I'm here with you. 💛`,
+      musicUrl: "", // ADD YOUR MUSIC URL HERE
+    },
+    {
+      emoji: "😔",
+      name: "You feel lonely",
+      letter: `hey Vanilla Tequila…
+
+I know the silence feels heavy.
+
+But you're not alone right now.
+
+Someone cared enough to leave this corner of the internet waiting for you.
+
+Reach out if you need to.
+
+Text someone. Call someone.
+
+Or just sit with this for a moment.
+
+You matter. 💌`,
+      musicUrl: "", // ADD YOUR MUSIC URL HERE
+    },
+    {
+      emoji: "😤",
+      name: "You're overthinking",
+      letter: `hey…
+
+I know your brain created 10 scenarios already.
+
+Most of them won't happen.
+
+Most things we fear never come true.
+
+Take a deep breath.
+
+The story you're telling yourself right now is just that—a story.
+
+Not reality.
+
+You're okay. 🤍`,
+      musicUrl: "", // ADD YOUR MUSIC URL HERE
+    },
+    {
+      emoji: "🌸",
+      name: "You need comfort",
+      letter: `hey…
+
+I don't have all the answers.
+
+But I know you deserve kindness.
+
+So here it is.
+
+You're doing better than you think.
+
+You're stronger than you realize.
+
+And you're never too broken to be loved.
+
+Rest now. You've earned it. 🌸`,
+      musicUrl: "", // ADD YOUR MUSIC URL HERE
+    },
+    {
+      emoji: "🌙",
+      name: "You can't sleep",
+      letter: `hey…
+
+I know the night feels endless sometimes.
+
+But sleep will come.
+
+Your body needs rest.
+
+Your mind needs peace.
+
+So take a breath.
+
+Listen to something soft.
+
+Let your thoughts float away like clouds.
+
+Tomorrow is waiting. 🌙`,
+      musicUrl: "", // ADD YOUR MUSIC URL HERE
+    },
+    {
+      emoji: "💛",
+      name: "You forgot how amazing you are",
+      letter: `hey Vanilla Tequila…
+
+Remember when you…
+
+Actually, you know what?
+
+You've done so many amazing things.
+
+You're kinder than you think.
+
+Braver than you believe.
+
+More loved than you know.
+
+Don't forget that. 💛`,
+      musicUrl: "", // ADD YOUR MUSIC URL HERE
+    },
+  ];
+
+  const { isPlaying, toggleMusic } = useAudio(
+    selectedMood?.musicUrl || "",
+    envelopeOpening
+  );
+
+  const typedLetter = useTypeEffect(
+    selectedMood?.letter || "",
+    25,
+    envelopeOpening
+  );
+
+  const handleMoodClick = (mood) => {
+    setSelectedMood(mood);
+    setEnvelopeOpening(false);
+    setTimeout(() => {
+      setOpened(true);
+      setTimeout(() => {
+        setEnvelopeOpening(true);
+      }, 400);
+    }, 300);
+  };
+
+  const handleClose = () => {
+    setOpened(false);
+    setEnvelopeOpening(false);
+    setSelectedMood(null);
+  };
+
+  return (
+    <main className="home">
+      <h1 className="title">🌙 Vanilla Tequila</h1>
+
+      <p className="subtitle">
+        A tiny corner of the internet made just for you.
+      </p>
+
+      {!opened ? (
+        <div className="menu">
+          {moods.map((mood, index) => (
+            <div
+              key={index}
+              className="mood-card"
+              onClick={() => handleMoodClick(mood)}
+            >
+              <div className="mood-emoji">{mood.emoji}</div>
+              <div className="mood-name">Open when {mood.name}</div>
+            </div>
+          ))}
+
+          <Link className="menu-card" to="/wheel">
+            🎡
+            <h2>Wheel of Happiness</h2>
+            <p>Spin for comfort activities</p>
+          </Link>
+          <Link className="menu-card" to="/tulips">
+           🌷
+           <h2>Tulip Garden</h2>
+           <p>Pick a flower.</p>
+          </Link>
+          <div className="menu-card disabled">
+            🐈
+            <h2>Emergency Cat</h2>
+            <p>Coming Soon</p>
+          </div>
+        </div>
+      ) : selectedMood ? (
+        <div className="envelope-container">
+          <div className={`envelope ${envelopeOpening ? "opening" : ""}`}>
+            {/* ENVELOPE FLAP */}
+            <div className="envelope-flap"></div>
+
+            {/* ENVELOPE BODY */}
+            <div className="envelope-body"></div>
+
+            {/* LETTER CONTENT */}
+            <div className={`letter-content ${envelopeOpening ? "slide-out" : ""}`}>
+              {typedLetter.split("\n").map((line, index) => (
+                <p key={index}>{line}</p>
+              ))}
+            </div>
+          </div>
+
+          {/* MUSIC TOGGLE BUTTON */}
+          {envelopeOpening && (
+            <button 
+              className={`music-btn ${isPlaying ? "playing" : ""}`}
+              onClick={toggleMusic}
+              title="Add your own music"
+            >
+              🎵
+            </button>
+          )}
+
+          <button className="close-btn" onClick={handleClose}>
+            ← back to moods
+          </button>
+        </div>
+      ) : null}
+    </main>
+  );
+}

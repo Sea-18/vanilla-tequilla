@@ -1,0 +1,42 @@
+.cursor-heart{
+
+position:fixed;
+
+font-size:18px;
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+
+animation:heartFloat .9s linear forwards;
+
+z-index:9999;
+
+filter:drop-shadow(0 0 6px rgba(255,180,255,.6));
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+opacity:1;
+
+transform:
+translate(-50%,-50%)
+scale(1);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translate(-50%,-90px)
+scale(.2)
+rotate(20deg);
+
+}
+
+}

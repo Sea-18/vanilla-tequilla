@@ -1,0 +1,201 @@
+/* ===========================
+   BUTTERFLIES
+=========================== */
+
+.butterflies{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:3;
+}
+
+.butterfly{
+
+position:fixed;
+
+font-size:28px;
+
+pointer-events:none;
+
+opacity:.85;
+
+animation:butterflyFly 24s linear infinite;
+
+filter:drop-shadow(0 0 8px rgba(255,200,255,.4));
+
+}
+
+.b1{top:20%;animation-delay:0s;}
+.b2{top:45%;animation-delay:6s;}
+.b3{top:70%;animation-delay:12s;}
+.b4{top:30%;animation-delay:18s;}
+
+@keyframes butterflyFly{
+
+0%{
+
+transform:
+translateX(-120px)
+translateY(0)
+rotate(-8deg);
+
+}
+
+25%{
+
+transform:
+translateX(25vw)
+translateY(-25px)
+rotate(5deg);
+
+}
+
+50%{
+
+transform:
+translateX(50vw)
+translateY(18px)
+rotate(-6deg);
+
+}
+
+75%{
+
+transform:
+translateX(75vw)
+translateY(-22px)
+rotate(8deg);
+
+}
+
+100%{
+
+transform:
+translateX(calc(100vw + 120px))
+translateY(0)
+rotate(-8deg);
+
+}
+
+}
+
+.butterfly span{
+
+    display:block;
+
+    font-size:28px;
+
+    animation:
+      flap .45s ease-in-out infinite alternate;
+}
+
+/* Individual paths */
+
+.butterfly1{
+    left:5%;
+    top:72%;
+
+    animation:
+      fly1 22s ease-in-out infinite;
+}
+
+.butterfly2{
+    left:20%;
+    top:78%;
+
+    animation:
+      fly2 26s ease-in-out infinite;
+}
+
+.butterfly3{
+    left:45%;
+    top:82%;
+
+    animation:
+      fly3 21s ease-in-out infinite;
+}
+
+.butterfly4{
+    left:68%;
+    top:76%;
+
+    animation:
+      fly4 24s ease-in-out infinite;
+}
+
+.butterfly5{
+    left:85%;
+    top:70%;
+
+    animation:
+      fly5 20s ease-in-out infinite;
+}
+
+/* Wing flap */
+
+@keyframes flap{
+
+from{
+transform:
+scale(.95)
+rotate(-6deg);
+}
+
+to{
+transform:
+scale(1.05)
+rotate(6deg);
+}
+
+}
+
+/* Curved flight paths */
+
+@keyframes fly1{
+
+0%{transform:translate(0,0);}
+20%{transform:translate(80px,-40px);}
+40%{transform:translate(160px,-100px);}
+60%{transform:translate(80px,-170px);}
+80%{transform:translate(-20px,-230px);}
+100%{transform:translate(100px,-300px);}
+}
+
+@keyframes fly2{
+
+0%{transform:translate(0,0);}
+25%{transform:translate(-80px,-70px);}
+50%{transform:translate(50px,-150px);}
+75%{transform:translate(140px,-240px);}
+100%{transform:translate(40px,-320px);}
+}
+
+@keyframes fly3{
+
+0%{transform:translate(0,0);}
+25%{transform:translate(90px,-50px);}
+50%{transform:translate(-40px,-130px);}
+75%{transform:translate(120px,-220px);}
+100%{transform:translate(20px,-300px);}
+}
+
+@keyframes fly4{
+
+0%{transform:translate(0,0);}
+20%{transform:translate(-60px,-60px);}
+40%{transform:translate(60px,-130px);}
+60%{transform:translate(-30px,-200px);}
+80%{transform:translate(90px,-260px);}
+100%{transform:translate(0,-340px);}
+}
+
+@keyframes fly5{
+
+0%{transform:translate(0,0);}
+20%{transform:translate(-90px,-40px);}
+40%{transform:translate(-20px,-110px);}
+60%{transform:translate(80px,-170px);}
+80%{transform:translate(-50px,-250px);}
+100%{transform:translate(40px,-330px);}
+}

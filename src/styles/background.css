@@ -1,0 +1,259 @@
+/* ==========================
+   BACKGROUND
+========================== */
+
+.background-gradient {
+  position: fixed;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at top,
+      rgba(120,90,255,.18),
+      transparent 45%),
+
+    radial-gradient(circle at bottom,
+      rgba(255,170,230,.08),
+      transparent 45%),
+
+    linear-gradient(
+      180deg,
+      #0f1024 0%,
+      #17172f 40%,
+      #111120 100%
+    );
+
+  z-index: -10;
+}
+
+/* Stars */
+
+/* ==========================
+   STARS
+========================== */
+
+.stars{
+
+position:fixed;
+
+inset:0;
+
+background-image:
+
+radial-gradient(white 1px,transparent 1px);
+
+background-size:80px 80px;
+
+animation:
+
+starsMove 90s linear infinite,
+
+twinkle 5s ease-in-out infinite;
+
+opacity:.4;
+
+}
+.stars2{
+
+position:fixed;
+inset:0;
+
+pointer-events:none;
+
+background-image:
+radial-gradient(white 1px,transparent 1px);
+
+animation:
+starsMove linear infinite,
+starTwinkle 5s ease-in-out infinite;
+
+}
+
+.stars{
+
+background-size:80px 80px;
+
+opacity:.35;
+
+animation-duration:
+100s,
+5s;
+
+z-index:-9;
+
+}
+
+.stars2{
+
+background-size:140px 140px;
+
+opacity:.18;
+
+animation-duration:
+160s,
+8s;
+
+z-index:-8;
+
+}
+
+@keyframes starTwinkle{
+
+0%,100%{
+
+opacity:.18;
+
+}
+
+50%{
+
+opacity:.45;
+
+}
+
+}
+
+/* Purple glow */
+
+.glow{
+    position:fixed;
+
+    left:50%;
+    top:35%;
+
+    width:600px;
+    height:600px;
+
+    border-radius:50%;
+
+    background:
+      radial-gradient(
+        rgba(156,113,255,.18),
+        transparent 70%
+      );
+
+    filter:blur(70px);
+
+    transform:
+      translate(
+        calc(-50% + var(--mouse-x,0px)),
+        calc(-50% + var(--mouse-y,0px))
+      );
+
+    animation:glowPulse 8s ease-in-out infinite;
+
+    transition:transform .25s ease;
+
+    z-index:-3;
+}
+
+@keyframes starsMove {
+
+  from {
+
+    transform: translateY(0);
+
+  }
+
+  to {
+
+    transform: translateY(-80px);
+
+  }
+
+}
+
+@keyframes glowPulse {
+
+  0% {
+
+    transform: translate(-50%,-50%) scale(1);
+
+  }
+
+  50% {
+
+    transform: translate(-50%,-50%) scale(1.15);
+
+  }
+
+  100% {
+
+    transform: translate(-50%,-50%) scale(1);
+
+  }
+
+}
+/* ==========================
+   MOON
+========================== */
+
+/* ==========================
+   MOON
+========================== */
+
+.moon{
+
+position:fixed;
+
+right:80px;
+
+top:70px;
+
+width:120px;
+
+height:120px;
+
+border-radius:50%;
+
+background:#f7f5e8;
+
+box-shadow:
+
+0 0 40px white,
+
+0 0 80px rgba(255,255,255,.5),
+
+0 0 160px rgba(255,255,255,.2);
+
+z-index:-2;
+
+animation:moonFloat 10s ease-in-out infinite;
+
+}
+
+@keyframes moonFloat{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.25;
+
+}
+
+50%{
+
+opacity:.6;
+
+}
+
+}

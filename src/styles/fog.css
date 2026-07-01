@@ -1,0 +1,47 @@
+.fog{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:200%;
+
+height:220px;
+
+background:
+
+radial-gradient(
+
+rgba(255,255,255,.07),
+
+transparent 70%
+
+);
+
+filter:blur(45px);
+
+animation:fogMove 40s linear infinite;
+
+pointer-events:none;
+
+z-index:-2;
+
+}
+
+@keyframes fogMove{
+
+0%{
+
+transform:translateX(0);
+
+}
+
+100%{
+
+transform:translateX(-50%);
+
+}
+
+}
