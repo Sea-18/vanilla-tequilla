@@ -13,6 +13,9 @@ import Petals from "./components/Petals";
 import HeartCursor from "./components/HeartCursor";
 import Rain from "./components/Rain";
 import Fog from "./components/Fog";
+import WeatherToggle from "./components/WeatherToggle";
+import Snow from "./components/Snow";
+import Butterflies from "./components/Butterflies";
 
 import useParallax from "./hooks/useParallax";
 
@@ -30,8 +33,9 @@ function App() {
       <Petals />
       <HeartCursor />
       <Rain />
+      {/* <Snow /> */}
       <Fog />
-      
+      <WeatherToggle />
       {/* Pages */}
       <Routes>
         <Route path="/" element={<Home />} />

@@ -17,19 +17,23 @@ import "./styles/clouds.css";
 import "./styles/shootingStars.css";
 import "./styles/tulips.css";
 import "./styles/butterflies.css";
-import "./styles/tulips.css";
 import "./styles/sparkles.css";
 import "./styles/petals.css";
 import "./styles/cursor.css";
 import "./styles/rain.css";
 import "./styles/fog.css";
+import { WeatherProvider } from "./context/WeatherContext";
+import "./styles/weather.css";
+import "./styles/snow.css";
 
 import App from "./App";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <WeatherProvider>
+        <App />
+      </WeatherProvider>
     </BrowserRouter>
   </StrictMode>
 );

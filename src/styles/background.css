@@ -257,3 +257,70 @@ opacity:.6;
 }
 
 }
+/* ==========================
+   WEATHER BACKGROUNDS
+========================== */
+
+.background-gradient{
+  transition:1.2s ease;
+}
+
+.background-gradient.clear{
+
+background:
+radial-gradient(circle at top,
+rgba(120,90,255,.18),
+transparent 45%),
+
+radial-gradient(circle at bottom,
+rgba(255,170,230,.08),
+transparent 45%),
+
+linear-gradient(
+180deg,
+#0f1024 0%,
+#17172f 40%,
+#111120 100%
+);
+
+}
+
+.background-gradient.rain{
+
+background:
+linear-gradient(
+180deg,
+#0a1225,
+#121d33,
+#09111f
+);
+
+filter:brightness(.85);
+
+}
+
+.background-gradient.snow{
+
+background:
+linear-gradient(
+180deg,
+#22344d,
+#304766,
+#1d2d46
+);
+
+filter:brightness(1.08);
+
+}
+.moon{
+transition:1s ease;
+}
+
+.moon.rain{
+opacity:.55;
+filter:blur(.5px);
+}
+
+.moon.clear{
+opacity:1;
+}

@@ -1,25 +1,25 @@
+import { useWeather } from "../context/WeatherContext";
+
 export default function Butterflies() {
+  const { weather } = useWeather();
+
+  if (weather !== "clear") return null;
+
   return (
     <div className="butterflies">
-      <div className="butterfly butterfly1">
-        <span>🦋</span>
-      </div>
-
-      <div className="butterfly butterfly2">
-        <span>🦋</span>
-      </div>
-
-      <div className="butterfly butterfly3">
-        <span>🦋</span>
-      </div>
-
-      <div className="butterfly butterfly4">
-        <span>🦋</span>
-      </div>
-
-      <div className="butterfly butterfly5">
-        <span>🦋</span>
-      </div>
+      {Array.from({ length: 10 }).map((_, i) => (
+        <span
+          key={i}
+          className="butterfly"
+          style={{
+            top: `${10 + Math.random() * 70}%`,
+            animationDelay: `${Math.random() * 6}s`,
+            animationDuration: `${12 + Math.random() * 8}s`,
+          }}
+        >
+          🦋
+        </span>
+      ))}
     </div>
   );
 }

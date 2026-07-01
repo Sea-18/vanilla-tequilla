@@ -1,9 +1,15 @@
-export default function Fog(){
+import { useWeather } from "../context/WeatherContext";
 
-return(
+export default function Fog() {
+  const { weather } = useWeather();
 
-<div className="fog"></div>
+  if (weather !== "rain") return null;
 
-);
-
+  return (
+    <>
+      <div className="fog fog1"></div>
+      <div className="fog fog2"></div>
+      <div className="fog fog3"></div>
+    </>
+  );
 }
