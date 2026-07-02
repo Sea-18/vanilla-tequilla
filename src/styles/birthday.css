@@ -1,0 +1,57 @@
+.birthday-teaser {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
+  gap: 22px; width: 100%; box-sizing: border-box; padding: 28px 32px;
+  overflow: hidden; color: #fff; text-align: left; text-decoration: none;
+  border: 1px solid rgba(255,217,245,.35); border-radius: 28px;
+  background: radial-gradient(circle at 10% 15%, rgba(255,183,229,.25), transparent 28%), linear-gradient(120deg, rgba(80,42,130,.82), rgba(32,30,79,.9));
+  box-shadow: 0 24px 70px rgba(27,12,68,.35); backdrop-filter: blur(22px);
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.birthday-teaser:hover { transform: translateY(-6px); border-color: rgba(255,217,245,.7); box-shadow: 0 30px 80px rgba(97,53,165,.42); }
+.birthday-teaser-glow { position: absolute; z-index: -1; right: -50px; bottom: -110px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,150,218,.18); filter: blur(12px); }
+.birthday-teaser-icon { display: grid; place-items: center; width: 66px; height: 66px; font-size: 1.9rem; border: 1px solid rgba(255,255,255,.18); border-radius: 22px; background: rgba(255,255,255,.1); }
+.birthday-teaser-copy h2 { margin: 3px 0 6px; color: #fff; font-size: 1.35rem; }
+.birthday-teaser-copy p { color: rgba(255,255,255,.7); font-size: .92rem; line-height: 1.5; }
+.birthday-teaser-kicker, .birthday-eyebrow { color: #ffc8ed; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.birthday-teaser-arrow { font-size: 1.35rem; opacity: .7; transition: transform .3s ease; }
+.birthday-teaser:hover .birthday-teaser-arrow { transform: translateX(5px); }
+
+.birthday-countdown { display: grid; grid-template-columns: repeat(4, minmax(70px,1fr)); gap: 12px; width: min(100%,520px); margin: 32px auto 18px; }
+.birthday-countdown-unit { padding: 16px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.08); text-align: center; }
+.birthday-countdown-unit strong, .birthday-countdown-unit span { display: block; }
+.birthday-countdown-unit strong { color: #fff; font-size: clamp(1.4rem,4vw,2.25rem); font-variant-numeric: tabular-nums; line-height: 1; }
+.birthday-countdown-unit span { margin-top: 8px; color: rgba(255,255,255,.6); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.birthday-countdown.is-compact { grid-template-columns: repeat(4,52px); gap: 7px; width: auto; margin: 0; }
+.birthday-countdown.is-compact .birthday-countdown-unit { padding: 9px 5px; border-radius: 12px; }
+.birthday-countdown.is-compact strong { font-size: 1rem; }
+.birthday-countdown.is-compact span { margin-top: 4px; font-size: .5rem; }
+.birthday-countdown-ready { color: #ffe4f5; font-weight: 700; }
+
+.birthday-gate-page, .birthday-room-preview { position: relative; z-index: 5; display: grid; place-items: center; min-height: 100vh; box-sizing: border-box; padding: 80px 20px 50px; color: #fff; }
+.birthday-gate-card, .birthday-room-preview section {
+  position: relative; width: min(100%,700px); box-sizing: border-box; padding: clamp(32px,6vw,64px);
+  overflow: hidden; text-align: center; border: 1px solid rgba(255,220,244,.3); border-radius: 36px;
+  background: radial-gradient(circle at 50% 0%, rgba(255,174,224,.2), transparent 36%), linear-gradient(145deg, rgba(69,43,116,.88), rgba(20,22,62,.92));
+  box-shadow: 0 30px 100px rgba(12,8,40,.55); backdrop-filter: blur(24px);
+}
+.birthday-gift { display: block; margin-bottom: 20px; font-size: clamp(3.2rem,9vw,5.2rem); filter: drop-shadow(0 12px 18px rgba(255,117,205,.25)); animation: birthday-float 3.5s ease-in-out infinite; }
+.birthday-gate-card h1, .birthday-room-preview h1 { margin: 8px 0 14px; color: #fff; font-size: clamp(2rem,7vw,3.7rem); line-height: 1.05; }
+.birthday-gate-copy, .birthday-room-preview section > p { max-width: 540px; margin: 0 auto; color: rgba(255,255,255,.72); line-height: 1.7; }
+.birthday-gate-card time { display: block; margin-top: 8px; color: rgba(255,255,255,.55); font-size: .78rem; }
+.birthday-back-link, .birthday-room-preview a { display: inline-block; margin-top: 28px; color: #ffd8f1; text-decoration: none; }
+.birthday-preview-ribbon { position: fixed; z-index: 30; top: 16px; left: 50%; padding: 8px 14px; color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(41,20,75,.82); backdrop-filter: blur(14px); transform: translateX(-50%); }
+
+.birthday-confetti i { position: fixed; z-index: 0; top: -30px; width: 9px; height: 18px; border-radius: 4px; background: #ffc0e7; opacity: .52; animation: birthday-confetti 7s linear infinite; }
+.birthday-confetti i:nth-child(1) { left: 8%; animation-delay: -2s; }
+.birthday-confetti i:nth-child(2) { left: 22%; background: #fff2a8; animation-delay: -5s; }
+.birthday-confetti i:nth-child(3) { left: 43%; background: #bba7ff; animation-delay: -1s; }
+.birthday-confetti i:nth-child(4) { left: 61%; background: #ff9fbd; animation-delay: -6s; }
+.birthday-confetti i:nth-child(5) { left: 78%; background: #9ee9ff; animation-delay: -3s; }
+.birthday-confetti i:nth-child(6) { left: 92%; background: #ffe790; animation-delay: -4s; }
+@keyframes birthday-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes birthday-confetti { to { top: 105vh; transform: rotate(540deg); } }
+
+@media (max-width:850px) { .birthday-teaser { grid-template-columns: auto minmax(0,1fr) auto; } .birthday-teaser .birthday-countdown { grid-column: 1 / -1; justify-self: center; } }
+@media (max-width:560px) { .birthday-teaser { grid-template-columns: auto 1fr; gap: 16px; padding: 24px 20px; } .birthday-teaser-icon { width: 54px; height: 54px; border-radius: 18px; } .birthday-teaser-arrow { display: none; } .birthday-countdown { gap: 7px; } .birthday-countdown-unit { padding: 13px 5px; border-radius: 14px; } .birthday-gate-card, .birthday-room-preview section { border-radius: 28px; } }
+@media (prefers-reduced-motion:reduce) { .birthday-gift, .birthday-confetti i { animation: none; } }

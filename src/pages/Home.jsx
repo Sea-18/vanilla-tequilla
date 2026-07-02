@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTypeEffect } from "../useTypeEffect";
+import BirthdayTeaser from "../components/BirthdayTeaser";
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
@@ -259,6 +260,10 @@ Don't forget that. 💛`,
                 </Link>
               ))}
             </div>
+          </section>
+
+          <section className="home-section birthday-home-section">
+            <BirthdayTeaser />
           </section>
 
           <p className="home-footer-note">

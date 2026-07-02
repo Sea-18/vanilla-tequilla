@@ -11,6 +11,7 @@ import Breathing from "./pages/Breathing";
 import Affirmations from "./pages/Affirmations";
 import SecretMessage from "./pages/SecretMessage";
 import FinalLetter from "./pages/FinalLetter";
+import SurpriseRoom from "./pages/SurpriseRoom";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -55,6 +56,7 @@ function App() {
         <Route path="/affirmations" element={<Affirmations />} />
         <Route path="/secret" element={<SecretMessage />} />
         <Route path="/final-letter" element={<FinalLetter />} />
+        <Route path="/surprise-room" element={<SurpriseRoom />} />
       </Routes>
     </>
   );
