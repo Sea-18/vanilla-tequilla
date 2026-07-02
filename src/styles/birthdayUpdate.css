@@ -1,0 +1,256 @@
+.birthday-update-page {
+  min-height: 100vh;
+  padding: 72px 24px 56px;
+  color: white;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(0, 255, 170, 0.16), transparent 34%),
+    radial-gradient(circle at top right, rgba(150, 90, 255, 0.18), transparent 38%),
+    linear-gradient(135deg, #050218, #09051f 45%, #03180f);
+}
+
+.birthday-update-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(67, 255, 184, 0.5) 1px, transparent 1.5px);
+  background-size: 90px 90px, 140px 140px;
+  opacity: 0.25;
+  animation: birthdayStars 18s linear infinite;
+}
+
+@keyframes birthdayStars {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-90px);
+  }
+}
+
+.birthday-update-hero,
+.birthday-feature-grid,
+.birthday-quick-links,
+.inside-joke-box {
+  position: relative;
+  z-index: 2;
+}
+
+.birthday-update-hero {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.birthday-badge {
+  width: fit-content;
+  margin: 0 auto 22px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ddfff1;
+  background: rgba(0, 190, 130, 0.18);
+  border: 1px solid rgba(130, 255, 210, 0.38);
+  box-shadow: 0 0 28px rgba(0, 255, 170, 0.22);
+  backdrop-filter: blur(18px);
+}
+
+.birthday-update-hero h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-shadow:
+    0 0 30px rgba(255, 255, 255, 0.22),
+    0 0 55px rgba(0, 255, 170, 0.18);
+}
+
+.birthday-update-hero h1 span {
+  display: block;
+  margin-top: 18px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(198, 255, 232, 0.82);
+}
+
+.birthday-update-hero p {
+  max-width: 720px;
+  margin: 28px auto 0;
+  font-size: clamp(1rem, 2vw, 1.28rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.birthday-profile-pills {
+  margin: 32px auto 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.birthday-profile-pills span {
+  padding: 10px 15px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+}
+
+.birthday-feature-grid {
+  width: min(1120px, 94vw);
+  margin: 58px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.birthday-feature-card {
+  min-height: 270px;
+  padding: 26px 22px;
+  border-radius: 28px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05)),
+    radial-gradient(circle at top, rgba(0, 255, 170, 0.12), transparent 45%);
+  border: 1px solid rgba(190, 255, 230, 0.2);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 24px 70px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(22px);
+  transition: 0.25s ease;
+}
+
+.birthday-feature-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(130, 255, 210, 0.42);
+  box-shadow:
+    0 0 34px rgba(0, 255, 170, 0.16),
+    0 28px 80px rgba(0, 0, 0, 0.38);
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  font-size: 2rem;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.birthday-feature-card h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.birthday-feature-card p {
+  margin: 16px 0 22px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.birthday-feature-card span {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #dfffee;
+  background: rgba(0, 255, 170, 0.12);
+  border: 1px solid rgba(0, 255, 170, 0.22);
+}
+
+.birthday-quick-links {
+  width: min(940px, 94vw);
+  margin: 38px auto 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.birthday-quick-links a {
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: white;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+  transition: 0.2s ease;
+}
+
+.birthday-quick-links a:hover {
+  transform: translateY(-3px);
+  background: rgba(0, 210, 140, 0.22);
+}
+
+.inside-joke-box {
+  width: min(760px, 94vw);
+  margin: 38px auto 0;
+  padding: 28px;
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.085);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(20px);
+}
+
+.inside-joke-box h2 {
+  margin: 0 0 12px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
+}
+
+.inside-joke-box p {
+  margin: 0 auto;
+  max-width: 620px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.inside-joke-box small {
+  display: block;
+  margin-top: 14px;
+  color: rgba(199, 255, 232, 0.75);
+}
+
+@media (max-width: 950px) {
+  .birthday-feature-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .birthday-update-page {
+    padding: 54px 16px 42px;
+  }
+
+  .birthday-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .birthday-feature-card {
+    min-height: auto;
+  }
+
+  .birthday-update-hero h1 span {
+    letter-spacing: 0.18em;
+  }
+}
