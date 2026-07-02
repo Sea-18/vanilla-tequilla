@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
+import HomeSwitcher from "./pages/HomeSwitcher";
 import OpenWhen from "./pages/OpenWhen";
 import Wheel from "./pages/Wheel";
 import Tulips from "./pages/Tulips";
@@ -45,7 +46,8 @@ function App() {
       <GlobalMusicButton />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeSwitcher />} />
+        <Route path="/classic" element={<Home />} />
         <Route path="/open-when/:mood" element={<OpenWhen />} />
         <Route path="/wheel" element={<Wheel />} />
         <Route path="/tulips" element={<Tulips />} />

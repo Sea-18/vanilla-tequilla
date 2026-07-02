@@ -33,6 +33,7 @@ import "./styles/secretMessage.css";
 import "./styles/globalMusic.css";
 import "./styles/finalLetter.css";
 import "./styles/birthday.css";
+import "./styles/birthdayHome.css";
 
 import { WeatherProvider } from "./context/WeatherContext";
 import App from "./App";
