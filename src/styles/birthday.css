@@ -55,3 +55,47 @@
 @media (max-width:850px) { .birthday-teaser { grid-template-columns: auto minmax(0,1fr) auto; } .birthday-teaser .birthday-countdown { grid-column: 1 / -1; justify-self: center; } }
 @media (max-width:560px) { .birthday-teaser { grid-template-columns: auto 1fr; gap: 16px; padding: 24px 20px; } .birthday-teaser-icon { width: 54px; height: 54px; border-radius: 18px; } .birthday-teaser-arrow { display: none; } .birthday-countdown { gap: 7px; } .birthday-countdown-unit { padding: 13px 5px; border-radius: 14px; } .birthday-gate-card, .birthday-room-preview section { border-radius: 28px; } }
 @media (prefers-reduced-motion:reduce) { .birthday-gift, .birthday-confetti i { animation: none; } }
+
+/* K-POP BIRTHDAY LIGHTSTICK */
+.birthday-room { position: relative; z-index: 5; min-height: 100vh; box-sizing: border-box; padding: 80px 20px 60px; color: #fff; }
+.birthday-room-shell { width: min(100%, 920px); margin: 0 auto; }
+.birthday-room-header { margin: 0 auto 28px; text-align: center; }
+.birthday-room-header > span { display: block; margin-bottom: 8px; font-size: 2.6rem; }
+.birthday-room-header h1 { margin: 8px 0 12px; color: #fff; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1; }
+.birthday-room-header > p:last-child { color: rgba(255,255,255,.7); line-height: 1.6; }
+.birthday-room-back { display: block; width: max-content; margin: 28px auto 0; color: #ffd8f1; text-decoration: none; }
+
+.concert-card { position: relative; overflow: hidden; padding: clamp(24px,5vw,48px); text-align: center; border: 1px solid color-mix(in srgb, var(--concert-color) 45%, transparent); border-radius: 36px; background: linear-gradient(145deg, rgba(41,28,81,.93), rgba(10,15,43,.96)); box-shadow: 0 30px 100px rgba(7,5,28,.55), 0 0 55px color-mix(in srgb, var(--concert-color) 16%, transparent); transition: border-color .4s, box-shadow .4s; }
+.concert-stage { position: relative; height: 220px; margin: -48px -48px 28px; overflow: hidden; background: radial-gradient(circle at 50% 85%, color-mix(in srgb, var(--concert-color) 30%, transparent), transparent 42%), linear-gradient(#090c22, #17153d); }
+.concert-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(transparent, rgba(4,5,17,.95)); }
+.concert-stage-moon { position: absolute; z-index: 2; top: 50px; left: 50%; display: grid; place-items: center; width: 62px; height: 62px; color: #fff; font-size: 1.5rem; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: color-mix(in srgb, var(--concert-color) 55%, #fff 10%); box-shadow: 0 0 55px var(--concert-color); transform: translateX(-50%); transition: background .35s, box-shadow .35s; }
+.concert-beam { position: absolute; top: -35px; width: 130px; height: 260px; opacity: .38; background: linear-gradient(to bottom, var(--concert-color), transparent); filter: blur(6px); transform-origin: top; transition: background .35s; }
+.beam-one { left: 19%; transform: rotate(-24deg); }
+.beam-two { right: 19%; transform: rotate(24deg); }
+.concert-crowd { position: absolute; z-index: 3; right: 6%; bottom: 18px; left: 6%; display: grid; grid-template-columns: repeat(14,1fr); gap: 11px; }
+.concert-crowd i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.16); transition: .25s ease; }
+.concert-crowd i.is-lit { background: var(--concert-color); box-shadow: 0 0 12px var(--concert-color); transform: translateY(-5px) scale(1.3); }
+
+.concert-copy { max-width: 600px; margin: 0 auto; }
+.concert-copy h2 { margin: 6px 0 10px; color: #fff; font-size: clamp(1.6rem,4vw,2.4rem); }
+.concert-copy > p:last-child { color: rgba(255,255,255,.67); line-height: 1.65; }
+.lightstick-button { display: flex; flex-direction: column; align-items: center; margin: 28px auto 22px; padding: 0; border: 0; background: transparent; cursor: pointer; filter: drop-shadow(0 15px 24px rgba(0,0,0,.35)); transition: transform .2s ease; }
+.lightstick-button:hover { transform: translateY(-4px) rotate(-4deg); }
+.lightstick-button:active { transform: scale(.94) rotate(7deg); }
+.lightstick-globe { display: grid; place-items: center; width: 86px; height: 86px; color: #fff; font-size: 2rem; border: 3px solid rgba(255,255,255,.78); border-radius: 50%; background: color-mix(in srgb, var(--concert-color) 55%, transparent); box-shadow: inset 0 0 20px rgba(255,255,255,.3), 0 0 36px var(--concert-color); transition: background .35s, box-shadow .35s; }
+.lightstick-neck { width: 22px; height: 16px; background: #e8e3f1; }
+.lightstick-handle { width: 34px; height: 96px; border-radius: 9px 9px 15px 15px; background: linear-gradient(90deg,#30294c,#71668e 48%,#2c2744); }
+.lightstick-button.is-waving { animation: lightstick-wave .38s ease; }
+.concert-energy { max-width: 360px; margin: 0 auto; }
+.concert-energy-track { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.1); }
+.concert-energy-track span { display: block; height: 100%; border-radius: inherit; background: var(--concert-color); box-shadow: 0 0 16px var(--concert-color); transition: width .35s ease, background .35s; }
+.concert-energy p { margin-top: 9px; color: rgba(255,255,255,.6); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.concert-encore { margin: 24px auto 0; padding: 18px; border: 1px solid color-mix(in srgb,var(--concert-color) 35%,transparent); border-radius: 20px; background: color-mix(in srgb,var(--concert-color) 10%,transparent); animation: encore-arrive .45s ease both; }
+.concert-encore span, .concert-encore strong { display: block; }
+.concert-encore span { font-size: 2rem; }
+.concert-encore strong { margin: 5px 0; color: #fff; font-size: 1.1rem; }
+.concert-encore p { color: rgba(255,255,255,.65); font-size: .88rem; }
+@keyframes lightstick-wave { 0%,100% { transform: rotate(0); } 35% { transform: rotate(-13deg); } 70% { transform: rotate(11deg); } }
+@keyframes encore-arrive { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@media (max-width:560px) { .concert-card { border-radius: 28px; } .concert-stage { height: 190px; margin: -24px -24px 25px; } .concert-crowd { grid-template-columns: repeat(10,1fr); gap: 10px; } }
+@media (prefers-reduced-motion:reduce) { .lightstick-button.is-waving, .concert-encore { animation: none; } }
