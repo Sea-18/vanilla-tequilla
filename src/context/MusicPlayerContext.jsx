@@ -1,0 +1,178 @@
+import { createContext, useContext, useRef, useState } from "react";
+import { birthdayPlaylist } from "../data/birthdayPlaylist";
+
+const MusicPlayerContext = createContext(null);
+
+export function MusicPlayerProvider({ children }) {
+  const audioRef = useRef(null);
+  const playlistRef = useRef(birthdayPlaylist);
+  const indexRef = useRef(-1);
+
+  const [currentSong, setCurrentSong] = useState(null);
+  const [currentPlaylist, setCurrentPlaylist] = useState(birthdayPlaylist);
+  const [currentIndex, setCurrentIndex] = useState(-1);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [audioStatus, setAudioStatus] = useState("ready");
+
+  function getAudio() {
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
+      audioRef.current.addEventListener("ended", () => {
+        nextSong();
+      });
+    }
+
+    return audioRef.current;
+  }
+
+  function startSong(song, playlist = birthdayPlaylist, index = 0) {
+    if (!song) return;
+
+    const safePlaylist = playlist?.length ? playlist : [song];
+    const safeIndex = index >= 0 ? index : 0;
+
+    playlistRef.current = safePlaylist;
+    indexRef.current = safeIndex;
+
+    setCurrentPlaylist(safePlaylist);
+    setCurrentIndex(safeIndex);
+    setCurrentSong(song);
+    setIsVisible(true);
+    setAudioStatus("loading");
+
+    const audio = getAudio();
+    audio.pause();
+    audio.currentTime = 0;
+
+    if (!song.audioSrc) {
+      setIsPlaying(false);
+      setAudioStatus("missing");
+      return;
+    }
+
+    audio.src = song.audioSrc;
+    audio.volume = 0.75;
+
+    audio
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        setAudioStatus("playing");
+      })
+      .catch(() => {
+        setIsPlaying(false);
+        setAudioStatus("missing");
+      });
+  }
+
+  function playSong(song, playlist = birthdayPlaylist) {
+    const safePlaylist = playlist?.length ? playlist : birthdayPlaylist;
+
+    const foundIndex = safePlaylist.findIndex(
+      (item) => item.title === song.title && item.artist === song.artist
+    );
+
+    startSong(song, safePlaylist, foundIndex >= 0 ? foundIndex : 0);
+  }
+
+  function togglePlay() {
+    if (!currentSong) return;
+
+    const audio = getAudio();
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+      setAudioStatus("paused");
+      return;
+    }
+
+    if (!audio.src && currentSong.audioSrc) {
+      audio.src = currentSong.audioSrc;
+    }
+
+    audio
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        setAudioStatus("playing");
+      })
+      .catch(() => {
+        setIsPlaying(false);
+        setAudioStatus("missing");
+      });
+  }
+
+  function pauseSong() {
+    const audio = getAudio();
+    audio.pause();
+    setIsPlaying(false);
+    setAudioStatus("paused");
+  }
+
+  function stopSong() {
+    const audio = getAudio();
+    audio.pause();
+    audio.currentTime = 0;
+
+    setCurrentSong(null);
+    setCurrentIndex(-1);
+    setIsPlaying(false);
+    setIsVisible(false);
+    setAudioStatus("ready");
+  }
+
+  function nextSong() {
+    const playlist = playlistRef.current?.length
+      ? playlistRef.current
+      : birthdayPlaylist;
+
+    const nextIndex =
+      indexRef.current >= playlist.length - 1 ? 0 : indexRef.current + 1;
+
+    startSong(playlist[nextIndex], playlist, nextIndex);
+  }
+
+  function previousSong() {
+    const playlist = playlistRef.current?.length
+      ? playlistRef.current
+      : birthdayPlaylist;
+
+    const previousIndex =
+      indexRef.current <= 0 ? playlist.length - 1 : indexRef.current - 1;
+
+    startSong(playlist[previousIndex], playlist, previousIndex);
+  }
+
+  const value = {
+    currentSong,
+    currentPlaylist,
+    currentIndex,
+    isPlaying,
+    isVisible,
+    audioStatus,
+    playSong,
+    togglePlay,
+    pauseSong,
+    stopSong,
+    nextSong,
+    previousSong,
+  };
+
+  return (
+    <MusicPlayerContext.Provider value={value}>
+      {children}
+    </MusicPlayerContext.Provider>
+  );
+}
+
+export function useMusicPlayer() {
+  const context = useContext(MusicPlayerContext);
+
+  if (!context) {
+    throw new Error("useMusicPlayer must be used inside MusicPlayerProvider");
+  }
+
+  return context;
+}

@@ -464,35 +464,103 @@ const photocards = [
       },
     ],
   },
-  {
-    id: "top-ten-songs",
-    emoji: "🎼",
-    title: "Top 10 Songs",
-    type: "Playlist Card",
-    frontText: "Coming Soon",
-    backTitle: "Her Playlist",
-    backText:
-      "This card will become her personal top 10 playlist once you give me the songs.",
-    tag: "playlist",
-    rarity: "locked",
-    storyTheme: "emerald",
-    coverImage: "/story-assets/playlist/cover.jpg",
-    unlocked: false,
-    story: [
-      {
-        type: "intro",
-        kicker: "playlist card",
-        title: "Top 10 Songs",
-        text: "This is waiting for her actual top 10 songs.",
-      },
-      {
-        type: "note",
-        kicker: "locked note",
-        title: "Her Playlist",
-        text: "This card will become her personal top 10 playlist once you give me the songs.",
-      },
-    ],
-  },
+{
+  id: "top-ten-songs",
+  emoji: "🎼",
+  title: "Top 10 Songs",
+  type: "Playlist Card",
+  frontText: "Her Playlist",
+  backTitle: "Random Song Picker",
+  backText:
+    "A tiny playlist roulette that picks one song from her actual top 10.",
+  tag: "playlist",
+  rarity: "glow",
+  storyTheme: "emerald",
+  coverImage: "/story-assets/playlist/cover.jpg",
+  unlocked: true,
+  story: [
+    {
+      type: "intro",
+      kicker: "playlist card",
+      title: "Her Top 10 Songs",
+      text: "This card holds her actual top 10 songs. Tap through and let fate pick one.",
+    },
+    {
+      type: "randomizer",
+      kicker: "playlist roulette",
+      title: "Pick Her Song",
+      text: "Press the button and one song from her top 10 will be chosen randomly. Later, when you add the audio files, the selected song will start playing too.",
+      songs: [
+        {
+          title: "No Way Back",
+          artist: "ENHYPEN",
+          mood: "comeback energy",
+          audioSrc: "/music/no-way-back.mp3",
+        },
+        {
+          title: "Moonstruck",
+          artist: "ENHYPEN",
+          mood: "moonlight soft",
+          audioSrc: "/music/moonstruck.mp3",
+        },
+        {
+          title: "Stereo Love",
+          artist: "Edward Maya & Vika Jigulina",
+          mood: "nostalgic dance",
+          audioSrc: "/music/stereo-love.mp3",
+        },
+        {
+          title: "Chaconne",
+          artist: "ENHYPEN",
+          mood: "dark elegant",
+          audioSrc: "/music/chaconne.mp3",
+        },
+        {
+          title: "All The Stars",
+          artist: "Kendrick Lamar & SZA",
+          mood: "cinematic sky",
+          audioSrc: "/music/all-the-stars.mp3",
+        },
+        {
+          title: "Lose My Mind",
+          artist: "Don Toliver & Doja Cat",
+          mood: "late-night pop",
+          audioSrc: "/music/lose-my-mind.mp3",
+        },
+        {
+          title: "Blind",
+          artist: "ATEEZ",
+          mood: "dramatic stage",
+          audioSrc: "/music/blind.mp3",
+        },
+        {
+          title: "Halazia",
+          artist: "ATEEZ",
+          mood: "epic performance",
+          audioSrc: "/music/halazia.mp3",
+        },
+        {
+          title: "Bad Girls Like You",
+          artist: "Tobii",
+          mood: "cool girl energy",
+          audioSrc: "/music/bad-girls-like-you.mp3",
+        },
+        {
+          title: "Fire",
+          artist: "SEVENTEEN",
+          mood: "full concert mode",
+          audioSrc: "/music/fire.mp3",
+        },
+      ],
+    },
+    {
+      type: "note",
+      kicker: "final note",
+      title: "Her Playlist",
+      text: "Ten songs, one random mood, and a tiny private concert button made just for her.",
+    },
+  ],
+},
   {
     id: "final-letter",
     emoji: "💌",
@@ -525,8 +593,8 @@ const photocards = [
 ];
 
 const albumStats = [
-  { label: "Unlocked", value: "11" },
-  { label: "Locked", value: "02" },
+  { label: "Unlocked", value: "12" },
+  { label: "Locked", value: "01" },
   { label: "Theme", value: "Emerald" },
   { label: "Flower", value: "White Rose" },
 ];
@@ -618,7 +686,7 @@ export default function BirthdayPhotocards() {
         {photocards.map((card, index) => (
           <button
             key={card.id}
-            className={`photocard ${card.unlocked ? "" : "locked"}`}
+            className={`photocard card-${card.id} ${card.unlocked ? "" : "locked"}`}
             onMouseEnter={() => setActiveCard(card)}
             onFocus={() => setActiveCard(card)}
             onClick={() => {

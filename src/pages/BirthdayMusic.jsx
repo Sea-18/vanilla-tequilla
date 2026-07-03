@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { birthdayPlaylist } from "../data/birthdayPlaylist";
+import { useMusicPlayer } from "../context/MusicPlayerContext";
 import "../styles/birthdayMusic.css";
 
 const tracks = [
@@ -64,6 +66,8 @@ const tracks = [
     ],
   },
 ];
+
+const topTenSongs = birthdayPlaylist;
 
 const dramaScenes = [
   {
@@ -257,33 +261,51 @@ const personalTags = [
 ];
 
 export default function BirthdayMusic() {
+  const { playSong } = useMusicPlayer();
+
   const [selectedTrack, setSelectedTrack] = useState(tracks[0]);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [randomLoungeSong, setRandomLoungeSong] = useState(null);
+  const [isShufflingSong, setIsShufflingSong] = useState(false);
   const [selectedScene, setSelectedScene] = useState(dramaScenes[0]);
   const [dialogueIndex, setDialogueIndex] = useState(0);
 
-const currentDialogue = selectedScene.dialogues[dialogueIndex];
-
-function chooseScene(scene) {
-  setSelectedScene(scene);
-  setDialogueIndex(0);
-}
-
-function nextDialogue() {
-  setDialogueIndex((prev) =>
-    prev === selectedScene.dialogues.length - 1 ? 0 : prev + 1
-  );
-}
-
-function previousDialogue() {
-  setDialogueIndex((prev) =>
-    prev === 0 ? selectedScene.dialogues.length - 1 : prev - 1
-  );
-}
+  const currentDialogue = selectedScene.dialogues[dialogueIndex];
 
   function chooseTrack(track) {
     setSelectedTrack(track);
     setIsPlaying(true);
+  }
+
+  function pickRandomLoungeSong() {
+    setIsShufflingSong(true);
+
+    setTimeout(() => {
+      const selectedSong =
+        topTenSongs[Math.floor(Math.random() * topTenSongs.length)];
+
+      setRandomLoungeSong(selectedSong);
+      setIsShufflingSong(false);
+
+      playSong(selectedSong, topTenSongs);
+    }, 650);
+  }
+
+  function chooseScene(scene) {
+    setSelectedScene(scene);
+    setDialogueIndex(0);
+  }
+
+  function nextDialogue() {
+    setDialogueIndex((prev) =>
+      prev === selectedScene.dialogues.length - 1 ? 0 : prev + 1
+    );
+  }
+
+  function previousDialogue() {
+    setDialogueIndex((prev) =>
+      prev === 0 ? selectedScene.dialogues.length - 1 : prev - 1
+    );
   }
 
   return (
@@ -400,6 +422,83 @@ function previousDialogue() {
         ))}
       </section>
 
+      <section className="top-ten-playlist-section">
+        <div className="section-heading premium-heading">
+          <span>🎼</span>
+          <div>
+            <h2>Her 21-Song Midnight Playlist</h2>
+            <p>
+              Her favorite-song universe — K-pop, Britney, soft romance,
+              throwbacks, and late-night main-character energy.
+            </p>
+          </div>
+        </div>
+
+        <div className="midnight-shuffle-box">
+          <div className="shuffle-orb-area">
+            <div
+              className={isShufflingSong ? "shuffle-orb shuffling" : "shuffle-orb"}
+            >
+              <span>♪</span>
+            </div>
+
+            <div className="shuffle-scanline"></div>
+          </div>
+
+          <div className="shuffle-copy">
+            <p>midnight shuffle</p>
+            <h2>Let the lounge pick a song.</h2>
+            <span>
+              Tap once and one song from her 21-song playlist will be chosen
+              randomly. Later, when the audio files are added, the chosen song
+              will start playing.
+            </span>
+
+            <button
+              className="midnight-shuffle-btn"
+              onClick={pickRandomLoungeSong}
+            >
+              ✨ Pick a random song
+            </button>
+          </div>
+
+          <div className="shuffle-result-card">
+            {randomLoungeSong ? (
+              <>
+                <small>now playing mood</small>
+                <h3>{randomLoungeSong.title}</h3>
+                <p>{randomLoungeSong.artist}</p>
+                <span>{randomLoungeSong.mood}</span>
+              </>
+            ) : (
+              <>
+                <small>waiting</small>
+                <h3>Nothing chosen yet</h3>
+                <p>Click the shuffle button to reveal her random song.</p>
+                <span>21 songs ready</span>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="top-ten-playlist">
+          {topTenSongs.map((song, index) => (
+            <article className="top-song-card" key={`${song.title}-${index}`}>
+              <span className="song-rank">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <div>
+                <h3>{song.title}</h3>
+                <p>{song.artist}</p>
+              </div>
+
+              <small>{song.mood}</small>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="drama-deck-section">
         <div className="section-heading premium-heading">
           <span>🎬</span>
@@ -413,63 +512,66 @@ function previousDialogue() {
         </div>
 
         <div className="premium-drama-layout">
-<article className="premium-drama-stage">
-  <div className="drama-card-glow"></div>
+          <article className="premium-drama-stage">
+            <div className="drama-card-glow"></div>
 
-  <div className="drama-meta-row">
-    <span>{selectedScene.type}</span>
-    <span>{selectedScene.trope}</span>
-  </div>
+            <div className="drama-meta-row">
+              <span>{selectedScene.type}</span>
+              <span>{selectedScene.trope}</span>
+            </div>
 
-  <div className="drama-title-row">
-    <div className="drama-big-icon">{selectedScene.icon}</div>
+            <div className="drama-title-row">
+              <div className="drama-big-icon">{selectedScene.icon}</div>
 
-    <div>
-      <h2>{selectedScene.title}</h2>
-      <p className="drama-source">{selectedScene.source}</p>
-    </div>
-  </div>
+              <div>
+                <h2>{selectedScene.title}</h2>
+                <p className="drama-source">{selectedScene.source}</p>
+              </div>
+            </div>
 
-  <div className="dialogue-paper-wrap">
-    <button className="dialogue-nav-btn" onClick={previousDialogue}>
-      ‹
-    </button>
+            <div className="dialogue-paper-wrap">
+              <button className="dialogue-nav-btn" onClick={previousDialogue}>
+                ‹
+              </button>
 
-    <div className="dialogue-paper" key={`${selectedScene.id}-${dialogueIndex}`}>
-      <div className="paper-label">
-        <span>dialogue {dialogueIndex + 1}</span>
-        <span>{selectedScene.dialogues.length}</span>
-      </div>
+              <div
+                className="dialogue-paper"
+                key={`${selectedScene.id}-${dialogueIndex}`}
+              >
+                <div className="paper-label">
+                  <span>dialogue {dialogueIndex + 1}</span>
+                  <span>{selectedScene.dialogues.length}</span>
+                </div>
 
-      <p>{currentDialogue}</p>
+                <p>{currentDialogue}</p>
 
-      <div className="paper-fold"></div>
-    </div>
+                <div className="paper-fold"></div>
+              </div>
 
-    <button className="dialogue-nav-btn" onClick={nextDialogue}>
-      ›
-    </button>
-  </div>
+              <button className="dialogue-nav-btn" onClick={nextDialogue}>
+                ›
+              </button>
+            </div>
 
-  <div className="dialogue-dots">
-    {selectedScene.dialogues.map((_, index) => (
-      <button
-        key={index}
-        className={dialogueIndex === index ? "active" : ""}
-        onClick={() => setDialogueIndex(index)}
-        aria-label={`Go to dialogue ${index + 1}`}
-      />
-    ))}
-  </div>
+            <div className="dialogue-dots">
+              {selectedScene.dialogues.map((_, index) => (
+                <button
+                  key={index}
+                  className={dialogueIndex === index ? "active" : ""}
+                  onClick={() => setDialogueIndex(index)}
+                  aria-label={`Go to dialogue ${index + 1}`}
+                />
+              ))}
+            </div>
 
-  <p className="drama-note-text">{selectedScene.note}</p>
+            <p className="drama-note-text">{selectedScene.note}</p>
 
-  <div className="drama-tag-row">
-    {selectedScene.tags.map((tag) => (
-      <span key={tag}>#{tag}</span>
-    ))}
-  </div>
-</article>
+            <div className="drama-tag-row">
+              {selectedScene.tags.map((tag) => (
+                <span key={tag}>#{tag}</span>
+              ))}
+            </div>
+          </article>
 
           <div className="premium-scene-list">
             {dramaScenes.map((scene) => (

@@ -1040,3 +1040,373 @@ body.story-modal-open .now-playing-pill {
   position: relative;
   z-index: 30;
 }
+/* ===== TOP 10 SONG RANDOMIZER STORY STEP ===== */
+
+.story-randomizer-step {
+  height: 100%;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.randomizer-disc {
+  width: 220px;
+  height: 220px;
+  margin: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-conic-gradient(
+      rgba(255, 255, 255, 0.12) 0deg 10deg,
+      rgba(0, 255, 170, 0.2) 10deg 20deg,
+      rgba(150, 90, 255, 0.18) 20deg 30deg
+    );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 0 42px rgba(0, 255, 170, 0.16),
+    inset 0 0 44px rgba(0, 0, 0, 0.3);
+  animation: storyDiscSpin 7s linear infinite;
+}
+
+.randomizer-disc::after {
+  content: "";
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(5, 2, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.randomizer-disc span {
+  position: relative;
+  z-index: 2;
+  font-size: 2.4rem;
+}
+
+.randomizer-panel p {
+  margin: 0;
+  color: #dfffee;
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.randomizer-panel h3 {
+  margin: 12px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.randomizer-panel > span {
+  display: block;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.65;
+}
+
+.random-song-btn {
+  margin-top: 22px;
+  cursor: pointer;
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 950;
+  background:
+    linear-gradient(135deg, rgba(0, 190, 130, 0.75), rgba(150, 90, 255, 0.65));
+  border: 1px solid rgba(190, 255, 230, 0.28);
+  box-shadow:
+    0 0 22px rgba(0, 255, 170, 0.18),
+    0 14px 34px rgba(0, 0, 0, 0.28);
+  transition: 0.22s ease;
+}
+
+.random-song-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 0 28px rgba(0, 255, 170, 0.28),
+    0 18px 42px rgba(0, 0, 0, 0.34);
+}
+
+.random-song-result {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(0, 255, 170, 0.16), transparent 35%),
+    rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(190, 255, 230, 0.2);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+  animation: randomSongIn 0.35s ease both;
+}
+
+@keyframes randomSongIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.random-song-result small {
+  color: rgba(220, 255, 242, 0.66);
+  font-size: 0.68rem;
+  font-weight: 950;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.random-song-result h4 {
+  margin: 8px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.random-song-result p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.random-song-result span {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #dfffee;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: rgba(0, 255, 170, 0.11);
+  border: 1px solid rgba(0, 255, 170, 0.22);
+}
+
+@media (max-width: 800px) {
+  .story-randomizer-step {
+    grid-template-columns: 1fr;
+  }
+
+  .randomizer-disc {
+    width: 170px;
+    height: 170px;
+  }
+}
+/* ===== FIX RANDOM SONG RESULT VISIBILITY ===== */
+
+.story-randomizer-step {
+  height: 100%;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  overflow: visible;
+}
+
+.randomizer-disc {
+  width: 150px;
+  height: 150px;
+}
+
+.randomizer-panel {
+  min-width: 0;
+  position: relative;
+  z-index: 8;
+}
+
+.randomizer-panel h3 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+.randomizer-panel > span {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  max-width: 520px;
+}
+
+.random-song-btn {
+  margin-top: 14px;
+  padding: 10px 16px;
+}
+
+.random-song-result {
+  margin-top: 14px;
+  padding: 15px 18px;
+  border-radius: 22px;
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+
+  background:
+    radial-gradient(circle at 14% 12%, rgba(0, 255, 170, 0.22), transparent 38%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
+  border: 1px solid rgba(190, 255, 230, 0.28);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
+}
+
+.random-song-result small {
+  display: block;
+  color: rgba(220, 255, 242, 0.76);
+  font-size: 0.66rem;
+  font-weight: 950;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.random-song-result h4 {
+  display: block;
+  margin: 7px 0 0;
+  color: white !important;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  line-height: 1.05;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.random-song-result p {
+  display: block;
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.random-song-result span {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #dfffee !important;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: rgba(0, 255, 170, 0.12);
+  border: 1px solid rgba(0, 255, 170, 0.24);
+}
+
+@media (max-width: 800px) {
+  .story-randomizer-step {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .randomizer-disc {
+    width: 120px;
+    height: 120px;
+  }
+
+  .randomizer-panel {
+    text-align: center;
+  }
+
+  .randomizer-panel > span {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* ===== ALLOW STORY MODAL SCROLL + FIX RANDOMIZER CUT-OFF ===== */
+
+.story-modal-backdrop {
+  overflow: hidden;
+}
+
+/* Modal stays inside screen */
+.story-modal {
+  height: min(660px, 88vh);
+  max-height: 88vh;
+  overflow: hidden;
+}
+
+/* Main story area can scroll when content is taller */
+.story-stage {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-bottom: 34px;
+  scroll-behavior: smooth;
+}
+
+.story-stage::-webkit-scrollbar {
+  width: 6px;
+}
+
+.story-stage::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(120, 255, 205, 0.38);
+}
+
+/* Make randomizer content fit better but still allow scrolling */
+.story-randomizer-step {
+  min-height: 420px;
+  height: auto;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.random-song-result {
+  max-width: 100%;
+  margin-bottom: 18px;
+}
+
+.random-song-result h4,
+.random-song-result p,
+.random-song-result span {
+  position: relative;
+  z-index: 5;
+}
+
+/* Footer buttons stay outside scroll area and visible */
+.story-controls {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 50;
+  padding-top: 12px;
+  background: rgba(5, 2, 20, 0.12);
+}
+
+/* More aggressive hide for floating widgets while story modal is open */
+body.story-modal-open [class*="weather"],
+body.story-modal-open [class*="Weather"],
+body.story-modal-open [class*="globalMusic"],
+body.story-modal-open [class*="GlobalMusic"],
+body.story-modal-open [class*="global-music"],
+body.story-modal-open [class*="music-pill"],
+body.story-modal-open [class*="MusicPill"],
+body.story-modal-open [class*="now-playing"],
+body.story-modal-open [class*="NowPlaying"] {
+  display: none !important;
+}
+
+/* If the music widget uses a fixed bottom-right style, hide it too */
+body.story-modal-open a[href="/birthday-music"],
+body.story-modal-open a[href="/music"] {
+  display: none !important;
+}
+
+@media (max-width: 800px) {
+  .story-modal {
+    height: min(680px, 90vh);
+    max-height: 90vh;
+  }
+
+  .story-randomizer-step {
+    min-height: 520px;
+  }
+}

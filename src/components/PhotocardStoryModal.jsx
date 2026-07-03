@@ -1,24 +1,33 @@
 import { useEffect, useMemo, useState } from "react";
+import { useMusicPlayer } from "../context/MusicPlayerContext";
 import "../styles/photocardStoryModal.css";
 
 export default function PhotocardStoryModal({ card, onClose }) {
   const [stepIndex, setStepIndex] = useState(0);
+  const [randomSong, setRandomSong] = useState(null);
+
+  const { playSong } = useMusicPlayer();
 
   const steps = useMemo(() => card?.story || [], [card]);
 
   useEffect(() => {
     setStepIndex(0);
+    setRandomSong(null);
   }, [card]);
 
   useEffect(() => {
+    if (!card) return;
+
     document.body.classList.add("story-modal-open");
 
     return () => {
       document.body.classList.remove("story-modal-open");
     };
-  }, []);
+  }, [card]);
 
   useEffect(() => {
+    if (!card) return;
+
     function handleKeyDown(event) {
       if (event.key === "Escape") onClose();
       if (event.key === "ArrowRight") nextStep();
@@ -41,6 +50,15 @@ export default function PhotocardStoryModal({ card, onClose }) {
 
   function previousStep() {
     setStepIndex((prev) => (prev === 0 ? prev : prev - 1));
+  }
+
+  function pickRandomSong(songs) {
+    if (!songs || songs.length === 0) return;
+
+    const selectedSong = songs[Math.floor(Math.random() * songs.length)];
+    setRandomSong(selectedSong);
+
+    playSong(selectedSong, songs);
   }
 
   return (
@@ -144,6 +162,36 @@ export default function PhotocardStoryModal({ card, onClose }) {
             </div>
           )}
 
+          {currentStep.type === "randomizer" && (
+            <div className="story-randomizer-step">
+              <div className="randomizer-disc">
+                <span>🎲</span>
+              </div>
+
+              <div className="randomizer-panel">
+                <p>{currentStep.kicker}</p>
+                <h3>{currentStep.title}</h3>
+                <span>{currentStep.text}</span>
+
+                <button
+                  className="random-song-btn"
+                  onClick={() => pickRandomSong(currentStep.songs)}
+                >
+                  ✨ Pick a random song
+                </button>
+
+                {randomSong && (
+                  <div className="random-song-result">
+                    <small>now chosen</small>
+                    <h4>{randomSong.title}</h4>
+                    <p>{randomSong.artist}</p>
+                    <span>{randomSong.mood}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           {currentStep.type === "note" && (
             <div className="story-final-note">
               <div className="white-rose-sticker">♡</div>
@@ -159,9 +207,7 @@ export default function PhotocardStoryModal({ card, onClose }) {
             ← Previous
           </button>
 
-          <span>
-            {isLastStep ? "final note" : "story mode"}
-          </span>
+          <span>{isLastStep ? "final note" : "story mode"}</span>
 
           <button onClick={nextStep} disabled={isLastStep}>
             Next →

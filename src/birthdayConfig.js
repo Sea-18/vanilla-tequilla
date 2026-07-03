@@ -2,6 +2,7 @@ export const BIRTHDAY_UNLOCK_AT = "2026-08-16T00:00:00+05:30";
 export const BIRTHDAY_UNLOCK_ISO = BIRTHDAY_UNLOCK_AT;
 
 export const BIRTHDAY_PREVIEW_CODE = "vanilla-16";
+export const BIRTHDAY_PREVIEW_VALUE = BIRTHDAY_PREVIEW_CODE;
 export const BIRTHDAY_PREVIEW_TOKEN = BIRTHDAY_PREVIEW_CODE;
 
 export const friendProfile = {
@@ -55,7 +56,11 @@ export function getBirthdayAccess() {
 
   if (typeof window !== "undefined") {
     const params = new URLSearchParams(window.location.search);
-    previewMode = params.get("preview") === BIRTHDAY_PREVIEW_CODE;
+
+    previewMode =
+      params.get("preview") === BIRTHDAY_PREVIEW_CODE ||
+      params.get("preview") === BIRTHDAY_PREVIEW_VALUE ||
+      params.get("token") === BIRTHDAY_PREVIEW_TOKEN;
   }
 
   return {
@@ -70,6 +75,7 @@ export default {
   BIRTHDAY_UNLOCK_AT,
   BIRTHDAY_UNLOCK_ISO,
   BIRTHDAY_PREVIEW_CODE,
+  BIRTHDAY_PREVIEW_VALUE,
   BIRTHDAY_PREVIEW_TOKEN,
   friendProfile,
   birthdayFeatures,
