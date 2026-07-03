@@ -9,12 +9,13 @@ const featureCards = [
    tag: "Open feature",
    link: "/birthday-music",
   },
-  {
-    icon: "📸",
-    title: "Photocard Album",
-    text: "Flip-card memories, emerald foil shine, white rose details, and unlockable photocards.",
-    tag: "Memory mode",
-  },
+ {
+  icon: "📸",
+  title: "Photocard Album",
+  text: "Flip-card memories, emerald foil shine, white rose details, and unlockable photocards.",
+  tag: "Open feature",
+  link: "/birthday-photocards",
+},
   {
     icon: "💚",
     title: "Choose Your Mood",

@@ -15,7 +15,7 @@ const SecretMessage = React.lazy(() => import("./pages/SecretMessage"));
 const FinalLetter = React.lazy(() => import("./pages/FinalLetter"));
 const SurpriseRoom = React.lazy(() => import("./pages/SurpriseRoom"));
 import BirthdayMusic from "./pages/BirthdayMusic";
-
+import BirthdayPhotocards from "./pages/BirthdayPhotocards";
 const Background = React.lazy(() => import("./components/Background"));
 const Clouds = React.lazy(() => import("./components/Clouds"));
 const Fireflies = React.lazy(() => import("./components/Fireflies"));
@@ -150,7 +150,7 @@ function App() {
           }
         />
         <Route path="/birthday-music" element={<BirthdayMusic />} />
-        
+        <Route path="/birthday-photocards" element={<BirthdayPhotocards />} />
         <Route
           path="/classic"
           element={
