@@ -16,12 +16,13 @@ const featureCards = [
   tag: "Open feature",
   link: "/birthday-photocards",
 },
-  {
-    icon: "💚",
-    title: "Choose Your Mood",
-    text: "Each mood changes visuals, music suggestions, comforting messages, and tiny effects.",
-    tag: "Interactive",
-  },
+{
+  icon: "💚",
+  title: "Choose Your Mood",
+  text: "Each mood changes visuals, music suggestions, comforting messages, and tiny effects.",
+  tag: "Open feature",
+  link: "/choose-mood",
+},
   {
     icon: "💌",
     title: "Birthday Letter",

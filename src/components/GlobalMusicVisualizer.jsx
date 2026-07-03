@@ -16,7 +16,7 @@ export default function GlobalMusicVisualizer() {
   if (!isVisible || !currentSong) return null;
 
   return (
-    <aside className="global-visualizer">
+    <aside className="global-visualizer birthday-player--compact">
       <div className="gv-song-info">
         <div className={isPlaying ? "gv-disc spinning" : "gv-disc"}>
           ♪

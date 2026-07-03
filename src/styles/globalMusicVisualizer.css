@@ -233,3 +233,50 @@
     font-size: 0.82rem;
   }
 }
+/* Extra compact fix for the actual global visualizer */
+.global-visualizer.birthday-player--compact {
+  width: min(620px, calc(100vw - 36px)) !important;
+  min-height: 58px !important;
+  height: 62px !important;
+  bottom: 12px !important;
+  padding: 8px 12px !important;
+  border-radius: 24px !important;
+  grid-template-columns: minmax(0, 1fr) 64px 140px auto !important;
+  gap: 10px !important;
+}
+
+.global-visualizer.birthday-player--compact .gv-disc {
+  width: 40px !important;
+  height: 40px !important;
+  font-size: 1.2rem !important;
+}
+
+.global-visualizer.birthday-player--compact .gv-song-info p {
+  font-size: 0.95rem !important;
+}
+
+.global-visualizer.birthday-player--compact .gv-song-info span {
+  font-size: 0.72rem !important;
+}
+
+.global-visualizer.birthday-player--compact .gv-bars {
+  height: 26px !important;
+  transform: scale(0.8);
+}
+
+.global-visualizer.birthday-player--compact .gv-status {
+  max-width: 130px !important;
+  padding: 6px 8px !important;
+  font-size: 0.58rem !important;
+}
+
+.global-visualizer.birthday-player--compact .gv-controls button {
+  width: 34px !important;
+  height: 34px !important;
+  font-size: 0.8rem !important;
+}
+
+/* When story modal is open, move buttons above the bottom player */
+.photocard-modal--player-safe .story-controls {
+  margin-bottom: 64px !important;
+}

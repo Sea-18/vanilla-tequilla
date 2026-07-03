@@ -63,10 +63,10 @@ export default function PhotocardStoryModal({ card, onClose }) {
 
   return (
     <div className="story-modal-backdrop" onClick={onClose}>
-      <section
-        className={`story-modal story-theme-${card.storyTheme || "emerald"}`}
-        onClick={(event) => event.stopPropagation()}
-      >
+<section
+  className={`story-modal photocard-modal--player-safe story-theme-${card.storyTheme || "emerald"}`}
+  onClick={(event) => event.stopPropagation()}
+>
         <div className="story-glow story-glow-one"></div>
         <div className="story-glow story-glow-two"></div>
 

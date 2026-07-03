@@ -15,6 +15,7 @@ import Affirmations from "./pages/Affirmations";
 import SecretMessage from "./pages/SecretMessage";
 import FinalLetter from "./pages/FinalLetter";
 import SurpriseRoom from "./pages/SurpriseRoom";
+import ChooseMood from "./pages/ChooseMood";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -93,7 +94,8 @@ function App() {
             <Route path="/birthday-preview" element={<BirthdayPreview />} />
             <Route path="/birthday-music" element={<BirthdayMusic />} />
             <Route path="/birthday-photocards" element={<BirthdayPhotocards />} />
-
+            <Route path="/choose-mood" element={<ChooseMood />} />
+            
             <Route path="/open-when" element={<OpenWhen />} />
             <Route path="/open-when/:mood" element={<OpenWhen />} />
 

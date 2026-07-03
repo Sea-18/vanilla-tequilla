@@ -110,3 +110,212 @@
   50% { transform: translateY(-18px); opacity: 1; }
   100% { transform: translateY(0); opacity: 0.4; }
 }
+/* ============================= */
+/* COMPACT BOTTOM MUSIC PLAYER */
+/* ============================= */
+
+.birthday-player--compact {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 14px !important;
+  transform: translateX(-50%) !important;
+
+  width: min(720px, calc(100vw - 36px)) !important;
+  min-height: 68px !important;
+  height: 72px !important;
+
+  padding: 10px 16px !important;
+  border-radius: 28px !important;
+
+  display: grid !important;
+  grid-template-columns: 48px minmax(160px, 1fr) auto auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+
+  z-index: 80 !important;
+}
+
+/* Make image / icon smaller */
+.birthday-player--compact img,
+.birthday-player--compact .player-cover,
+.birthday-player--compact .music-cover,
+.birthday-player--compact .song-cover,
+.birthday-player--compact .album-cover {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  border-radius: 50% !important;
+}
+
+/* Song title */
+.birthday-player--compact h3,
+.birthday-player--compact .song-title,
+.birthday-player--compact .track-title {
+  font-size: 1rem !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Artist text */
+.birthday-player--compact p,
+.birthday-player--compact .song-artist,
+.birthday-player--compact .track-artist {
+  font-size: 0.78rem !important;
+  line-height: 1.1 !important;
+  margin: 2px 0 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Equalizer / visualizer bars smaller */
+.birthday-player--compact .visualizer,
+.birthday-player--compact .equalizer,
+.birthday-player--compact .bars {
+  transform: scale(0.8) !important;
+  transform-origin: center !important;
+}
+
+/* Mood pill smaller */
+.birthday-player--compact .mood-pill,
+.birthday-player--compact .player-pill,
+.birthday-player--compact .song-tag {
+  height: 34px !important;
+  padding: 0 14px !important;
+  font-size: 0.72rem !important;
+  border-radius: 999px !important;
+  max-width: 190px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Control buttons smaller */
+.birthday-player--compact button,
+.birthday-player--compact .player-btn,
+.birthday-player--compact .control-btn {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  border-radius: 50% !important;
+}
+
+/* Keep controls tight */
+.birthday-player--compact .player-controls,
+.birthday-player--compact .music-controls,
+.birthday-player--compact .controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+
+/* ============================= */
+/* PHOTOCARD MODAL SAFE SPACE */
+/* ============================= */
+
+.photocard-modal--player-safe {
+  padding-bottom: 96px !important;
+}
+
+/* In case your next/previous buttons are inside an action/footer area */
+.photocard-modal--player-safe .modal-actions,
+.photocard-modal--player-safe .photocard-actions,
+.photocard-modal--player-safe .story-actions,
+.photocard-modal--player-safe .card-actions,
+.photocard-modal--player-safe .preview-actions {
+  margin-bottom: 82px !important;
+}
+
+/* If the modal content scrolls, keep it above the player */
+.photocard-modal--player-safe .modal-content,
+.photocard-modal--player-safe .photocard-content,
+.photocard-modal--player-safe .story-content,
+.photocard-modal--player-safe .preview-content {
+  max-height: calc(100vh - 150px) !important;
+  overflow-y: auto !important;
+}
+
+
+/* ============================= */
+/* SMALL VERTICAL WEATHER TOGGLER */
+/* ============================= */
+
+.weather-toggle--vertical {
+  position: fixed !important;
+  right: 18px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+
+  width: auto !important;
+  padding: 8px !important;
+  border-radius: 999px !important;
+
+  z-index: 70 !important;
+}
+
+/* Weather buttons smaller */
+.weather-toggle--vertical button,
+.weather-toggle--vertical .weather-btn,
+.weather-toggle--vertical .toggle-btn {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+
+  padding: 0 !important;
+  border-radius: 50% !important;
+
+  font-size: 1rem !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+/* Hide long text inside weather buttons if any */
+.weather-toggle--vertical span:not(.emoji),
+.weather-toggle--vertical .label,
+.weather-toggle--vertical .weather-label {
+  display: none !important;
+}
+
+
+/* ============================= */
+/* RESPONSIVE FIX */
+/* ============================= */
+
+@media (max-width: 700px) {
+  .birthday-player--compact {
+    width: calc(100vw - 24px) !important;
+    height: 66px !important;
+    min-height: 66px !important;
+    padding: 8px 12px !important;
+    grid-template-columns: 42px minmax(110px, 1fr) auto !important;
+    gap: 8px !important;
+  }
+
+  .birthday-player--compact .mood-pill,
+  .birthday-player--compact .player-pill,
+  .birthday-player--compact .song-tag {
+    display: none !important;
+  }
+
+  .birthday-player--compact button,
+  .birthday-player--compact .player-btn,
+  .birthday-player--compact .control-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+  }
+
+  .weather-toggle--vertical {
+    right: 10px !important;
+    transform: translateY(-50%) scale(0.9) !important;
+  }
+}
