@@ -23,6 +23,20 @@ const featureCards = [
   tag: "Open feature",
   link: "/choose-mood",
 },
+{
+  icon: "🤍",
+  title: "White Roses",
+  text: "A soft rose garden with hidden messages, calm music, and personal image spaces.",
+  tag: "Open feature",
+  link: "/white-roses",
+},
+{
+  icon: "🎬",
+  title: "Birthday Quiz",
+  text: "A K-pop and K-drama personality mini-game that reveals her birthday universe.",
+  tag: "Open feature",
+  link: "/birthday-quiz",
+},
   {
     icon: "💌",
     title: "Birthday Letter",

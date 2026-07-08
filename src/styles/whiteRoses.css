@@ -1,0 +1,338 @@
+.white-roses-page {
+  min-height: 100vh;
+  padding: 110px 7vw 150px;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(98, 255, 197, 0.16), transparent 32%),
+    linear-gradient(135deg, #06110f, #101820 45%, #1e2c2a);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.white-roses-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.35) 1px, transparent 1px),
+    radial-gradient(circle, rgba(170,255,220,0.22) 1px, transparent 1px);
+  background-size: 90px 90px, 140px 140px;
+  opacity: 0.22;
+  z-index: 0;
+}
+
+.white-roses-hero,
+.rose-progress-card,
+.rose-garden-grid,
+.personal-placeholder-note {
+  position: relative;
+  z-index: 1;
+}
+
+.white-roses-hero {
+  max-width: 850px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.white-roses-kicker {
+  display: inline-flex;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(230, 255, 248, 0.28);
+  color: #eafff8;
+  font-size: 0.75rem;
+  font-weight: 950;
+  letter-spacing: 0.18em;
+}
+
+.white-roses-hero h1 {
+  margin: 18px 0 12px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  line-height: 0.92;
+}
+
+.white-roses-hero p {
+  max-width: 690px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.white-roses-actions {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.white-roses-actions button,
+.white-roses-actions a {
+  border: 1px solid rgba(225, 255, 247, 0.32);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+}
+
+.rose-progress-card {
+  max-width: 780px;
+  margin: 0 auto 30px;
+  padding: 18px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.rose-progress-card > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.rose-progress-card span {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.rose-progress-card strong {
+  color: #eafff8;
+}
+
+.rose-progress-bar {
+  height: 10px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.rose-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffffff, #a8ffdf);
+  transition: width 0.35s ease;
+}
+
+.rose-progress-card p {
+  margin: 14px 0 0;
+  color: #d9fff3;
+  line-height: 1.55;
+}
+
+.rose-garden-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.rose-card {
+  min-height: 340px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 36px;
+  padding: 24px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.28);
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.rose-card::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+
+.rose-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(228, 255, 248, 0.55);
+  box-shadow: 0 32px 100px rgba(0, 0, 0, 0.42);
+}
+
+.rose-card.opened {
+  border-color: rgba(168, 255, 223, 0.55);
+}
+
+.rose-number {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 950;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+}
+
+.rose-icon {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 1.5rem;
+}
+
+.rose-card h2 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.rose-card p {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+
+.personal-placeholder-note {
+  max-width: 880px;
+  margin: 32px auto 0;
+  padding: 26px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+  text-align: center;
+}
+
+.personal-placeholder-note h2 {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+}
+
+.personal-placeholder-note p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.65;
+}
+
+.rose-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(18px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.rose-modal {
+  width: min(560px, 100%);
+  border-radius: 38px;
+  padding: 18px 18px 28px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)),
+    rgba(12, 20, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.rose-modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: rgba(0, 0, 0, 0.36);
+  font-size: 1.7rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.rose-modal-image {
+  height: 260px;
+  border-radius: 30px;
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.rose-modal-image span {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 2.7rem;
+}
+
+.rose-modal-kicker {
+  margin: 24px 10px 8px;
+  color: #dffef5;
+  font-size: 0.75rem;
+  font-weight: 950;
+  letter-spacing: 0.18em;
+}
+
+.rose-modal h2 {
+  margin: 0 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 2.6rem;
+  line-height: 0.95;
+}
+
+.rose-modal-message {
+  margin: 18px 10px 0;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  font-size: 1.02rem;
+}
+
+@media (max-width: 900px) {
+  .white-roses-page {
+    padding: 90px 18px 135px;
+  }
+
+  .rose-garden-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rose-card {
+    min-height: 290px;
+  }
+}

@@ -16,6 +16,8 @@ import SecretMessage from "./pages/SecretMessage";
 import FinalLetter from "./pages/FinalLetter";
 import SurpriseRoom from "./pages/SurpriseRoom";
 import ChooseMood from "./pages/ChooseMood";
+import WhiteRoses from "./pages/WhiteRoses";
+import BirthdayQuiz from "./pages/BirthdayQuiz";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -28,6 +30,7 @@ import Fog from "./components/Fog";
 import WeatherToggle from "./components/WeatherToggle";
 import Snow from "./components/Snow";
 import GlobalMusicVisualizer from "./components/GlobalMusicVisualizer";
+
 
 import { WeatherProvider } from "./context/WeatherContext";
 import { MusicPlayerProvider } from "./context/MusicPlayerContext";
@@ -72,6 +75,7 @@ function App() {
   return (
     <WeatherProvider>
       <MusicPlayerProvider>
+
         <VisualLayer>
           <Background />
           <ShootingStars />
@@ -92,10 +96,12 @@ function App() {
             <Route path="/classic" element={<Home />} />
 
             <Route path="/birthday-preview" element={<BirthdayPreview />} />
+            <Route path="/birthday-quiz" element={<BirthdayQuiz />} />
             <Route path="/birthday-music" element={<BirthdayMusic />} />
             <Route path="/birthday-photocards" element={<BirthdayPhotocards />} />
             <Route path="/choose-mood" element={<ChooseMood />} />
-            
+            <Route path="/white-roses" element={<WhiteRoses />} />
+
             <Route path="/open-when" element={<OpenWhen />} />
             <Route path="/open-when/:mood" element={<OpenWhen />} />
 
