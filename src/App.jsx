@@ -95,6 +95,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/classic" element={<Home />} />
 
+            
             <Route path="/birthday-preview" element={<BirthdayPreview />} />
             <Route path="/birthday-quiz" element={<BirthdayQuiz />} />
             <Route path="/birthday-music" element={<BirthdayMusic />} />
