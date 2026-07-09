@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home";
 import BirthdayPreview from "./pages/BirthdayPreview";
@@ -31,13 +31,13 @@ import WeatherToggle from "./components/WeatherToggle";
 import Snow from "./components/Snow";
 import GlobalMusicVisualizer from "./components/GlobalMusicVisualizer";
 
-
 import { WeatherProvider } from "./context/WeatherContext";
 import { MusicPlayerProvider } from "./context/MusicPlayerContext";
 
 import useParallax from "./hooks/useParallax";
 
 import "./App.css";
+import "./styles/pageTransitions.css";
 
 function VisualLayer({ children }) {
   return (
@@ -70,12 +70,13 @@ function PageLayer({ children }) {
 }
 
 function App() {
+  const location = useLocation();
+
   useParallax();
 
   return (
     <WeatherProvider>
       <MusicPlayerProvider>
-
         <VisualLayer>
           <Background />
           <ShootingStars />
@@ -91,35 +92,39 @@ function App() {
         <PageLayer>
           <WeatherToggle />
 
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/classic" element={<Home />} />
+          <div className="page-transition-shell" key={location.pathname}>
+            <Routes location={location}>
+              <Route path="/" element={<Home />} />
+              <Route path="/classic" element={<Home />} />
 
-            
-            <Route path="/birthday-preview" element={<BirthdayPreview />} />
-            <Route path="/birthday-quiz" element={<BirthdayQuiz />} />
-            <Route path="/birthday-music" element={<BirthdayMusic />} />
-            <Route path="/birthday-photocards" element={<BirthdayPhotocards />} />
-            <Route path="/choose-mood" element={<ChooseMood />} />
-            <Route path="/white-roses" element={<WhiteRoses />} />
+              <Route path="/birthday-preview" element={<BirthdayPreview />} />
+              <Route path="/birthday-quiz" element={<BirthdayQuiz />} />
+              <Route path="/birthday-music" element={<BirthdayMusic />} />
+              <Route
+                path="/birthday-photocards"
+                element={<BirthdayPhotocards />}
+              />
+              <Route path="/choose-mood" element={<ChooseMood />} />
+              <Route path="/white-roses" element={<WhiteRoses />} />
 
-            <Route path="/open-when" element={<OpenWhen />} />
-            <Route path="/open-when/:mood" element={<OpenWhen />} />
+              <Route path="/open-when" element={<OpenWhen />} />
+              <Route path="/open-when/:mood" element={<OpenWhen />} />
 
-            <Route path="/wheel" element={<Wheel />} />
-            <Route path="/tulips" element={<Tulips />} />
+              <Route path="/wheel" element={<Wheel />} />
+              <Route path="/tulips" element={<Tulips />} />
 
-            <Route path="/memories" element={<MemoryWall />} />
-            <Route path="/memory-wall" element={<MemoryWall />} />
+              <Route path="/memories" element={<MemoryWall />} />
+              <Route path="/memory-wall" element={<MemoryWall />} />
 
-            <Route path="/voicemails" element={<Voicemails />} />
-            <Route path="/cat" element={<Cat />} />
-            <Route path="/breathing" element={<Breathing />} />
-            <Route path="/affirmations" element={<Affirmations />} />
-            <Route path="/secret" element={<SecretMessage />} />
-            <Route path="/final-letter" element={<FinalLetter />} />
-            <Route path="/surprise-room" element={<SurpriseRoom />} />
-          </Routes>
+              <Route path="/voicemails" element={<Voicemails />} />
+              <Route path="/cat" element={<Cat />} />
+              <Route path="/breathing" element={<Breathing />} />
+              <Route path="/affirmations" element={<Affirmations />} />
+              <Route path="/secret" element={<SecretMessage />} />
+              <Route path="/final-letter" element={<FinalLetter />} />
+              <Route path="/surprise-room" element={<SurpriseRoom />} />
+            </Routes>
+          </div>
         </PageLayer>
 
         <GlobalMusicVisualizer />

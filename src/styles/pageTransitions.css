@@ -1,0 +1,283 @@
+/* ============================= */
+/* DREAMY PAGE TRANSITIONS */
+/* ============================= */
+
+.page-transition-shell {
+  position: relative;
+  min-height: 100vh;
+  animation: pageSoftEnter 520ms ease both;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes pageSoftEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(8px);
+  }
+
+  55% {
+    opacity: 1;
+    filter: blur(1px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ============================= */
+/* GLOBAL PREMIUM HOVER POLISH */
+/* ============================= */
+
+.menu-card,
+.feature-card,
+.preview-card,
+.birthday-card,
+.mood-card,
+.song-card,
+.track-card,
+.memory-card,
+.rose-card,
+.quiz-card,
+.photocard-card,
+.envelope-option,
+.open-when-card {
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background 240ms ease,
+    filter 240ms ease;
+}
+
+.menu-card:hover,
+.feature-card:hover,
+.preview-card:hover,
+.birthday-card:hover,
+.mood-card:hover,
+.song-card:hover,
+.track-card:hover,
+.memory-card:hover,
+.rose-card:hover,
+.quiz-card:hover,
+.photocard-card:hover,
+.envelope-option:hover,
+.open-when-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  filter: brightness(1.06);
+}
+
+/* tiny press effect */
+button:active,
+a:active {
+  transform: scale(0.985);
+}
+
+/* ============================= */
+/* SOFT GLASS SHINE EFFECT */
+/* ============================= */
+
+.menu-card,
+.feature-card,
+.preview-card,
+.birthday-card,
+.mood-card,
+.song-card,
+.track-card,
+.memory-card,
+.rose-card,
+.quiz-card,
+.photocard-card,
+.envelope-option,
+.open-when-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card::before,
+.feature-card::before,
+.preview-card::before,
+.birthday-card::before,
+.mood-card::before,
+.song-card::before,
+.track-card::before,
+.memory-card::before,
+.rose-card::before,
+.quiz-card::before,
+.photocard-card::before,
+.envelope-option::before,
+.open-when-card::before {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.16) 47%,
+    transparent 58%
+  );
+  transform: translateX(-45%) rotate(12deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-card:hover::before,
+.feature-card:hover::before,
+.preview-card:hover::before,
+.birthday-card:hover::before,
+.mood-card:hover::before,
+.song-card:hover::before,
+.track-card:hover::before,
+.memory-card:hover::before,
+.rose-card:hover::before,
+.quiz-card:hover::before,
+.photocard-card:hover::before,
+.envelope-option:hover::before,
+.open-when-card:hover::before {
+  opacity: 1;
+  animation: softCardShine 950ms ease;
+}
+
+@keyframes softCardShine {
+  from {
+    transform: translateX(-45%) rotate(12deg);
+  }
+
+  to {
+    transform: translateX(45%) rotate(12deg);
+  }
+}
+
+/* ============================= */
+/* SOFT BUTTON POLISH */
+/* ============================= */
+
+button,
+a {
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease,
+    filter 200ms ease,
+    box-shadow 200ms ease;
+}
+
+button:hover,
+a:hover {
+  filter: brightness(1.05);
+}
+
+/* ============================= */
+/* DREAMY TEXT ENTRANCE HELPERS */
+/* ============================= */
+
+.home h1,
+.birthday-hero h1,
+.photocard-hero h1,
+.music-hero h1,
+.mood-hero h1,
+.rose-hero h1,
+.quiz-hero h1,
+.secret-hero h1,
+.final-letter-page h1 {
+  animation: titleFloatIn 700ms ease both;
+}
+
+@keyframes titleFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    text-shadow: none;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.home p,
+.birthday-hero p,
+.photocard-hero p,
+.music-hero p,
+.mood-hero p,
+.rose-hero p,
+.quiz-hero p,
+.secret-hero p,
+.final-letter-page p {
+  animation: textSoftIn 760ms ease both;
+}
+
+@keyframes textSoftIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================= */
+/* MOBILE SAFETY */
+/* ============================= */
+
+@media (max-width: 700px) {
+  .page-transition-shell {
+    animation-duration: 420ms;
+  }
+
+  .menu-card:hover,
+  .feature-card:hover,
+  .preview-card:hover,
+  .birthday-card:hover,
+  .mood-card:hover,
+  .song-card:hover,
+  .track-card:hover,
+  .memory-card:hover,
+  .rose-card:hover,
+  .quiz-card:hover,
+  .photocard-card:hover,
+  .envelope-option:hover,
+  .open-when-card:hover {
+    transform: none;
+  }
+}
+
+/* Respect people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-shell,
+  .home h1,
+  .birthday-hero h1,
+  .photocard-hero h1,
+  .music-hero h1,
+  .mood-hero h1,
+  .rose-hero h1,
+  .quiz-hero h1,
+  .secret-hero h1,
+  .final-letter-page h1,
+  .home p,
+  .birthday-hero p,
+  .photocard-hero p,
+  .music-hero p,
+  .mood-hero p,
+  .rose-hero p,
+  .quiz-hero p,
+  .secret-hero p,
+  .final-letter-page p {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
