@@ -18,7 +18,6 @@ import SurpriseRoom from "./pages/SurpriseRoom";
 import ChooseMood from "./pages/ChooseMood";
 import WhiteRoses from "./pages/WhiteRoses";
 import BirthdayQuiz from "./pages/BirthdayQuiz";
-import SecretEasterEggs from "./components/SecretEasterEggs";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -31,6 +30,7 @@ import Fog from "./components/Fog";
 import WeatherToggle from "./components/WeatherToggle";
 import Snow from "./components/Snow";
 import GlobalMusicVisualizer from "./components/GlobalMusicVisualizer";
+import SecretEasterEggs from "./components/SecretEasterEggs";
 
 import { WeatherProvider } from "./context/WeatherContext";
 import { MusicPlayerProvider } from "./context/MusicPlayerContext";
@@ -44,6 +44,7 @@ import "./styles/mobileFinalPolish.css";
 function VisualLayer({ children }) {
   return (
     <div
+      className="visual-layer"
       style={{
         position: "fixed",
         inset: 0,
@@ -60,6 +61,7 @@ function VisualLayer({ children }) {
 function PageLayer({ children }) {
   return (
     <div
+      className="page-layer"
       style={{
         position: "relative",
         zIndex: 10,
@@ -71,66 +73,78 @@ function PageLayer({ children }) {
   );
 }
 
+function getRouteClass(pathname) {
+  if (pathname === "/") return "home";
+
+  return pathname
+    .replace("/", "")
+    .replaceAll("/", "-")
+    .replaceAll("_", "-");
+}
+
 function App() {
   const location = useLocation();
+  const routeClass = getRouteClass(location.pathname);
 
   useParallax();
 
   return (
     <WeatherProvider>
       <MusicPlayerProvider>
-        <VisualLayer>
-          <Background />
-          <ShootingStars />
-          <Clouds />
-          <Fireflies />
-          <Petals />
-          <HeartCursor />
-          <Rain />
-          <Snow />
-          <Fog />
-        </VisualLayer>
+        <div className={`app-weather-route app-weather-route--${routeClass}`}>
+          <VisualLayer>
+            <Background />
+            <ShootingStars />
+            <Clouds />
+            <Fireflies />
+            <Petals />
+            <HeartCursor />
+            <Rain />
+            <Snow />
+            <Fog />
+          </VisualLayer>
 
-        <PageLayer>
-          <WeatherToggle />
-          <SecretEasterEggs />
+          <PageLayer>
+            <WeatherToggle />
+            <SecretEasterEggs />
 
-          <div className="page-transition-shell" key={location.pathname}>
-            <Routes location={location}>
-              <Route path="/" element={<Home />} />
-              <Route path="/classic" element={<Home />} />
+            <div className="page-transition-shell" key={location.pathname}>
+              <Routes location={location}>
+                <Route path="/" element={<Home />} />
+                <Route path="/classic" element={<Home />} />
 
-              <Route path="/birthday-preview" element={<BirthdayPreview />} />
-              <Route path="/birthday-quiz" element={<BirthdayQuiz />} />
-              <Route path="/birthday-music" element={<BirthdayMusic />} />
-              <Route
-                path="/birthday-photocards"
-                element={<BirthdayPhotocards />}
-              />
-              <Route path="/choose-mood" element={<ChooseMood />} />
-              <Route path="/white-roses" element={<WhiteRoses />} />
+                <Route path="/birthday-preview" element={<BirthdayPreview />} />
+                <Route path="/birthday-quiz" element={<BirthdayQuiz />} />
+                <Route path="/birthday-music" element={<BirthdayMusic />} />
+                <Route
+                  path="/birthday-photocards"
+                  element={<BirthdayPhotocards />}
+                />
+                <Route path="/choose-mood" element={<ChooseMood />} />
+                <Route path="/white-roses" element={<WhiteRoses />} />
 
-              <Route path="/open-when" element={<OpenWhen />} />
-              <Route path="/open-when/:mood" element={<OpenWhen />} />
+                <Route path="/open-when" element={<OpenWhen />} />
+                <Route path="/open-when/:mood" element={<OpenWhen />} />
 
-              <Route path="/wheel" element={<Wheel />} />
-              <Route path="/tulips" element={<Tulips />} />
+                <Route path="/wheel" element={<Wheel />} />
+                <Route path="/tulips" element={<Tulips />} />
 
-              <Route path="/memories" element={<MemoryWall />} />
-              <Route path="/memory-wall" element={<MemoryWall />} />
+                <Route path="/memories" element={<MemoryWall />} />
+                <Route path="/memory-wall" element={<MemoryWall />} />
 
-              <Route path="/voicemails" element={<Voicemails />} />
-              <Route path="/cat" element={<Cat />} />
-              <Route path="/breathing" element={<Breathing />} />
-              <Route path="/affirmations" element={<Affirmations />} />
-              <Route path="/secret" element={<SecretMessage />} />
-              <Route path="/final-letter" element={<FinalLetter />} />
-              <Route path="/surprise-room" element={<SurpriseRoom />} />
-            </Routes>
-          </div>
-        </PageLayer>
+                <Route path="/voicemails" element={<Voicemails />} />
+                <Route path="/cat" element={<Cat />} />
+                <Route path="/breathing" element={<Breathing />} />
+                <Route path="/affirmations" element={<Affirmations />} />
+                <Route path="/secret" element={<SecretMessage />} />
+                <Route path="/final-letter" element={<FinalLetter />} />
+                <Route path="/surprise-room" element={<SurpriseRoom />} />
+              </Routes>
+            </div>
+          </PageLayer>
 
-        <GlobalMusicVisualizer />
+          <GlobalMusicVisualizer />
+        </div>
       </MusicPlayerProvider>
     </WeatherProvider>
   );
