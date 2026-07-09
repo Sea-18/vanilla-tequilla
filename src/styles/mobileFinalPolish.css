@@ -1,0 +1,340 @@
+/* ============================= */
+/* FINAL MOBILE + LAYOUT POLISH */
+/* ============================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* Give pages breathing room above the bottom music player */
+.home,
+.birthday-preview-page,
+.birthday-music-page,
+.photocard-page,
+.birthday-quiz-page,
+.choose-mood-page,
+.white-roses-page,
+.memory-page,
+.secret-page,
+.final-letter-page,
+.wheel-container,
+.cat-page,
+.breathing-page,
+.affirmation-page,
+.tulips-page,
+.voicemail-page,
+.birthday-room {
+  padding-bottom: 118px !important;
+}
+
+/* Prevent fixed music player from hiding modal controls */
+.rose-modal,
+.voicemail-player,
+.photocard-story-modal,
+.story-modal,
+.modal-content,
+.final-letter-card,
+.secret-card {
+  max-height: calc(100dvh - 120px);
+}
+
+/* Better scroll behavior for modal-like content */
+.rose-modal,
+.voicemail-player,
+.photocard-story-modal,
+.story-modal {
+  overflow-y: auto;
+}
+
+/* Keep large headings from overflowing on small screens */
+.title,
+.preview-edition-title h1,
+.music-hero-copy h1,
+.photocard-hero h1,
+.birthday-quiz-hero h1,
+.choose-mood-hero h1,
+.white-roses-hero h1,
+.secret-header h1,
+.final-letter-card h1,
+.wheel-title {
+  overflow-wrap: anywhere;
+}
+
+/* ============================= */
+/* TABLET + PHONE */
+/* ============================= */
+
+@media (max-width: 820px) {
+  .home,
+  .birthday-preview-page,
+  .birthday-music-page,
+  .photocard-page,
+  .birthday-quiz-page,
+  .choose-mood-page,
+  .white-roses-page,
+  .memory-page,
+  .secret-page,
+  .final-letter-page,
+  .wheel-container,
+  .cat-page,
+  .breathing-page,
+  .affirmation-page,
+  .tulips-page,
+  .voicemail-page,
+  .birthday-room {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .home-content,
+  .birthday-preview-hero,
+  .music-hero-copy,
+  .photocard-hero,
+  .birthday-quiz-hero,
+  .choose-mood-hero,
+  .white-roses-hero,
+  .memory-header,
+  .secret-header,
+  .final-letter-card {
+    width: min(100%, 680px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .feature-grid,
+  .preview-feature-grid,
+  .birthday-feature-grid,
+  .mood-grid,
+  .mood-layout,
+  .memory-grid,
+  .rose-garden-grid,
+  .photocard-grid,
+  .album-showcase,
+  .track-shelf,
+  .top-ten-playlist,
+  .premium-drama-layout,
+  .quiz-answer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .music-hero-premium,
+  .premium-player {
+    grid-template-columns: 1fr !important;
+  }
+
+  .premium-player {
+    gap: 24px !important;
+  }
+
+  .player-disc-zone {
+    min-height: 230px !important;
+  }
+
+  .music-topbar,
+  .photocard-topbar {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .preview-actions,
+  .birthday-quiz-actions,
+  .white-roses-actions,
+  .choose-mood-actions,
+  .quiz-result-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .preview-actions a,
+  .birthday-quiz-actions a,
+  .white-roses-actions button,
+  .choose-mood-actions a,
+  .quiz-result-actions button,
+  .quiz-result-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================= */
+/* PHONE */
+/* ============================= */
+
+@media (max-width: 560px) {
+  .home {
+    justify-content: flex-start !important;
+    padding-top: 58px !important;
+  }
+
+  .title {
+    font-size: clamp(2.35rem, 13vw, 3.4rem) !important;
+    line-height: 1 !important;
+  }
+
+  .subtitle,
+  .preview-hero-text,
+  .music-hero-description,
+  .photocard-hero-text,
+  .birthday-quiz-hero p,
+  .choose-mood-hero p,
+  .white-roses-hero p,
+  .secret-header p {
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .menu-card,
+  .mood-card,
+  .preview-feature-card,
+  .track-card,
+  .top-song-card,
+  .memory-card,
+  .rose-card,
+  .quiz-card {
+    border-radius: 22px !important;
+  }
+
+  .feature-grid,
+  .mood-grid,
+  .preview-feature-grid,
+  .memory-grid,
+  .rose-garden-grid,
+  .photocard-grid,
+  .track-shelf,
+  .top-ten-playlist {
+    gap: 16px !important;
+  }
+
+  .weather-toggle--vertical {
+    right: 8px !important;
+    top: auto !important;
+    bottom: 166px !important;
+    transform: none !important;
+    padding: 7px !important;
+    gap: 6px !important;
+    z-index: 880 !important;
+  }
+
+  .weather-toggle--vertical button {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    font-size: 0.92rem !important;
+  }
+
+  .global-visualizer.birthday-player--compact {
+    width: calc(100vw - 18px) !important;
+    min-height: 58px !important;
+    height: auto !important;
+    bottom: 8px !important;
+    padding: 8px 10px !important;
+    border-radius: 22px !important;
+
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 8px !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-song-info {
+    gap: 9px !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-disc {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1rem !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-song-info p {
+    max-width: 145px !important;
+    font-size: 0.84rem !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-song-info span {
+    max-width: 145px !important;
+    font-size: 0.65rem !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-bars,
+  .global-visualizer.birthday-player--compact .gv-status {
+    display: none !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-controls {
+    gap: 5px !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-controls button {
+    width: 31px !important;
+    height: 31px !important;
+    min-width: 31px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .rose-modal,
+  .voicemail-player,
+  .photocard-story-modal,
+  .story-modal {
+    width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 104px) !important;
+  }
+
+  .rose-modal-backdrop,
+  .voicemail-overlay,
+  .tulips-overlay {
+    padding: 12px !important;
+  }
+
+  .dialogue-paper-wrap {
+    gap: 8px !important;
+  }
+
+  .dialogue-nav-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+  }
+}
+
+/* ============================= */
+/* VERY SMALL PHONES */
+/* ============================= */
+
+@media (max-width: 390px) {
+  .global-visualizer.birthday-player--compact .gv-controls button:first-child,
+  .global-visualizer.birthday-player--compact .gv-controls button:nth-child(3) {
+    display: none !important;
+  }
+
+  .global-visualizer.birthday-player--compact .gv-song-info p,
+  .global-visualizer.birthday-player--compact .gv-song-info span {
+    max-width: 165px !important;
+  }
+
+  .weather-toggle--vertical {
+    bottom: 158px !important;
+  }
+}
+
+/* Reduce motion for comfort */
+@media (prefers-reduced-motion: reduce) {
+  .secret-floating-text,
+  .secret-toast,
+  .secret-egg-button,
+  .global-visualizer {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

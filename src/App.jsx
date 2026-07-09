@@ -18,6 +18,7 @@ import SurpriseRoom from "./pages/SurpriseRoom";
 import ChooseMood from "./pages/ChooseMood";
 import WhiteRoses from "./pages/WhiteRoses";
 import BirthdayQuiz from "./pages/BirthdayQuiz";
+import SecretEasterEggs from "./components/SecretEasterEggs";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -38,6 +39,7 @@ import useParallax from "./hooks/useParallax";
 
 import "./App.css";
 import "./styles/pageTransitions.css";
+import "./styles/mobileFinalPolish.css";
 
 function VisualLayer({ children }) {
   return (
@@ -91,6 +93,7 @@ function App() {
 
         <PageLayer>
           <WeatherToggle />
+          <SecretEasterEggs />
 
           <div className="page-transition-shell" key={location.pathname}>
             <Routes location={location}>

@@ -1,0 +1,218 @@
+/* ============================= */
+/* HIDDEN PERSONAL EASTER EGGS */
+/* ============================= */
+
+.secret-eggs {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  z-index: 850;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  transform: translateY(-50%);
+  opacity: 0.42;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.secret-eggs:hover {
+  opacity: 1;
+  transform: translateY(-50%) translateX(4px);
+}
+
+.secret-egg-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.16), transparent 55%),
+    rgba(255, 255, 255, 0.075);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.secret-egg-button:hover {
+  transform: translateY(-3px) scale(1.08);
+  border-color: rgba(255, 220, 238, 0.42);
+  background:
+    radial-gradient(circle at top, rgba(255, 230, 243, 0.24), transparent 58%),
+    rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.32),
+    0 0 24px rgba(255, 210, 232, 0.22);
+}
+
+.secret-toast {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  z-index: 1300;
+
+  width: min(430px, calc(100vw - 34px));
+  padding: 16px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+
+  color: white;
+  text-align: center;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 208, 232, 0.18), transparent 40%),
+    linear-gradient(145deg, rgba(21, 16, 34, 0.88), rgba(6, 12, 18, 0.82));
+
+  backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transform: translateX(-50%);
+  animation: secretToastIn 260ms ease both;
+}
+
+.secret-toast p {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.secret-toast span {
+  display: block;
+  color: rgba(255, 248, 252, 0.78);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+@keyframes secretToastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.secret-floater-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  pointer-events: none;
+}
+
+.secret-floating-text {
+  position: fixed;
+  display: inline-flex;
+  max-width: 230px;
+  padding: 8px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+
+  color: #fff8fc;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.26),
+    0 0 18px rgba(255, 210, 232, 0.18);
+
+  transform: translate(-50%, -50%);
+  animation: secretFloatUp 1.8s ease forwards;
+}
+
+@keyframes secretFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.88);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -135%) scale(1.04);
+  }
+}
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+
+@media (max-width: 720px) {
+  .secret-eggs {
+    left: 50%;
+    top: auto;
+    bottom: 92px;
+
+    flex-direction: row;
+    gap: 8px;
+
+    opacity: 0.55;
+    transform: translateX(-50%);
+  }
+
+  .secret-eggs:hover {
+    transform: translateX(-50%);
+  }
+
+  .secret-egg-button {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .secret-toast {
+    top: 14px;
+    border-radius: 20px;
+  }
+
+  .secret-toast span {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .secret-eggs {
+    bottom: 88px;
+  }
+
+  .secret-egg-button {
+    width: 35px;
+    height: 35px;
+  }
+}
