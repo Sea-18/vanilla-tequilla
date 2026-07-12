@@ -1839,3 +1839,15 @@
     min-height: 180px;
   }
 }
+/* Clean hero after removing the side poster/player sections */
+.music-hero-clean {
+  grid-template-columns: 1fr !important;
+}
+
+.music-hero-clean .music-hero-copy {
+  max-width: 980px;
+}
+
+.music-hero-clean .music-hero-copy h1 {
+  max-width: 900px;
+}

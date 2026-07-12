@@ -3,58 +3,41 @@ import "../styles/birthdayPreview.css";
 
 const featureCards = [
   {
-   icon: "🎧",
-   title: "K-pop Music Player",
-   text: "No Way Back, Moonstruck, Britney vibes, floating lyrics, CD spin, and concert lights.",
-   tag: "Open feature",
-   link: "/birthday-music",
+    icon: "🎧",
+    title: "Music Lounge",
+    text: "A private little music corner with songs that feel like your different moods.",
+    link: "/birthday-music",
   },
- {
-  icon: "📸",
-  title: "Photocard Album",
-  text: "Flip-card memories, emerald foil shine, white rose details, and unlockable photocards.",
-  tag: "Open feature",
-  link: "/birthday-photocards",
-},
-{
-  icon: "💚",
-  title: "Choose Your Mood",
-  text: "Each mood changes visuals, music suggestions, comforting messages, and tiny effects.",
-  tag: "Open feature",
-  link: "/choose-mood",
-},
-{
-  icon: "🤍",
-  title: "White Roses",
-  text: "A soft rose garden with hidden messages, calm music, and personal image spaces.",
-  tag: "Open feature",
-  link: "/white-roses",
-},
-{
-  icon: "🎬",
-  title: "Birthday Quiz",
-  text: "A K-pop and K-drama personality mini-game that reveals her birthday universe.",
-  tag: "Open feature",
-  link: "/birthday-quiz",
-},
+  {
+    icon: "📸",
+    title: "Memory Album",
+    text: "Soft photo-card memories, tiny notes, and moments kept like little scenes.",
+    link: "/birthday-photocards",
+  },
+  {
+    icon: "💚",
+    title: "Choose Your Mood",
+    text: "Pick how the day feels, and the page changes its music and weather.",
+    link: "/choose-mood",
+  },
+  {
+    icon: "🤍",
+    title: "White Roses",
+    text: "A quiet garden of white roses, gentle notes.",
+    link: "/white-roses",
+  },
+  {
+    icon: "🎬",
+    title: "Birthday Quiz",
+    text: "just a quizzie, find out for yourself.",
+    link: "/birthday-quiz",
+  },
   {
     icon: "💌",
     title: "Birthday Letter",
-    text: "A sealed emerald letter reveal that opens beautifully on 16 Aug 2026.",
-    tag: "Main surprise",
+    text: "The final letter stays sealed until the birthday moment arrives.",
+    link: "/final-letter",
   },
-];
-
-const personalDetails = [
-  "Emerald green",
-  "No Way Back",
-  "Moonstruck",
-  "Britney Spears",
-  "White roses",
-  "Jaguars",
-  "Tigers",
-  "Bikes",
-  "Harry Potter",
 ];
 
 export default function BirthdayPreview() {
@@ -68,54 +51,34 @@ export default function BirthdayPreview() {
           <p>NOTES FOR YOUR HEART.</p>
         </div>
 
-        <div className="preview-edition-title">
-          Birthday Edition
-        </div>
+        <div className="preview-edition-title">Birthday Edition</div>
 
         <p className="preview-hero-text">
-          A hidden birthday update with K-pop lights, emerald glow, white roses,
-          magical details, tiny jokes, and soft comfort corners made just for her.
+          Well, something special created just for a amazing girl. 
+          yk whom am I talking about, Miss.Sassy Pageant? don't ya? hehehehe
         </p>
-
-        <div className="preview-detail-cloud">
-          {personalDetails.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
       </section>
 
-<section className="preview-feature-grid">
-  {featureCards.map((feature) => {
-    const CardTag = feature.link ? Link : "article";
-
-    return (
-      <CardTag
-        to={feature.link}
-        className="preview-feature-card"
-        key={feature.title}
-      >
-        <div className="preview-feature-icon">{feature.icon}</div>
-        <h2>{feature.title}</h2>
-        <p>{feature.text}</p>
-        <span>{feature.tag}</span>
-      </CardTag>
-    );
-  })}
-</section>
-
-      <section className="preview-joke-vault">
-        <h2>Inside Joke Vault</h2>
-        <p>
-          Hidden unlocks planned for Tata Consultancy Cervices, the kneething
-          joke, and the legendary “never eats dinner” reminder.
-        </p>
+      <section className="preview-feature-grid">
+        {featureCards.map((feature) => (
+          <Link
+            to={feature.link}
+            className="preview-feature-card"
+            key={feature.title}
+          >
+            <div className="preview-feature-icon">{feature.icon}</div>
+            <h2>{feature.title}</h2>
+            <p>{feature.text}</p>
+            <span>Open</span>
+          </Link>
+        ))}
       </section>
 
       <section className="preview-actions">
         <Link to="/">🌙 Back to Classic Home</Link>
-        <Link to="/memories">📸 Current Memories</Link>
+        <Link to="/memories">📸 Memories</Link>
         <Link to="/wheel">🎡 Wheel</Link>
-        <Link to="/tulips">🌷 Tulips</Link>
+        <Link to="/white-roses">🤍 White Roses</Link>
         <Link to="/cat">🐈 Emergency Cat</Link>
       </section>
     </main>

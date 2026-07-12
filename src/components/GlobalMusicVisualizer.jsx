@@ -18,9 +18,7 @@ export default function GlobalMusicVisualizer() {
   return (
     <aside className="global-visualizer birthday-player--compact">
       <div className="gv-song-info">
-        <div className={isPlaying ? "gv-disc spinning" : "gv-disc"}>
-          ♪
-        </div>
+        <div className={isPlaying ? "gv-disc spinning" : "gv-disc"}>♪</div>
 
         <div>
           <p>{currentSong.title}</p>
@@ -37,7 +35,7 @@ export default function GlobalMusicVisualizer() {
       </div>
 
       <div className="gv-status">
-        {audioStatus === "missing" ? "audio file pending" : currentSong.mood}
+        {audioStatus === "missing" ? "audio pending" : "playing softly"}
       </div>
 
       <div className="gv-controls">

@@ -7,64 +7,59 @@ import "../styles/chooseMood.css";
 
 const moods = [
   {
-    id: "main-character",
+    id: "confidence",
     emoji: "💚",
-    title: "Main Character Comeback",
-    subtitle: "For the days when she needs stage lights and confidence.",
+    title: "I need confidence",
+    subtitle: "For the days when you need to remember who you are.",
     weather: "clear",
     gradient: "emerald",
     message:
-      "Reminder: soft people can still be powerful. Today is not bigger than her. She gets to walk back into the scene like the chorus just started.",
+      "You do not have to become someone else to be enough. You already carry your own light, even on days when you forget it.",
     songs: ["No Way Back", "Fire", "Halazia"],
-    effects: ["emerald glow", "concert lights", "comeback energy"],
   },
   {
-    id: "soft-moon",
+    id: "quiet",
     emoji: "🌙",
-    title: "Soft Moon Night",
-    subtitle: "For quiet feelings, slow breathing, and gentle comfort.",
+    title: "I need quiet",
+    subtitle: "For slow nights, tired thoughts, and softer breathing.",
     weather: "clear",
     gradient: "moon",
     message:
-      "Some nights do not need solving. Some nights only need softness, music, water, and one tiny reminder that she is still doing okay.",
+      "Not every feeling needs to be explained tonight. Some nights only need water, music, a little rest, and no pressure to be okay instantly.",
     songs: ["Moonstruck", "Yellow", "See You Again"],
-    effects: ["moonlight", "soft stars", "slow comfort"],
   },
   {
-    id: "rain-scene",
+    id: "rain",
     emoji: "🌧️",
-    title: "K-drama Rain Scene",
-    subtitle: "For dramatic window-staring and almost-confession energy.",
+    title: "I need a rain scene",
+    subtitle: "For when everything feels a little too much.",
     weather: "rain",
     gradient: "rain",
     message:
-      "Cue the rain, cue the OST. Even if today feels heavy, this is still only one scene — not the whole story.",
+      "Even heavy days are still just scenes. They pass. They soften. And you don't have to carry the whole story at once.",
     songs: ["Moonlight", "I Wanna Be Yours", "All The Stars"],
-    effects: ["rain", "OST mood", "cinematic ache"],
   },
   {
-    id: "pop-icon",
+    id: "pretty",
     emoji: "💖",
-    title: "Pop Icon Mode",
-    subtitle: "For dramatic entrances, attitude, and Britney-level confidence.",
+    title: "I need to feel pretty",
+    subtitle: "For confidence, drama, attitude, and a tiny sparkle.",
     weather: "clear",
     gradient: "pink",
     message:
-      "Icon behavior only. She does not need permission to be loud, pretty, funny, dramatic, soft, and completely herself.",
+      "you are allowed to be soft, funny, dramatic, pretty, quiet, loud, and completely yourself — all at the same time.",
     songs: ["Oops!... I Did It Again", "Gimme More", "The Sweet Escape"],
-    effects: ["sparkle", "pop girl energy", "main pop moment"],
   },
   {
     id: "comfort",
-    emoji: "🤍",
-    title: "Comfort Corner",
-    subtitle: "For tired days, overthinking, and tiny healing moments.",
+    emoji: "❄️",
+    title: "I need comfort",
+    subtitle: "For tired days, overthinking, and your favorite weather.",
     weather: "snow",
     gradient: "comfort",
     message:
-      "Eat something, drink water, rest your brain, and stop fighting the whole universe tonight. She deserves softness too.",
+      "Eat something, drink water, rest your brain, and let the snow take over for a little while. you deserve a softer night too.",
     songs: ["Yellow", "Float 2.0", "See You Again"],
-    effects: ["white glow", "snow", "safe corner"],
   },
 ];
 
@@ -97,13 +92,13 @@ export default function ChooseMood() {
   return (
     <main className={`choose-mood-page mood-${activeMood.gradient}`}>
       <section className="choose-mood-hero">
-        <p className="choose-mood-kicker">MOOD SELECTOR</p>
+        <p className="choose-mood-kicker">HOW DOES TODAY FEEL?</p>
 
-        <h1>Choose Your Mood</h1>
+        <h1>Choose your mood</h1>
 
         <p>
-          Pick how the day feels, and this little corner changes its music,
-          weather, color, and comfort message for her.
+          Pick what you need right now. The music, weather, color, and message
+          will change with it.
         </p>
 
         <div className="choose-mood-actions">
@@ -117,7 +112,9 @@ export default function ChooseMood() {
           {moods.map((mood) => (
             <button
               key={mood.id}
-              className={activeMood.id === mood.id ? "mood-option active" : "mood-option"}
+              className={
+                activeMood.id === mood.id ? "mood-option active" : "mood-option"
+              }
               onClick={() => chooseMood(mood)}
             >
               <span>{mood.emoji}</span>
@@ -136,9 +133,7 @@ export default function ChooseMood() {
           <h2>{activeMood.title}</h2>
           <p className="mood-preview-subtitle">{activeMood.subtitle}</p>
 
-          <div className="mood-message-box">
-            “{activeMood.message}”
-          </div>
+          <div className="mood-message-box">“{activeMood.message}”</div>
 
           <div className="mood-song-panel">
             <h3>Suggested soundtrack</h3>
@@ -154,12 +149,6 @@ export default function ChooseMood() {
                   <small>{song.artist}</small>
                 </div>
               </button>
-            ))}
-          </div>
-
-          <div className="mood-effect-tags">
-            {activeMood.effects.map((effect) => (
-              <span key={effect}>{effect}</span>
             ))}
           </div>
         </article>
