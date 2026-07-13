@@ -1,0 +1,516 @@
+/* ======================================================
+   BEAUTIFUL SNOW MODE
+   Her favorite weather: layered, soft, icy, emerald-tinted
+====================================================== */
+
+.snow-upgrade {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* soft icy atmosphere behind the snow */
+.snow-atmosphere {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(230, 255, 255, 0.18), transparent 34%),
+    radial-gradient(circle at 82% 16%, rgba(95, 255, 205, 0.12), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(190, 225, 255, 0.12), transparent 44%),
+    linear-gradient(
+      180deg,
+      rgba(205, 235, 255, 0.07),
+      rgba(255, 255, 255, 0.025),
+      rgba(95, 255, 205, 0.035)
+    );
+  filter: blur(2px);
+  opacity: 0.92;
+  mix-blend-mode: screen;
+}
+
+/* subtle moonlit glow, not heavy */
+.snow-moon-glow {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 240, 0.22), transparent 58%),
+    radial-gradient(circle, rgba(115, 255, 215, 0.12), transparent 70%);
+  filter: blur(22px);
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+
+.snow-layer {
+  position: absolute;
+  inset: -15vh 0 0;
+  z-index: 1;
+}
+
+.snow-layer-far {
+  opacity: 0.78;
+}
+
+.snow-layer-mid {
+  opacity: 0.92;
+}
+
+.snow-layer-near {
+  opacity: 1;
+}
+
+.snowflake {
+  position: absolute;
+  left: var(--left);
+  top: -12vh;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--size);
+  height: var(--size);
+
+  color: rgba(255, 255, 255, var(--opacity));
+  font-size: var(--size);
+  line-height: 1;
+
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.86),
+    0 0 18px rgba(180, 230, 255, 0.42),
+    0 0 28px rgba(95, 255, 205, 0.18);
+
+  filter: blur(var(--blur));
+  transform: translate3d(0, 0, 0) rotate(var(--rotate));
+
+  animation:
+    snowFall var(--duration) linear infinite,
+    snowSway calc(var(--duration) * 0.65) ease-in-out infinite alternate;
+
+  animation-delay: var(--delay), calc(var(--delay) * -0.4);
+  will-change: transform, opacity;
+}
+
+/* special white-heart flakes, rare and soft */
+.snowflake.special {
+  color: rgba(255, 248, 252, 0.92);
+  font-size: calc(var(--size) * 0.82);
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 24px rgba(255, 210, 232, 0.44),
+    0 0 38px rgba(95, 255, 205, 0.26);
+  animation:
+    snowFall var(--duration) linear infinite,
+    snowSway calc(var(--duration) * 0.7) ease-in-out infinite alternate,
+    specialSnowPulse 2.7s ease-in-out infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform:
+      translate3d(0, -14vh, 0)
+      rotate(var(--rotate))
+      scale(0.88);
+    opacity: 0;
+  }
+
+  9% {
+    opacity: var(--opacity);
+  }
+
+  88% {
+    opacity: var(--opacity);
+  }
+
+  100% {
+    transform:
+      translate3d(var(--drift), 118vh, 0)
+      rotate(calc(var(--rotate) + 260deg))
+      scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes snowSway {
+  from {
+    margin-left: -18px;
+  }
+
+  to {
+    margin-left: 18px;
+  }
+}
+
+@keyframes specialSnowPulse {
+  0%,
+  100% {
+    filter: blur(var(--blur)) brightness(1);
+  }
+
+  50% {
+    filter: blur(var(--blur)) brightness(1.28);
+  }
+}
+
+/* far layer feels tiny and cinematic */
+.snow-layer-far .snowflake {
+  text-shadow:
+    0 0 7px rgba(255, 255, 255, 0.64),
+    0 0 14px rgba(190, 230, 255, 0.22);
+}
+
+/* mid layer is the main snow */
+.snow-layer-mid .snowflake {
+  text-shadow:
+    0 0 9px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(170, 225, 255, 0.35),
+    0 0 30px rgba(95, 255, 205, 0.16);
+}
+
+/* near layer gives depth */
+.snow-layer-near .snowflake {
+  text-shadow:
+    0 0 11px rgba(255, 255, 255, 0.9),
+    0 0 26px rgba(190, 235, 255, 0.46),
+    0 0 40px rgba(95, 255, 205, 0.22);
+}
+
+/* Birthday Preview: snow should feel extra magical there */
+.app-weather-route--birthday-preview .snow-upgrade {
+  z-index: 5;
+}
+
+.app-weather-route--birthday-preview .snow-atmosphere {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(235, 255, 255, 0.2), transparent 34%),
+    radial-gradient(circle at 80% 18%, rgba(95, 255, 205, 0.105), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(190, 225, 255, 0.13), transparent 44%),
+    linear-gradient(
+      180deg,
+      rgba(220, 242, 255, 0.08),
+      rgba(255, 255, 255, 0.03),
+      rgba(95, 255, 205, 0.03)
+    );
+}
+
+.app-weather-route--birthday-preview .snowflake {
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.92),
+    0 0 22px rgba(190, 230, 255, 0.5),
+    0 0 34px rgba(95, 255, 205, 0.22);
+}
+
+/* Choose Mood snow/comfort mode can feel a little more intimate */
+.mood-comfort .snow-upgrade .snow-atmosphere {
+  opacity: 1;
+}
+
+/* Mobile: still pretty, but lighter for performance */
+@media (max-width: 720px) {
+  .snow-atmosphere {
+    opacity: 0.78;
+  }
+
+  .snow-moon-glow {
+    width: 310px;
+    height: 310px;
+    top: -90px;
+    right: -120px;
+  }
+
+  .snow-layer-far .snowflake {
+    opacity: 0.7;
+  }
+
+  .snow-layer-near .snowflake {
+    font-size: calc(var(--size) * 0.88);
+  }
+}
+
+/* Very small phones: reduce visual density slightly */
+@media (max-width: 420px) {
+  .snow-layer-far {
+    opacity: 0.55;
+  }
+
+  .snow-layer-mid {
+    opacity: 0.82;
+  }
+
+  .snow-layer-near {
+    opacity: 0.88;
+  }
+
+  .snowflake.special {
+    display: none;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none !important;
+    opacity: 0.35;
+  }
+
+  .snow-atmosphere,
+  .snow-moon-glow {
+    animation: none !important;
+  }
+}
+/* ======================================================
+   SNOW UPGRADE 2 — CINEMATIC AURORA + CRYSTAL SPARKLES
+====================================================== */
+
+.snow-aurora {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(34px);
+  opacity: 0.55;
+}
+
+.snow-aurora-one {
+  top: 4%;
+  left: -12%;
+  width: 72vw;
+  height: 26vh;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(95, 255, 205, 0.18),
+    rgba(205, 235, 255, 0.12),
+    transparent
+  );
+  transform: rotate(-8deg);
+  animation: snowAuroraMove 9s ease-in-out infinite alternate;
+}
+
+.snow-aurora-two {
+  top: 18%;
+  right: -18%;
+  width: 68vw;
+  height: 22vh;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(180, 150, 255, 0.13),
+    rgba(95, 255, 205, 0.13),
+    transparent
+  );
+  transform: rotate(10deg);
+  animation: snowAuroraMoveTwo 11s ease-in-out infinite alternate;
+}
+
+@keyframes snowAuroraMove {
+  from {
+    transform: translateX(-2%) rotate(-8deg);
+    opacity: 0.38;
+  }
+
+  to {
+    transform: translateX(6%) rotate(-5deg);
+    opacity: 0.62;
+  }
+}
+
+@keyframes snowAuroraMoveTwo {
+  from {
+    transform: translateX(4%) rotate(10deg);
+    opacity: 0.32;
+  }
+
+  to {
+    transform: translateX(-5%) rotate(7deg);
+    opacity: 0.56;
+  }
+}
+
+/* soft snowy glow at bottom, like snow collecting near the frame */
+.snow-bottom-glow {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -18%;
+  height: 32vh;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+    radial-gradient(circle at 30% 20%, rgba(95, 255, 205, 0.08), transparent 58%),
+    radial-gradient(circle at 70% 20%, rgba(190, 225, 255, 0.1), transparent 58%);
+  filter: blur(26px);
+  opacity: 0.8;
+  mix-blend-mode: screen;
+}
+
+/* tiny non-pattern sparkles in the air */
+.snow-sparkle-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.snow-sparkle {
+  position: absolute;
+  left: var(--spark-left);
+  top: var(--spark-top);
+  width: var(--spark-size);
+  height: var(--spark-size);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, var(--spark-opacity));
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.9),
+    0 0 18px rgba(190, 230, 255, 0.42),
+    0 0 28px rgba(95, 255, 205, 0.2);
+  animation: snowSparklePulse 3.4s ease-in-out infinite;
+  animation-delay: var(--spark-delay);
+}
+
+@keyframes snowSparklePulse {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.72);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* prettier flakes: softer, more crystal-like */
+.snowflake {
+  font-family:
+    "Times New Roman",
+    Georgia,
+    serif;
+  text-shadow:
+    0 0 7px rgba(255, 255, 255, 0.95),
+    0 0 16px rgba(205, 238, 255, 0.52),
+    0 0 30px rgba(95, 255, 205, 0.2),
+    0 0 44px rgba(180, 150, 255, 0.12) !important;
+}
+
+/* near flakes become more elegant instead of bulky */
+.snow-layer-near .snowflake {
+  opacity: calc(var(--opacity) * 0.92);
+  filter: blur(var(--blur)) drop-shadow(0 0 9px rgba(255, 255, 255, 0.36));
+}
+
+/* special heart flakes should feel rare, not loud */
+.snowflake.special {
+  opacity: 0.82;
+  transform-origin: center;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 24px rgba(255, 210, 232, 0.36),
+    0 0 40px rgba(95, 255, 205, 0.22) !important;
+}
+
+/* Birthday preview gets the prettiest snow atmosphere */
+.app-weather-route--birthday-preview .snow-aurora-one {
+  opacity: 0.72;
+}
+
+.app-weather-route--birthday-preview .snow-aurora-two {
+  opacity: 0.62;
+}
+
+.app-weather-route--birthday-preview .snow-bottom-glow {
+  opacity: 0.95;
+}
+
+.app-weather-route--birthday-preview .snow-sparkle {
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 22px rgba(205, 238, 255, 0.52),
+    0 0 34px rgba(95, 255, 205, 0.28);
+}
+
+/* make the page feel colder and more magical only when snow is active */
+.app-weather-route--birthday-preview .snow-upgrade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.035), transparent 42%),
+    linear-gradient(
+      180deg,
+      rgba(210, 235, 255, 0.035),
+      transparent 48%,
+      rgba(95, 255, 205, 0.025)
+    );
+  mix-blend-mode: screen;
+}
+
+/* Mobile: keep it pretty but not too heavy */
+@media (max-width: 720px) {
+  .snow-aurora-one,
+  .snow-aurora-two {
+    opacity: 0.36;
+    filter: blur(38px);
+  }
+
+  .snow-sparkle {
+    opacity: 0.7;
+  }
+
+  .snow-bottom-glow {
+    opacity: 0.58;
+  }
+}
+
+@media (max-width: 420px) {
+  .snow-sparkle-field {
+    display: none;
+  }
+
+  .snow-aurora-one,
+  .snow-aurora-two {
+    opacity: 0.28;
+  }
+}
+/* Keeps upgraded snow visible after moving weather into overlay layer */
+.weather-overlay-layer .snow-upgrade {
+  z-index: 61 !important;
+}
+
+.weather-overlay-layer .rain {
+  z-index: 61 !important;
+}
+
+.weather-overlay-layer .fog {
+  z-index: 60 !important;
+}
+
+/* Prevent weather from blocking UI visually too much */
+.weather-overlay-layer {
+  mix-blend-mode: screen;
+}
+
+/* On Choose Mood, let weather feel slightly stronger */
+.app-weather-route--choose-mood .snow-upgrade {
+  opacity: 1;
+}
+
+.app-weather-route--choose-mood .rain {
+  opacity: 1 !important;
+}
+
+.app-weather-route--choose-mood .fog {
+  opacity: 0.22 !important;
+}

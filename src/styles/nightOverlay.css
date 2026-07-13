@@ -1,0 +1,390 @@
+/* ======================================================
+   CLEAR / NIGHT WEATHER OVERLAY
+   Makes moon weather visible over every page
+====================================================== */
+
+.night-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 62;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.night-overlay-moon {
+  position: absolute;
+  top: 9%;
+  right: 9%;
+  z-index: 2;
+
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+
+  border-radius: 999px;
+
+  font-size: 3.2rem;
+
+  background:
+    radial-gradient(circle, rgba(255, 255, 220, 0.16), transparent 58%),
+    rgba(255, 255, 255, 0.04);
+
+  filter:
+    drop-shadow(0 0 22px rgba(255, 255, 220, 0.42))
+    drop-shadow(0 0 44px rgba(95, 255, 205, 0.16));
+
+  opacity: 0.76;
+  animation: nightMoonFloat 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes nightMoonFloat {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+
+  to {
+    transform: translateY(10px) rotate(3deg);
+  }
+}
+
+.night-emerald-haze {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  filter: blur(54px);
+  opacity: 0.5;
+}
+
+.night-emerald-haze-one {
+  top: 8%;
+  left: -12%;
+  width: 58vw;
+  height: 28vh;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(95, 255, 205, 0.13),
+    rgba(255, 255, 255, 0.045),
+    transparent
+  );
+  transform: rotate(-9deg);
+}
+
+.night-emerald-haze-two {
+  right: -18%;
+  bottom: 8%;
+  width: 58vw;
+  height: 30vh;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(170, 135, 255, 0.1),
+    rgba(95, 255, 205, 0.1),
+    transparent
+  );
+  transform: rotate(8deg);
+}
+
+.night-stars,
+.night-glow-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.night-star {
+  position: absolute;
+  left: var(--star-left);
+  top: var(--star-top);
+
+  width: var(--star-size);
+  height: var(--star-size);
+
+  border-radius: 999px;
+  background: rgba(255, 255, 255, var(--star-opacity));
+
+  box-shadow:
+    0 0 7px rgba(255, 255, 255, 0.86),
+    0 0 18px rgba(185, 225, 255, 0.34),
+    0 0 26px rgba(95, 255, 205, 0.14);
+
+  animation: nightStarTwinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--star-delay);
+}
+
+@keyframes nightStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.72);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.night-glow-dot {
+  position: absolute;
+  left: var(--dot-left);
+  top: var(--dot-top);
+
+  width: var(--dot-size);
+  height: var(--dot-size);
+
+  border-radius: 999px;
+  background: rgba(255, 235, 145, 0.76);
+
+  box-shadow:
+    0 0 10px rgba(255, 238, 170, 0.82),
+    0 0 24px rgba(255, 220, 105, 0.42),
+    0 0 34px rgba(95, 255, 205, 0.18);
+
+  animation: nightGlowDrift var(--dot-duration) ease-in-out infinite alternate;
+  animation-delay: var(--dot-delay);
+}
+
+@keyframes nightGlowDrift {
+  from {
+    opacity: 0.22;
+    transform: translate3d(-8px, 4px, 0) scale(0.72);
+  }
+
+  to {
+    opacity: 0.82;
+    transform: translate3d(10px, -12px, 0) scale(1.08);
+  }
+}
+
+.night-shooting-star {
+  position: absolute;
+  z-index: 2;
+
+  width: 230px;
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    rgba(95, 255, 205, 0.56)
+  );
+
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.78),
+    0 0 24px rgba(95, 255, 205, 0.34);
+
+  opacity: 0;
+  transform: rotate(-34deg);
+  animation: nightShoot 7.5s ease-in-out infinite;
+}
+
+.night-shooting-star-one {
+  top: 18%;
+  left: -18%;
+  animation-delay: 0.8s;
+}
+
+.night-shooting-star-two {
+  top: 44%;
+  left: -24%;
+  animation-delay: 3.8s;
+}
+
+.night-shooting-star-three {
+  top: 28%;
+  right: -22%;
+  animation-delay: 6.2s;
+  transform: rotate(-42deg);
+}
+
+@keyframes nightShoot {
+  0%,
+  58% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-34deg);
+  }
+
+  64% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(125vw, 70vh, 0) rotate(-34deg);
+  }
+}
+
+/* Page-specific boost */
+.app-weather-route--birthday-preview .night-overlay,
+.app-weather-route--choose-mood .night-overlay,
+.app-weather-route--birthday-music .night-overlay {
+  opacity: 1;
+}
+
+.app-weather-route--birthday-preview .night-overlay-moon,
+.app-weather-route--choose-mood .night-overlay-moon,
+.app-weather-route--birthday-music .night-overlay-moon {
+  opacity: 0.85;
+}
+
+/* Mobile: softer, less clutter */
+@media (max-width: 720px) {
+  .night-overlay-moon {
+    top: 9%;
+    right: 5%;
+    width: 66px;
+    height: 66px;
+    font-size: 2.3rem;
+    opacity: 0.68;
+  }
+
+  .night-shooting-star {
+    width: 160px;
+  }
+
+  .night-glow-dot {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 420px) {
+  .night-glow-dots {
+    display: none;
+  }
+
+  .night-emerald-haze {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-overlay-moon,
+  .night-star,
+  .night-glow-dot,
+  .night-shooting-star {
+    animation: none !important;
+  }
+}
+/* ======================================================
+   NIGHT OVERLAY — HOME-STYLE SHOOTING STAR FIX
+   Makes moon-mode shooting stars move like original home page
+====================================================== */
+
+.night-shooting-star {
+  position: absolute;
+  z-index: 2;
+
+  width: 190px !important;
+  height: 2px !important;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.95),
+    rgba(135, 255, 220, 0.45),
+    rgba(255, 255, 255, 0)
+  ) !important;
+
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.72),
+    0 0 22px rgba(135, 255, 220, 0.3) !important;
+
+  opacity: 0;
+  transform-origin: center;
+  animation: nightHomeStyleShoot 7.8s linear infinite !important;
+}
+
+/* reset positions so all stars enter naturally from the left */
+.night-shooting-star-one {
+  top: 18% !important;
+  left: -26% !important;
+  right: auto !important;
+  --shoot-angle: -32deg;
+  --shoot-y: 0px;
+  animation-delay: 0.8s !important;
+}
+
+.night-shooting-star-two {
+  top: 42% !important;
+  left: -32% !important;
+  right: auto !important;
+  --shoot-angle: -32deg;
+  --shoot-y: 30px;
+  animation-delay: 3.6s !important;
+}
+
+.night-shooting-star-three {
+  top: 28% !important;
+  left: -30% !important;
+  right: auto !important;
+  --shoot-angle: -32deg;
+  --shoot-y: -18px;
+  animation-delay: 6.1s !important;
+}
+
+@keyframes nightHomeStyleShoot {
+  0% {
+    opacity: 0;
+    transform:
+      translate3d(-10vw, var(--shoot-y), 0)
+      rotate(var(--shoot-angle));
+  }
+
+  7% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.95;
+  }
+
+  28% {
+    opacity: 0.9;
+  }
+
+  42% {
+    opacity: 0;
+    transform:
+      translate3d(118vw, calc(var(--shoot-y) + 72px), 0)
+      rotate(var(--shoot-angle));
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(118vw, calc(var(--shoot-y) + 72px), 0)
+      rotate(var(--shoot-angle));
+  }
+}
+
+/* Slightly smaller and softer on mobile */
+@media (max-width: 720px) {
+  .night-shooting-star {
+    width: 140px !important;
+    height: 1.6px !important;
+  }
+
+  .night-shooting-star-one {
+    top: 20% !important;
+  }
+
+  .night-shooting-star-two {
+    top: 46% !important;
+  }
+
+  .night-shooting-star-three {
+    top: 34% !important;
+  }
+}

@@ -18,6 +18,7 @@ import SurpriseRoom from "./pages/SurpriseRoom";
 import ChooseMood from "./pages/ChooseMood";
 import WhiteRoses from "./pages/WhiteRoses";
 import BirthdayQuiz from "./pages/BirthdayQuiz";
+import NightOverlay from "./components/NightOverlay";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
@@ -49,6 +50,23 @@ function VisualLayer({ children }) {
         position: "fixed",
         inset: 0,
         zIndex: 0,
+        pointerEvents: "none",
+        overflow: "hidden",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function WeatherOverlayLayer({ children }) {
+  return (
+    <div
+      className="weather-overlay-layer"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 60,
         pointerEvents: "none",
         overflow: "hidden",
       }}
@@ -99,9 +117,6 @@ function App() {
             <Fireflies />
             <Petals />
             <HeartCursor />
-            <Rain />
-            <Snow />
-            <Fog />
           </VisualLayer>
 
           <PageLayer>
@@ -141,6 +156,13 @@ function App() {
                 <Route path="/surprise-room" element={<SurpriseRoom />} />
               </Routes>
             </div>
+
+            <WeatherOverlayLayer>
+              <NightOverlay />
+              <Rain />
+              <Snow />
+              <Fog />
+            </WeatherOverlayLayer>
           </PageLayer>
 
           <GlobalMusicVisualizer />
