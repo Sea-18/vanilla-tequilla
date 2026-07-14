@@ -24,7 +24,6 @@ canvas {
 .birthday-preview-page,
 .birthday-music-page,
 .photocard-page,
-.birthday-quiz-page,
 .choose-mood-page,
 .white-roses-page,
 .memory-page,
@@ -64,7 +63,6 @@ canvas {
 .preview-edition-title h1,
 .music-hero-copy h1,
 .photocard-hero h1,
-.birthday-quiz-hero h1,
 .choose-mood-hero h1,
 .white-roses-hero h1,
 .secret-header h1,
@@ -82,7 +80,6 @@ canvas {
   .birthday-preview-page,
   .birthday-music-page,
   .photocard-page,
-  .birthday-quiz-page,
   .choose-mood-page,
   .white-roses-page,
   .memory-page,
@@ -103,7 +100,6 @@ canvas {
   .birthday-preview-hero,
   .music-hero-copy,
   .photocard-hero,
-  .birthday-quiz-hero,
   .choose-mood-hero,
   .white-roses-hero,
   .memory-header,
@@ -150,7 +146,6 @@ canvas {
   }
 
   .preview-actions,
-  .birthday-quiz-actions,
   .white-roses-actions,
   .choose-mood-actions,
   .quiz-result-actions {
@@ -159,7 +154,6 @@ canvas {
   }
 
   .preview-actions a,
-  .birthday-quiz-actions a,
   .white-roses-actions button,
   .choose-mood-actions a,
   .quiz-result-actions button,
@@ -188,7 +182,6 @@ canvas {
   .preview-hero-text,
   .music-hero-description,
   .photocard-hero-text,
-  .birthday-quiz-hero p,
   .choose-mood-hero p,
   .white-roses-hero p,
   .secret-header p {

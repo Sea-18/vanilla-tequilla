@@ -17,7 +17,6 @@ import FinalLetter from "./pages/FinalLetter";
 import SurpriseRoom from "./pages/SurpriseRoom";
 import ChooseMood from "./pages/ChooseMood";
 import WhiteRoses from "./pages/WhiteRoses";
-import BirthdayQuiz from "./pages/BirthdayQuiz";
 import NightOverlay from "./components/NightOverlay";
 
 import Background from "./components/Background";
@@ -129,7 +128,6 @@ function App() {
                 <Route path="/classic" element={<Home />} />
 
                 <Route path="/birthday-preview" element={<BirthdayPreview />} />
-                <Route path="/birthday-quiz" element={<BirthdayQuiz />} />
                 <Route path="/birthday-music" element={<BirthdayMusic />} />
                 <Route
                   path="/birthday-photocards"

@@ -11,7 +11,7 @@ const featureCards = [
   {
     icon: "📸",
     title: "Memory Album",
-    text: "Soft photo-card memories, tiny notes, and moments kept like little scenes.",
+    text: "Just some pics to express those little moments hehehehe.",
     link: "/birthday-photocards",
   },
   {
@@ -25,12 +25,6 @@ const featureCards = [
     title: "White Roses",
     text: "A quiet garden of white roses, gentle notes.",
     link: "/white-roses",
-  },
-  {
-    icon: "🎬",
-    title: "Birthday Quiz",
-    text: "just a quizzie, find out for yourself.",
-    link: "/birthday-quiz",
   },
   {
     icon: "💌",
