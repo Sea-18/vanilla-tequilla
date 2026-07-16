@@ -6,6 +6,7 @@ export const memeMirrorReactions = [
     title: "Cutie mode activated",
     message: "",
     image: "/meme-mirror/memes/01-victory.jpg",
+    mediaType: "image",
     prompt: "Show a peace sign",
   },
   {
@@ -15,6 +16,7 @@ export const memeMirrorReactions = [
     title: "Approved by the supremacy",
     message: "",
     image: "/meme-mirror/memes/02-thumb-up.jpg",
+    mediaType: "image",
     prompt: "Give the camera a thumbs up",
   },
   {
@@ -24,6 +26,7 @@ export const memeMirrorReactions = [
     title: "Absolutely not",
     message: "",
     image: "/meme-mirror/memes/03-thumb-down.jpg",
+    mediaType: "image",
     prompt: "Give the camera a thumbs down",
   },
   {
@@ -33,6 +36,7 @@ export const memeMirrorReactions = [
     title: "STOPPAAAAAAAA",
     message: "",
     image: "/meme-mirror/memes/04-open-palm.jpg",
+    mediaType: "image",
     prompt: "Hold up an open palm",
   },
   {
@@ -41,7 +45,8 @@ export const memeMirrorReactions = [
     label: "Closed fist",
     title: "Tiny, literally hehehe but ready for a fight",
     message: "",
-    image: "/meme-mirror/memes/05-closed-fist.jpg",
+    image: "/meme-mirror/memes/05-closed-fist.mp4",
+    mediaType: "video",
     prompt: "Make a closed fist",
   },
   {
@@ -51,6 +56,7 @@ export const memeMirrorReactions = [
     title: "seems like u have one important point",
     message: "",
     image: "/meme-mirror/memes/06-pointing-up.jpg",
+    mediaType: "image",
     prompt: "Point one finger upward",
   },
   {
@@ -60,6 +66,7 @@ export const memeMirrorReactions = [
     title: "well somebody is in a mood",
     message: "",
     image: "/meme-mirror/memes/07-i-love-you.jpg",
+    mediaType: "image",
     prompt: "Show the Rock on hand sign",
   },
   {
@@ -68,7 +75,8 @@ export const memeMirrorReactions = [
     label: "Big smile",
     title: "Rare footage of her smiling",
     message: "",
-    image: "/meme-mirror/memes/08-smile.jpg",
+    image: "/meme-mirror/memes/08-smile.mp4",
+    mediaType: "video",
     prompt: "Give the camera a big smile",
   },
   {
@@ -78,6 +86,7 @@ export const memeMirrorReactions = [
     title: "Lol, that face is funny. I can't stop laughing",
     message: "",
     image: "/meme-mirror/memes/09-shocked.jpg",
+    mediaType: "image",
     prompt: "Open your mouth and raise your eyebrows",
   },
   {
@@ -86,7 +95,8 @@ export const memeMirrorReactions = [
     label: "Wink",
     title: "Suspicious behaviour detected",
     message: "",
-    image: "/meme-mirror/memes/10-wink.jpg",
+    image: "/meme-mirror/memes/10-wink.mp4",
+    mediaType: "video",
     prompt: "Wink clearly at the camera",
   },
   {
@@ -95,7 +105,8 @@ export const memeMirrorReactions = [
     label: "Kiss face",
     title: "ahem ahem ahem",
     message: "",
-    image: "/meme-mirror/memes/11-kiss.jpg",
+    image: "/meme-mirror/memes/11-kiss.mp4",
+    mediaType: "video",
     prompt: "Make an exaggerated kiss face",
   },
   {
@@ -105,6 +116,7 @@ export const memeMirrorReactions = [
     title: "GOOOOOOOOFFFFFFFYYYYYY",
     message: "",
     image: "/meme-mirror/memes/12-tongue-out.jpg",
+    mediaType: "image",
     prompt: "Stick your tongue out",
   },
   {
@@ -114,6 +126,7 @@ export const memeMirrorReactions = [
     title: "me when a couple breaking in front of me",
     message: "",
     image: "/meme-mirror/memes/13-eyes-closed.jpg",
+    mediaType: "image",
     prompt: "Close both eyes for a moment",
   },
   {
@@ -123,6 +136,7 @@ export const memeMirrorReactions = [
     title: "susssyyy baka",
     message: "",
     image: "/meme-mirror/memes/14-raised-brows.jpg",
+    mediaType: "image",
     prompt: "Raise your eyebrows without opening your mouth",
   },
   {
@@ -132,6 +146,7 @@ export const memeMirrorReactions = [
     title: "no time for sadness",
     message: "",
     image: "/meme-mirror/memes/15-pout.jpg",
+    mediaType: "image",
     prompt: "Make a dramatic sad or pouty face",
   },
   {
@@ -141,6 +156,7 @@ export const memeMirrorReactions = [
     title: "The og pose detected, my fav pose",
     message: "",
     image: "/meme-mirror/memes/16-victory-smile.jpg",
+    mediaType: "image",
     prompt: "Smile while showing a peace sign",
   },
   {
@@ -150,6 +166,7 @@ export const memeMirrorReactions = [
     title: "typa emote i hit when i get complimented",
     message: "",
     image: "/meme-mirror/memes/17-thumb-up-smile.jpg",
+    mediaType: "image",
     prompt: "Smile while giving a thumbs up",
   },
 {
@@ -159,6 +176,7 @@ export const memeMirrorReactions = [
   title: "Big ahem ahem ahem",
   message: "",
   image: "/meme-mirror/memes/18-finger-biting.jpg",
+  mediaType: "image",
   prompt: "Bring one fingertip gently near your mouth",
 },
   {
@@ -167,7 +185,8 @@ export const memeMirrorReactions = [
     label: "Open palm + shock",
     title: "Stop. Rewind. Explain immediately.",
     message: "",
-    image: "/meme-mirror/memes/19-open-palm-shocked.jpg",
+    image: "/meme-mirror/memes/19-open-palm-shocked.mp4",
+    mediaType: "video",
     prompt: "Look shocked while holding up an open palm",
   },
 {
@@ -177,6 +196,7 @@ export const memeMirrorReactions = [
   title: "Dangerous amounts of affection detected",
   message: "",
   image: "/meme-mirror/memes/20-heart-hands.jpg",
+  mediaType: "image",
   prompt: "Make a heart shape using both hands",
 },
 ];

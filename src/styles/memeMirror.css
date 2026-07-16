@@ -185,7 +185,8 @@
   to { transform: scale(1) rotate(0); opacity: 1; }
 }
 
-.meme-reaction-content img {
+.meme-reaction-content img,
+.meme-reaction-content video {
   width: 100%;
   aspect-ratio: 4 / 3;
   max-height: 410px;

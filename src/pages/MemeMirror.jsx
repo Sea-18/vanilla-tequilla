@@ -681,10 +681,22 @@ considerReaction(detection, now);
               <article className="meme-reaction-panel" aria-live="polite">
                 {activeReaction ? (
                   <div className="meme-reaction-content" key={activeReaction.key}>
-                    <img
-                      src={activeReaction.image}
-                      alt={`Meme for ${activeReaction.label}`}
-                    />
+                   {activeReaction.mediaType === "video" ? (
+  <video
+    key={activeReaction.image}
+    src={activeReaction.image}
+    aria-label={`Meme for ${activeReaction.label}`}
+    autoPlay
+    loop
+    muted
+    playsInline
+  />
+) : (
+  <img
+    src={activeReaction.image}
+    alt={`Meme for ${activeReaction.label}`}
+  />
+)}
                     <div className="meme-reaction-copy">
                       <span>{activeReaction.emoji} reaction detected</span>
                       <h2>{activeReaction.title}</h2>
