@@ -188,14 +188,16 @@
 .meme-reaction-content img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  max-height: 410px;
+  object-fit: contain;
   border-bottom: 1px solid rgba(155, 255, 204, 0.12);
-  background: #10261f;
+  background: #050d0a;
 }
 
 .meme-reaction-copy {
   padding: 25px 28px 30px;
 }
+
 
 .meme-reaction-copy > span {
   color: #91ffc7;

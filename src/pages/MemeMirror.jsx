@@ -21,9 +21,35 @@ const FACE_MODEL =
 
 const HAND_HOLD_MS = 430;
 const FACE_HOLD_MS = 620;
+const COMBO_HOLD_MS = 560;
 const HAND_INTERVAL_MS = 90;
 const FACE_INTERVAL_MS = 170;
 const REACTION_COOLDOWN_MS = 900;
+
+const FACIAL_REACTION_KEYS = new Set([
+  "Smile",
+  "Shocked",
+  "Wink",
+  "Kiss",
+  "TongueOut",
+  "EyesClosed",
+  "RaisedBrows",
+  "Pout",
+]);
+
+const COMBO_REACTION_KEYS = new Set([
+  "VictorySmile",
+  "ThumbUpSmile",
+  "OpenPalmShocked",
+  "FingerBiting",
+  "HeartHands",
+]);
+
+const COMBO_REACTION_MAP = {
+  "Victory+Smile": "VictorySmile",
+  "Thumb_Up+Smile": "ThumbUpSmile",
+  "Open_Palm+Shocked": "OpenPalmShocked",
+};
 
 function blendshapeMap(faceResult) {
   const categories = faceResult?.faceBlendshapes?.[0]?.categories ?? [];
@@ -31,6 +57,157 @@ function blendshapeMap(faceResult) {
   return Object.fromEntries(
     categories.map((category) => [category.categoryName, category.score])
   );
+}
+
+function landmarkDistance(firstPoint, secondPoint) {
+  if (!firstPoint || !secondPoint) return Infinity;
+
+  return Math.hypot(
+    firstPoint.x - secondPoint.x,
+    firstPoint.y - secondPoint.y
+  );
+}
+
+function averageLandmark(points) {
+  const validPoints = points.filter(Boolean);
+
+  if (!validPoints.length) {
+    return null;
+  }
+
+  const total = validPoints.reduce(
+    (sum, point) => ({
+      x: sum.x + point.x,
+      y: sum.y + point.y,
+    }),
+    { x: 0, y: 0 }
+  );
+
+  return {
+    x: total.x / validPoints.length,
+    y: total.y / validPoints.length,
+  };
+}
+
+function inferCustomPose(handResult, faceResult) {
+  const hands = handResult?.landmarks ?? [];
+
+  // Reaction 20: heart made using both hands.
+  if (hands.length >= 2) {
+    const firstHand = hands[0];
+    const secondHand = hands[1];
+
+    const indexTipDistance = landmarkDistance(
+      firstHand[8],
+      secondHand[8]
+    );
+
+    const thumbTipDistance = landmarkDistance(
+      firstHand[4],
+      secondHand[4]
+    );
+
+    const wristDistance = landmarkDistance(
+      firstHand[0],
+      secondHand[0]
+    );
+
+    const firstHandCurve = landmarkDistance(
+      firstHand[4],
+      firstHand[8]
+    );
+
+    const secondHandCurve = landmarkDistance(
+      secondHand[4],
+      secondHand[8]
+    );
+
+    const indexTipsTouching = indexTipDistance < 0.14;
+    const thumbTipsTouching = thumbTipDistance < 0.14;
+    const handsAreSeparated = wristDistance > 0.16;
+    const fingersAreCurved =
+      firstHandCurve > 0.055 &&
+      secondHandCurve > 0.055;
+
+    if (
+      indexTipsTouching &&
+      thumbTipsTouching &&
+      handsAreSeparated &&
+      fingersAreCurved
+    ) {
+      const score = Math.max(
+        0,
+        1 - Math.max(indexTipDistance, thumbTipDistance) / 0.14
+      );
+
+      return {
+        key: "HeartHands",
+        score,
+      };
+    }
+  }
+
+  // Reaction 18: fingertip placed near the mouth.
+  const faceLandmarks = faceResult?.faceLandmarks?.[0];
+
+  if (!faceLandmarks || !hands.length) {
+    return null;
+  }
+
+  const mouthCenter = averageLandmark([
+    faceLandmarks[13],
+    faceLandmarks[14],
+    faceLandmarks[61],
+    faceLandmarks[291],
+  ]);
+
+  const faceWidth = landmarkDistance(
+    faceLandmarks[234],
+    faceLandmarks[454]
+  );
+
+  if (!mouthCenter || !Number.isFinite(faceWidth)) {
+    return null;
+  }
+
+  const fingerTipIndexes = [4, 8, 12, 16, 20];
+
+  let closestFingerDistance = Infinity;
+
+  hands.forEach((hand) => {
+    fingerTipIndexes.forEach((fingerIndex) => {
+      const distance = landmarkDistance(
+        hand[fingerIndex],
+        mouthCenter
+      );
+
+      closestFingerDistance = Math.min(
+        closestFingerDistance,
+        distance
+      );
+    });
+  });
+
+  const scores = blendshapeMap(faceResult);
+  const jawOpen = scores.jawOpen ?? 0;
+
+  const fingerIsNearMouth =
+    closestFingerDistance < faceWidth * 0.22;
+
+  const mouthIsInBitingPosition =
+    jawOpen > 0.07 && jawOpen < 0.58;
+
+  if (fingerIsNearMouth && mouthIsInBitingPosition) {
+    return {
+      key: "FingerBiting",
+      score: Math.max(
+        0,
+        1 - closestFingerDistance / (faceWidth * 0.22)
+      ),
+    };
+  }
+
+  return null;
 }
 
 function inferFacialReaction(faceResult) {
@@ -48,12 +225,33 @@ function inferFacialReaction(faceResult) {
     scores.browOuterUpLeft ?? 0,
     scores.browOuterUpRight ?? 0
   );
+  const eyeWide = Math.max(
+    scores.eyeWideLeft ?? 0,
+    scores.eyeWideRight ?? 0
+  );
+  const mouthPucker = scores.mouthPucker ?? 0;
+  const tongueOut = scores.tongueOut ?? 0;
+  const frownScore =
+    ((scores.mouthFrownLeft ?? 0) + (scores.mouthFrownRight ?? 0)) / 2;
 
-  const leftWink = blinkLeft > 0.58 && blinkRight < 0.25;
-  const rightWink = blinkRight > 0.58 && blinkLeft < 0.25;
+  const leftWink = blinkLeft > 0.6 && blinkRight < 0.28;
+  const rightWink = blinkRight > 0.6 && blinkLeft < 0.28;
 
   if (leftWink || rightWink) {
     return { key: "Wink", score: Math.max(blinkLeft, blinkRight) };
+  }
+
+  const eyesClosedScore = (blinkLeft + blinkRight) / 2;
+  if (blinkLeft > 0.67 && blinkRight > 0.67) {
+    return { key: "EyesClosed", score: eyesClosedScore };
+  }
+
+  if (tongueOut > 0.42) {
+    return { key: "TongueOut", score: tongueOut };
+  }
+
+  if (mouthPucker > 0.52 && jawOpen < 0.32) {
+    return { key: "Kiss", score: mouthPucker };
   }
 
   const smileScore = (smileLeft + smileRight) / 2;
@@ -61,12 +259,37 @@ function inferFacialReaction(faceResult) {
     return { key: "Smile", score: smileScore };
   }
 
-  const surpriseScore = jawOpen * 0.72 + Math.max(browInnerUp, browOuterUp) * 0.28;
-  if (jawOpen > 0.48 && Math.max(browInnerUp, browOuterUp) > 0.16) {
+  const raisedBrowScore = Math.max(browInnerUp, browOuterUp);
+  const surpriseScore = jawOpen * 0.72 + raisedBrowScore * 0.28;
+  if (jawOpen > 0.48 && raisedBrowScore > 0.16) {
     return { key: "Shocked", score: surpriseScore };
   }
 
+  if (frownScore > 0.28 && smileScore < 0.2 && jawOpen < 0.38) {
+    return { key: "Pout", score: frownScore };
+  }
+
+  if (raisedBrowScore > 0.38 && eyeWide > 0.12 && jawOpen < 0.36) {
+    return { key: "RaisedBrows", score: raisedBrowScore };
+  }
+
   return null;
+}
+
+function combineDetections(handDetection, faceDetection) {
+  if (handDetection && faceDetection) {
+    const comboKey =
+      COMBO_REACTION_MAP[`${handDetection.key}+${faceDetection.key}`];
+
+    if (comboKey) {
+      return {
+        key: comboKey,
+        score: Math.min(handDetection.score ?? 1, faceDetection.score ?? 1),
+      };
+    }
+  }
+
+  return handDetection ?? faceDetection ?? null;
 }
 
 async function createVisionTasks() {
@@ -79,7 +302,7 @@ async function createVisionTasks() {
         ...(delegate ? { delegate } : {}),
       },
       runningMode: "VIDEO",
-      numHands: 1,
+      numHands: 2,
       minHandDetectionConfidence: 0.58,
       minHandPresenceConfidence: 0.58,
       minTrackingConfidence: 0.55,
@@ -134,6 +357,8 @@ export default function MemeMirror() {
   const lastCommittedRef = useRef({ key: null, at: 0 });
   const latestHandRef = useRef(null);
   const latestFaceRef = useRef(null);
+  const latestHandResultRef = useRef(null);
+  const latestFaceResultRef = useRef(null);
 
   const [phase, setPhase] = useState("intro");
   const [status, setStatus] = useState("Camera is waiting politely.");
@@ -185,9 +410,11 @@ export default function MemeMirror() {
         return;
       }
 
-      const holdMs = key === "Smile" || key === "Shocked" || key === "Wink"
-        ? FACE_HOLD_MS
-        : HAND_HOLD_MS;
+      const holdMs = COMBO_REACTION_KEYS.has(key)
+        ? COMBO_HOLD_MS
+        : FACIAL_REACTION_KEYS.has(key)
+          ? FACE_HOLD_MS
+          : HAND_HOLD_MS;
 
       if (now - currentCandidate.startedAt >= holdMs) {
         commitReaction(key);
@@ -232,8 +459,10 @@ export default function MemeMirror() {
             video,
             now
           );
-
-          const handCategory = handResult?.gestures?.[0]?.[0];
+latestHandResultRef.current = handResult
+  ? { result: handResult, at: now }
+  : null;
+ const handCategory = handResult?.gestures?.[0]?.[0];
           latestHandRef.current =
             handCategory && handCategory.categoryName !== "None"
               ? {
@@ -248,6 +477,9 @@ export default function MemeMirror() {
 
         if (now - lastFaceInferenceRef.current >= FACE_INTERVAL_MS) {
           const faceResult = faceLandmarkerRef.current?.detectForVideo(video, now);
+latestFaceResultRef.current = faceResult
+  ? { result: faceResult, at: now }
+  : null;
           const facialReaction = inferFacialReaction(faceResult);
           latestFaceRef.current = facialReaction
             ? { ...facialReaction, at: now }
@@ -264,8 +496,27 @@ export default function MemeMirror() {
             ? latestFaceRef.current
             : null;
 
-        const detection = freshHand ?? freshFace;
-        considerReaction(detection, now);
+const freshHandResult =
+  latestHandResultRef.current &&
+  now - latestHandResultRef.current.at < 350
+    ? latestHandResultRef.current.result
+    : null;
+
+const freshFaceResult =
+  latestFaceResultRef.current &&
+  now - latestFaceResultRef.current.at < 450
+    ? latestFaceResultRef.current.result
+    : null;
+
+const customPose = inferCustomPose(
+  freshHandResult,
+  freshFaceResult
+);
+
+const detection =
+  customPose ?? combineDetections(freshHand, freshFace);
+
+considerReaction(detection, now);
 
         if (detection) {
           const reaction = memeMirrorReactionMap[detection.key];
@@ -273,7 +524,7 @@ export default function MemeMirror() {
             `${reaction?.label ?? detection.key} detected · hold it for a moment`
           );
         } else {
-          setStatus("Try one of the ten reactions below.");
+          setStatus("Try one of the twenty reactions below.");
         }
       } catch (error) {
         console.error("Meme Mirror detection error", error);
@@ -329,8 +580,10 @@ export default function MemeMirror() {
       lastFaceInferenceRef.current = 0;
       latestHandRef.current = null;
       latestFaceRef.current = null;
+      latestHandResultRef.current = null;
+      latestFaceResultRef.current = null;
       setPhase("live");
-      setStatus("Try one of the ten reactions below.");
+      setStatus("Try one of the twenty reactions below.");
       animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
     } catch (error) {
       console.error("Could not start Meme Mirror", error);
@@ -374,8 +627,8 @@ export default function MemeMirror() {
             <p className="meme-mirror-eyebrow">one last unserious surprise</p>
             <h1>Vanilla Meme Mirror</h1>
             <p>
-              Ten reactions. Ten questionable diagnoses. One camera that keeps
-              everything inside your browser.
+              Twenty reactions. Twenty questionable diagnoses. One camera that
+              keeps everything inside your browser.
             </p>
           </header>
 
@@ -430,17 +683,19 @@ export default function MemeMirror() {
                   <div className="meme-reaction-content" key={activeReaction.key}>
                     <img
                       src={activeReaction.image}
-                      alt={`Funny reaction illustration for ${activeReaction.label}`}
+                      alt={`Meme for ${activeReaction.label}`}
                     />
                     <div className="meme-reaction-copy">
                       <span>{activeReaction.emoji} reaction detected</span>
                       <h2>{activeReaction.title}</h2>
-                      <p>{activeReaction.message}</p>
+                      {activeReaction.message && (
+                        <p>{activeReaction.message}</p>
+                      )}
                     </div>
                   </div>
                 ) : (
                   <div className="meme-reaction-empty">
-                    <div aria-hidden="true">🐹</div>
+                    <div aria-hidden="true">🎭</div>
                     <h2>Your meme will appear here</h2>
                     <p>Choose a pose from the reaction collection below.</p>
                   </div>
@@ -520,7 +775,7 @@ export default function MemeMirror() {
                 <span>Actual tequila: legally unconfirmed</span>
               </div>
               <p className="meme-complete-note">
-                Your real final message for her will replace this temporary ending.
+                You found every reaction. The internet regrets giving you this much power.
               </p>
             </section>
           )}
