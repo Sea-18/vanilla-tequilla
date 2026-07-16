@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">APPROVED</title><desc id="desc">Funny cartoon reaction card</desc>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="28%" r="80%"><stop offset="0" stop-color="#b7ff8b" stop-opacity=".24"/><stop offset="1" stop-color="#203b24"/></radialGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="640" height="480" rx="34" fill="url(#g)"/>
+  <circle cx="84" cy="78" r="4" fill="#b7ff8b" opacity=".6"/><circle cx="548" cy="94" r="7" fill="#b7ff8b" opacity=".35"/><circle cx="570" cy="358" r="5" fill="#b7ff8b" opacity=".55"/>
+  <g filter="url(#shadow)">
+    <path d="M195 154 L230 82 L278 142" fill="#f3d5a8" stroke="#d8b989" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M362 142 L410 82 L445 154" fill="#f3d5a8" stroke="#d8b989" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="175" y="130" width="290" height="248" rx="112" fill="#f3d5a8" stroke="#d8b989" stroke-width="8"/>
+    <path d="M290 270 Q320 292 350 270" fill="#d89c86"/>
+    <path d="M222 228 Q250 208 278 228" fill="none" stroke="#15221d" stroke-width="13" stroke-linecap="round"/><path d="M362 228 Q390 208 418 228" fill="none" stroke="#15221d" stroke-width="13" stroke-linecap="round"/><path d="M286 310 Q320 326 354 310" fill="none" stroke="#15221d" stroke-width="12" stroke-linecap="round"/>
+    <path d="M180 265 l-72 -10 m74 37 l-78 8 m356 -35 l72 -10 m-74 37 l78 8" stroke="#f6e6ca" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <rect x="40" y="390" width="560" height="64" rx="22" fill="#06100d" fill-opacity=".72" stroke="#b7ff8b" stroke-opacity=".22"/>
+  <text x="320" y="417" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" letter-spacing="2">APPROVED</text>
+  <text x="320" y="440" text-anchor="middle" fill="#dfffee" fill-opacity=".72" font-family="Arial, Helvetica, sans-serif" font-size="14">the council has spoken</text>
+</svg>

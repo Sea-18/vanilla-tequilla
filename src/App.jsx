@@ -17,6 +17,7 @@ import FinalLetter from "./pages/FinalLetter";
 import SurpriseRoom from "./pages/SurpriseRoom";
 import ChooseMood from "./pages/ChooseMood";
 import WhiteRoses from "./pages/WhiteRoses";
+import MemeMirror from "./pages/MemeMirror";
 import NightOverlay from "./components/NightOverlay";
 
 import Background from "./components/Background";
@@ -152,6 +153,7 @@ function App() {
                 <Route path="/secret" element={<SecretMessage />} />
                 <Route path="/final-letter" element={<FinalLetter />} />
                 <Route path="/surprise-room" element={<SurpriseRoom />} />
+                <Route path="/meme-mirror" element={<MemeMirror />} />
               </Routes>
             </div>
 
