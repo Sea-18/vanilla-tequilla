@@ -884,15 +884,14 @@ export default function MemeMirror() {
             <section className="meme-complete-card" aria-live="polite">
               <span aria-hidden="true">🏆</span>
               <p>diagnosis complete</p>
-              <h2>100% Vanilla Tequila</h2>
+              <h2>100% Baddie</h2>
               <div>
                 <span>Soft-hearted: dangerously high</span>
-                <span>Drama levels: season-finale worthy</span>
-                <span>Normal behaviour: unavailable</span>
-                <span>Actual tequila: legally unconfirmed</span>
+                <span>Drama levels: baddiee levels slayyyy</span>
+                <span>Title: Miss.Sassy Paegeant Queen</span>
               </div>
               <p className="meme-complete-note">
-                You found every reaction. The internet regrets giving you this
+                You found every reaction.I regrets giving you this
                 much power.
               </p>
             </section>
