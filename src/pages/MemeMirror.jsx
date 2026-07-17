@@ -19,14 +19,37 @@ const GESTURE_MODEL =
 const FACE_MODEL =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 
-const HAND_HOLD_MS = 430;
-const FACE_HOLD_MS = 620;
-const COMBO_HOLD_MS = 560;
-const CUSTOM_POSE_HOLD_MS = 470;
-const TONGUE_HOLD_MS = 300;
-const HAND_INTERVAL_MS = 90;
-const FACE_INTERVAL_MS = 130;
-const REACTION_COOLDOWN_MS = 900;
+// Faster response without committing one-frame mistakes.
+const HAND_HOLD_MS = 180;
+const FACE_HOLD_MS = 240;
+const COMBO_HOLD_MS = 210;
+const CUSTOM_POSE_HOLD_MS = 220;
+const TONGUE_HOLD_MS = 140;
+const HAND_INTERVAL_MS = 55;
+const FACE_INTERVAL_MS = 70;
+const REACTION_COOLDOWN_MS = 420;
+const CANDIDATE_GRACE_MS = 150;
+const HIGH_CONFIDENCE_SCORE = 0.82;
+const MEDIUM_CONFIDENCE_SCORE = 0.68;
+
+const BONUS_UNLOCK_COUNT = 16;
+
+const BONUS_CLIPS = [
+  {
+    key: "birthday-party-dance",
+    emoji: "💃",
+    title: "U dancing at your birthday party",
+    description: "Exclusive birthday footage obtained from questionable sources.",
+    src: "/meme-mirror/bonus-clips/birthday-party-dance.mp4",
+  },
+  {
+    key: "last-30-mins-mood",
+    emoji: "😭",
+    title: "Your mood for the last 30 mins",
+    description: "A completely accurate emotional reconstruction.",
+    src: "/meme-mirror/bonus-clips/last-30-mins-mood.mp4",
+  },
+];
 
 const FACIAL_REACTION_KEYS = new Set([
   "Smile",
@@ -168,15 +191,15 @@ function inferFacialReaction(faceResult) {
   const frownScore =
     ((scores.mouthFrownLeft ?? 0) + (scores.mouthFrownRight ?? 0)) / 2;
 
-  const leftWink = blinkLeft > 0.6 && blinkRight < 0.28;
-  const rightWink = blinkRight > 0.6 && blinkLeft < 0.28;
+  const leftWink = blinkLeft > 0.54 && blinkRight < 0.34;
+  const rightWink = blinkRight > 0.54 && blinkLeft < 0.34;
 
   if (leftWink || rightWink) {
     return { key: "Wink", score: Math.max(blinkLeft, blinkRight) };
   }
 
   const eyesClosedScore = (blinkLeft + blinkRight) / 2;
-  if (blinkLeft > 0.67 && blinkRight > 0.67) {
+  if (blinkLeft > 0.61 && blinkRight > 0.61) {
     return { key: "EyesClosed", score: eyesClosedScore };
   }
 
@@ -188,26 +211,26 @@ function inferFacialReaction(faceResult) {
     };
   }
 
-  if (mouthPucker > 0.52 && jawOpen < 0.32) {
+  if (mouthPucker > 0.46 && jawOpen < 0.34) {
     return { key: "Kiss", score: mouthPucker };
   }
 
   const smileScore = (smileLeft + smileRight) / 2;
-  if (smileScore > 0.52 && jawOpen < 0.72) {
+  if (smileScore > 0.46 && jawOpen < 0.74) {
     return { key: "Smile", score: smileScore };
   }
 
   const raisedBrowScore = Math.max(browInnerUp, browOuterUp);
   const surpriseScore = jawOpen * 0.72 + raisedBrowScore * 0.28;
-  if (jawOpen > 0.48 && raisedBrowScore > 0.16) {
+  if (jawOpen > 0.43 && raisedBrowScore > 0.13) {
     return { key: "Shocked", score: surpriseScore };
   }
 
-  if (frownScore > 0.28 && smileScore < 0.2 && jawOpen < 0.38) {
+  if (frownScore > 0.24 && smileScore < 0.22 && jawOpen < 0.4) {
     return { key: "Pout", score: frownScore };
   }
 
-  if (raisedBrowScore > 0.38 && eyeWide > 0.12 && jawOpen < 0.36) {
+  if (raisedBrowScore > 0.33 && eyeWide > 0.1 && jawOpen < 0.38) {
     return { key: "RaisedBrows", score: raisedBrowScore };
   }
 
@@ -324,11 +347,11 @@ async function createVisionTasks() {
       },
       runningMode: "VIDEO",
       numHands: 2,
-      minHandDetectionConfidence: 0.55,
-      minHandPresenceConfidence: 0.55,
-      minTrackingConfidence: 0.52,
+      minHandDetectionConfidence: 0.48,
+      minHandPresenceConfidence: 0.48,
+      minTrackingConfidence: 0.48,
       cannedGesturesClassifierOptions: {
-        scoreThreshold: 0.6,
+        scoreThreshold: 0.52,
       },
     });
 
@@ -341,9 +364,9 @@ async function createVisionTasks() {
       runningMode: "VIDEO",
       numFaces: 1,
       outputFaceBlendshapes: true,
-      minFaceDetectionConfidence: 0.55,
-      minFacePresenceConfidence: 0.55,
-      minTrackingConfidence: 0.52,
+      minFaceDetectionConfidence: 0.5,
+      minFacePresenceConfidence: 0.5,
+      minTrackingConfidence: 0.48,
     });
 
   try {
@@ -374,12 +397,20 @@ export default function MemeMirror() {
   const runningRef = useRef(false);
   const lastHandInferenceRef = useRef(0);
   const lastFaceInferenceRef = useRef(0);
-  const candidateRef = useRef({ key: null, startedAt: 0 });
+  const lastVideoTimeRef = useRef(-1);
+  const lastStatusRef = useRef("Camera is waiting politely.");
+  const candidateRef = useRef({
+    key: null,
+    startedAt: 0,
+    lastSeenAt: 0,
+    bestScore: 0,
+  });
   const lastCommittedRef = useRef({ key: null, at: 0 });
   const latestHandRef = useRef(null);
   const latestFaceRef = useRef(null);
   const latestHandResultRef = useRef(null);
   const latestFaceResultRef = useRef(null);
+  const activeMemeVideoRef = useRef(null);
 
   const [phase, setPhase] = useState("intro");
   const [status, setStatus] = useState("Camera is waiting politely.");
@@ -387,6 +418,8 @@ export default function MemeMirror() {
   const [activeReactionKey, setActiveReactionKey] = useState(null);
   const [candidateKey, setCandidateKey] = useState(null);
   const [unlockedKeys, setUnlockedKeys] = useState([]);
+  const [memeSoundEnabled, setMemeSoundEnabled] = useState(false);
+  const [selectedBonusClip, setSelectedBonusClip] = useState(null);
 
   const activeReaction = activeReactionKey
     ? memeMirrorReactionMap[activeReactionKey]
@@ -400,6 +433,36 @@ export default function MemeMirror() {
 
   const unlockedSet = useMemo(() => new Set(unlockedKeys), [unlockedKeys]);
   const completed = unlockedKeys.length === memeMirrorReactions.length;
+  const bonusUnlocked = unlockedKeys.length >= BONUS_UNLOCK_COUNT;
+  const reactionsUntilBonus = Math.max(
+    0,
+    BONUS_UNLOCK_COUNT - unlockedKeys.length
+  );
+
+  const updateStatus = useCallback((nextStatus) => {
+    if (lastStatusRef.current === nextStatus) return;
+
+    lastStatusRef.current = nextStatus;
+    setStatus(nextStatus);
+  }, []);
+
+  const toggleMemeSound = useCallback(() => {
+    const nextSoundState = !memeSoundEnabled;
+    setMemeSoundEnabled(nextSoundState);
+
+    const video = activeMemeVideoRef.current;
+
+    if (video) {
+      video.muted = !nextSoundState;
+      video.volume = 1;
+
+      if (nextSoundState) {
+        video.play().catch(() => {
+          // Controls remain visible if the browser still requires a play click.
+        });
+      }
+    }
+  }, [memeSoundEnabled]);
 
   const commitReaction = useCallback((key) => {
     const now = performance.now();
@@ -419,22 +482,44 @@ export default function MemeMirror() {
   const considerReaction = useCallback(
     (detection, now) => {
       const key = detection?.key ?? null;
+      const score = Math.max(0, Math.min(1, detection?.score ?? 0.6));
+      const currentCandidate = candidateRef.current;
 
+      // Keep a good candidate alive through a tiny tracking dropout. This is
+      // the main thing that prevents the hold timer from constantly restarting.
       if (!key || !memeMirrorReactionMap[key]) {
-        candidateRef.current = { key: null, startedAt: 0 };
+        if (
+          currentCandidate.key &&
+          now - currentCandidate.lastSeenAt <= CANDIDATE_GRACE_MS
+        ) {
+          return;
+        }
+
+        candidateRef.current = {
+          key: null,
+          startedAt: 0,
+          lastSeenAt: 0,
+          bestScore: 0,
+        };
         setCandidateKey(null);
         return;
       }
 
-      const currentCandidate = candidateRef.current;
-
       if (currentCandidate.key !== key) {
-        candidateRef.current = { key, startedAt: now };
+        candidateRef.current = {
+          key,
+          startedAt: now,
+          lastSeenAt: now,
+          bestScore: score,
+        };
         setCandidateKey(key);
         return;
       }
 
-      const holdMs =
+      currentCandidate.lastSeenAt = now;
+      currentCandidate.bestScore = Math.max(currentCandidate.bestScore, score);
+
+      const baseHoldMs =
         key === "TongueOut"
           ? TONGUE_HOLD_MS
           : CUSTOM_POSE_KEYS.has(key)
@@ -445,9 +530,26 @@ export default function MemeMirror() {
                 ? FACE_HOLD_MS
                 : HAND_HOLD_MS;
 
-      if (now - currentCandidate.startedAt >= holdMs) {
+      const confidenceMultiplier =
+        currentCandidate.bestScore >= HIGH_CONFIDENCE_SCORE
+          ? 0.62
+          : currentCandidate.bestScore >= MEDIUM_CONFIDENCE_SCORE
+            ? 0.8
+            : 1;
+
+      const effectiveHoldMs = Math.max(
+        95,
+        Math.round(baseHoldMs * confidenceMultiplier)
+      );
+
+      if (now - currentCandidate.startedAt >= effectiveHoldMs) {
         commitReaction(key);
-        candidateRef.current = { key: null, startedAt: 0 };
+        candidateRef.current = {
+          key: null,
+          startedAt: 0,
+          lastSeenAt: 0,
+          bestScore: 0,
+        };
         setCandidateKey(null);
       }
     },
@@ -469,11 +571,16 @@ export default function MemeMirror() {
       videoRef.current.srcObject = null;
     }
 
-    candidateRef.current = { key: null, startedAt: 0 };
+    candidateRef.current = {
+      key: null,
+      startedAt: 0,
+      lastSeenAt: 0,
+      bestScore: 0,
+    };
     setCandidateKey(null);
     setPhase("intro");
-    setStatus("Camera stopped. Nothing was recorded.");
-  }, []);
+    updateStatus("Camera stopped. Nothing was recorded.");
+  }, [updateStatus]);
 
   const runDetectionLoop = useCallback(() => {
     if (!runningRef.current) return;
@@ -481,7 +588,17 @@ export default function MemeMirror() {
     const video = videoRef.current;
     const now = performance.now();
 
-    if (video && video.readyState >= 2) {
+    // Only run inference when the camera has produced a genuinely new frame.
+    // This avoids wasting CPU/GPU time on the same frame and makes results feel
+    // noticeably snappier on normal laptops.
+    const hasNewVideoFrame =
+      video &&
+      video.readyState >= 2 &&
+      video.currentTime !== lastVideoTimeRef.current;
+
+    if (hasNewVideoFrame) {
+      lastVideoTimeRef.current = video.currentTime;
+
       try {
         if (now - lastHandInferenceRef.current >= HAND_INTERVAL_MS) {
           const handResult = gestureRecognizerRef.current?.recognizeForVideo(
@@ -523,24 +640,24 @@ export default function MemeMirror() {
         }
 
         const freshHand =
-          latestHandRef.current && now - latestHandRef.current.at < 320
+          latestHandRef.current && now - latestHandRef.current.at < 240
             ? latestHandRef.current
             : null;
 
         const freshFace =
-          latestFaceRef.current && now - latestFaceRef.current.at < 420
+          latestFaceRef.current && now - latestFaceRef.current.at < 300
             ? latestFaceRef.current
             : null;
 
         const freshHandResult =
           latestHandResultRef.current &&
-          now - latestHandResultRef.current.at < 380
+          now - latestHandResultRef.current.at < 280
             ? latestHandResultRef.current.result
             : null;
 
         const freshFaceResult =
           latestFaceResultRef.current &&
-          now - latestFaceResultRef.current.at < 480
+          now - latestFaceResultRef.current.at < 340
             ? latestFaceResultRef.current.result
             : null;
 
@@ -552,20 +669,18 @@ export default function MemeMirror() {
 
         if (detection) {
           const reaction = memeMirrorReactionMap[detection.key];
-          setStatus(
-            `${reaction?.label ?? detection.key} detected · hold it for a moment`
-          );
+          updateStatus(`${reaction?.label ?? detection.key} detected`);
         } else {
-          setStatus("Try one of the twenty reactions below.");
+          updateStatus("Try one of the twenty reactions below.");
         }
       } catch (error) {
         console.error("Meme Mirror detection error", error);
-        setStatus("The detector blinked. Keep posing—it will retry.");
+        updateStatus("The detector blinked. Keep posing—it will retry.");
       }
     }
 
     animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
-  }, [considerReaction]);
+  }, [considerReaction, updateStatus]);
 
   const startCamera = useCallback(async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -578,7 +693,7 @@ export default function MemeMirror() {
 
     setErrorMessage("");
     setPhase("loading");
-    setStatus("Loading the tiny reaction detective…");
+    updateStatus("Loading the tiny reaction detective…");
 
     try {
       if (!gestureRecognizerRef.current || !faceLandmarkerRef.current) {
@@ -587,7 +702,7 @@ export default function MemeMirror() {
         faceLandmarkerRef.current = faceLandmarker;
       }
 
-      setStatus("Asking the browser for camera permission…");
+      updateStatus("Asking the browser for camera permission…");
 
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
@@ -610,12 +725,20 @@ export default function MemeMirror() {
       runningRef.current = true;
       lastHandInferenceRef.current = 0;
       lastFaceInferenceRef.current = 0;
+      lastVideoTimeRef.current = -1;
       latestHandRef.current = null;
       latestFaceRef.current = null;
       latestHandResultRef.current = null;
       latestFaceResultRef.current = null;
+      candidateRef.current = {
+        key: null,
+        startedAt: 0,
+        lastSeenAt: 0,
+        bestScore: 0,
+      };
+      setCandidateKey(null);
       setPhase("live");
-      setStatus("Try one of the twenty reactions below.");
+      updateStatus("Try one of the twenty reactions below.");
       animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
     } catch (error) {
       console.error("Could not start Meme Mirror", error);
@@ -632,9 +755,29 @@ export default function MemeMirror() {
           : "The camera or reaction models could not start. Check your internet connection and try again."
       );
       setPhase("error");
-      setStatus("The reaction detective is temporarily confused.");
+      updateStatus("The reaction detective is temporarily confused.");
     }
-  }, [runDetectionLoop]);
+  }, [runDetectionLoop, updateStatus]);
+
+  useEffect(() => {
+    if (!selectedBonusClip) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedBonusClip(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedBonusClip]);
 
   useEffect(() => {
     return () => {
@@ -736,36 +879,23 @@ export default function MemeMirror() {
                   >
                     {activeReactionIsVideo ? (
                       <video
+                        ref={activeMemeVideoRef}
                         key={activeReaction.image}
                         src={activeReaction.image}
                         aria-label={`Meme for ${activeReaction.label}`}
                         autoPlay
                         loop
-                        muted
+                        muted={!memeSoundEnabled}
+                        controls
                         playsInline
-                        style={{
-                          display: "block",
-                          width: "100%",
-                          height: "100%",
-                          minHeight: 0,
-                          maxHeight: "none",
-                          objectFit: "contain",
-                          background: "#050d0a",
+                        onLoadedMetadata={(event) => {
+                          event.currentTarget.volume = 1;
                         }}
                       />
                     ) : (
                       <img
                         src={activeReaction.image}
                         alt={`Meme for ${activeReaction.label}`}
-                        style={{
-                          display: "block",
-                          width: "100%",
-                          height: "100%",
-                          minHeight: 0,
-                          maxHeight: "none",
-                          objectFit: "contain",
-                          background: "#050d0a",
-                        }}
                       />
                     )}
 
@@ -830,7 +960,18 @@ export default function MemeMirror() {
 
                 <div className="meme-camera-status">
                   <span>{status}</span>
-                  <button onClick={stopCamera}>Stop camera</button>
+
+                  <div className="meme-camera-actions">
+                    <button type="button" onClick={toggleMemeSound}>
+                      {memeSoundEnabled
+                        ? "🔊 Meme sound on"
+                        : "🔇 Enable meme sound"}
+                    </button>
+
+                    <button type="button" onClick={stopCamera}>
+                      Stop camera
+                    </button>
+                  </div>
                 </div>
               </article>
             </section>
@@ -880,21 +1021,119 @@ export default function MemeMirror() {
             </div>
           </section>
 
+          <section
+            className={`meme-bonus-section ${
+              bonusUnlocked ? "is-unlocked" : "is-locked"
+            }`}
+          >
+            <div className="meme-bonus-heading">
+              <div>
+                <p>classified birthday footage</p>
+                <h2>Vanilla’s Secret Video Vault</h2>
+              </div>
+
+              <span className="meme-bonus-status">
+                {bonusUnlocked
+                  ? "🔓 Unlocked"
+                  : `🔒 ${reactionsUntilBonus} more reaction${
+                      reactionsUntilBonus === 1 ? "" : "s"
+                    } to unlock`}
+              </span>
+            </div>
+
+            <div className="meme-bonus-grid">
+              {BONUS_CLIPS.map((clip) => (
+                <button
+                  key={clip.key}
+                  type="button"
+                  className="meme-bonus-card"
+                  disabled={!bonusUnlocked}
+                  onClick={() => setSelectedBonusClip(clip)}
+                >
+                  <span className="meme-bonus-emoji" aria-hidden="true">
+                    {bonusUnlocked ? clip.emoji : "🔒"}
+                  </span>
+
+                  <div>
+                    <strong>{clip.title}</strong>
+                    <small>
+                      {bonusUnlocked
+                        ? clip.description
+                        : "Discover 16 reactions to watch this clip."}
+                    </small>
+                  </div>
+
+                  <i aria-hidden="true">{bonusUnlocked ? "▶" : "?"}</i>
+                </button>
+              ))}
+            </div>
+          </section>
+
           {completed && (
             <section className="meme-complete-card" aria-live="polite">
               <span aria-hidden="true">🏆</span>
               <p>diagnosis complete</p>
-              <h2>100% Baddie</h2>
+              <h2>100% certified baddie</h2>
               <div>
                 <span>Soft-hearted: dangerously high</span>
-                <span>Drama levels: baddiee levels slayyyy</span>
-                <span>Title: Miss.Sassy Paegeant Queen</span>
+                <span>Drama levels: ooofff badddie levelss slayyy</span>
+                <span>Title: Sassy Pagaent queen</span>
               </div>
               <p className="meme-complete-note">
-                You found every reaction.I regrets giving you this
+                You found every reaction. I regret giving you this
                 much power.
               </p>
             </section>
+          )}
+
+          {selectedBonusClip && (
+            <div
+              className="meme-bonus-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="meme-bonus-modal-title"
+              onClick={() => setSelectedBonusClip(null)}
+            >
+              <article
+                className="meme-bonus-modal-card"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="meme-bonus-close"
+                  aria-label="Close bonus video"
+                  onClick={() => setSelectedBonusClip(null)}
+                >
+                  ×
+                </button>
+
+                <div className="meme-bonus-modal-copy">
+                  <span>
+                    {selectedBonusClip.emoji} classified birthday footage
+                  </span>
+                  <h2 id="meme-bonus-modal-title">
+                    {selectedBonusClip.title}
+                  </h2>
+                </div>
+
+                <video
+                  key={selectedBonusClip.src}
+                  src={selectedBonusClip.src}
+                  autoPlay
+                  controls
+                  playsInline
+                  onLoadedMetadata={(event) => {
+                    event.currentTarget.muted = false;
+                    event.currentTarget.volume = 1;
+                  }}
+                />
+
+                <p>
+                  Sound is enabled. Press play if the browser pauses automatic
+                  playback.
+                </p>
+              </article>
+            </div>
           )}
         </div>
       </main>
