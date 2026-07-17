@@ -22,8 +22,10 @@ const FACE_MODEL =
 const HAND_HOLD_MS = 430;
 const FACE_HOLD_MS = 620;
 const COMBO_HOLD_MS = 560;
+const CUSTOM_POSE_HOLD_MS = 470;
+const TONGUE_HOLD_MS = 300;
 const HAND_INTERVAL_MS = 90;
-const FACE_INTERVAL_MS = 170;
+const FACE_INTERVAL_MS = 130;
 const REACTION_COOLDOWN_MS = 900;
 
 const FACIAL_REACTION_KEYS = new Set([
@@ -41,6 +43,10 @@ const COMBO_REACTION_KEYS = new Set([
   "VictorySmile",
   "ThumbUpSmile",
   "OpenPalmShocked",
+]);
+
+const CUSTOM_POSE_KEYS = new Set([
+  "RockOn",
   "FingerBiting",
   "HeartHands",
 ]);
@@ -71,9 +77,7 @@ function landmarkDistance(firstPoint, secondPoint) {
 function averageLandmark(points) {
   const validPoints = points.filter(Boolean);
 
-  if (!validPoints.length) {
-    return null;
-  }
+  if (!validPoints.length) return null;
 
   const total = validPoints.reduce(
     (sum, point) => ({
@@ -89,125 +93,55 @@ function averageLandmark(points) {
   };
 }
 
-function inferCustomPose(handResult, faceResult) {
-  const hands = handResult?.landmarks ?? [];
+function isFingerExtended(hand, tipIndex, pipIndex, mcpIndex) {
+  const wrist = hand?.[0];
+  const tip = hand?.[tipIndex];
+  const pip = hand?.[pipIndex];
+  const mcp = hand?.[mcpIndex];
 
-  // Reaction 20: heart made using both hands.
-  if (hands.length >= 2) {
-    const firstHand = hands[0];
-    const secondHand = hands[1];
+  if (!wrist || !tip || !pip || !mcp) return false;
 
-    const indexTipDistance = landmarkDistance(
-      firstHand[8],
-      secondHand[8]
-    );
+  const tipFromWrist = landmarkDistance(wrist, tip);
+  const pipFromWrist = landmarkDistance(wrist, pip);
+  const tipFromMcp = landmarkDistance(mcp, tip);
+  const pipFromMcp = landmarkDistance(mcp, pip);
 
-    const thumbTipDistance = landmarkDistance(
-      firstHand[4],
-      secondHand[4]
-    );
-
-    const wristDistance = landmarkDistance(
-      firstHand[0],
-      secondHand[0]
-    );
-
-    const firstHandCurve = landmarkDistance(
-      firstHand[4],
-      firstHand[8]
-    );
-
-    const secondHandCurve = landmarkDistance(
-      secondHand[4],
-      secondHand[8]
-    );
-
-    const indexTipsTouching = indexTipDistance < 0.14;
-    const thumbTipsTouching = thumbTipDistance < 0.14;
-    const handsAreSeparated = wristDistance > 0.16;
-    const fingersAreCurved =
-      firstHandCurve > 0.055 &&
-      secondHandCurve > 0.055;
-
-    if (
-      indexTipsTouching &&
-      thumbTipsTouching &&
-      handsAreSeparated &&
-      fingersAreCurved
-    ) {
-      const score = Math.max(
-        0,
-        1 - Math.max(indexTipDistance, thumbTipDistance) / 0.14
-      );
-
-      return {
-        key: "HeartHands",
-        score,
-      };
-    }
-  }
-
-  // Reaction 18: fingertip placed near the mouth.
-  const faceLandmarks = faceResult?.faceLandmarks?.[0];
-
-  if (!faceLandmarks || !hands.length) {
-    return null;
-  }
-
-  const mouthCenter = averageLandmark([
-    faceLandmarks[13],
-    faceLandmarks[14],
-    faceLandmarks[61],
-    faceLandmarks[291],
-  ]);
-
-  const faceWidth = landmarkDistance(
-    faceLandmarks[234],
-    faceLandmarks[454]
+  return (
+    tipFromWrist > pipFromWrist * 1.04 &&
+    tipFromMcp > pipFromMcp * 1.22
   );
+}
 
-  if (!mouthCenter || !Number.isFinite(faceWidth)) {
-    return null;
-  }
+function isFingerFolded(hand, tipIndex, pipIndex, mcpIndex) {
+  const wrist = hand?.[0];
+  const tip = hand?.[tipIndex];
+  const pip = hand?.[pipIndex];
+  const mcp = hand?.[mcpIndex];
 
-  const fingerTipIndexes = [4, 8, 12, 16, 20];
+  if (!wrist || !tip || !pip || !mcp) return false;
 
-  let closestFingerDistance = Infinity;
+  const tipFromWrist = landmarkDistance(wrist, tip);
+  const pipFromWrist = landmarkDistance(wrist, pip);
+  const tipFromMcp = landmarkDistance(mcp, tip);
+  const pipFromMcp = landmarkDistance(mcp, pip);
 
-  hands.forEach((hand) => {
-    fingerTipIndexes.forEach((fingerIndex) => {
-      const distance = landmarkDistance(
-        hand[fingerIndex],
-        mouthCenter
-      );
+  return (
+    tipFromWrist < pipFromWrist * 1.14 ||
+    tipFromMcp < pipFromMcp * 1.2
+  );
+}
 
-      closestFingerDistance = Math.min(
-        closestFingerDistance,
-        distance
-      );
-    });
-  });
+function detectRockOnHand(hand) {
+  if (!hand) return false;
 
-  const scores = blendshapeMap(faceResult);
-  const jawOpen = scores.jawOpen ?? 0;
+  const indexExtended = isFingerExtended(hand, 8, 6, 5);
+  const middleFolded = isFingerFolded(hand, 12, 10, 9);
+  const ringFolded = isFingerFolded(hand, 16, 14, 13);
+  const pinkyExtended = isFingerExtended(hand, 20, 18, 17);
 
-  const fingerIsNearMouth =
-    closestFingerDistance < faceWidth * 0.22;
-
-  const mouthIsInBitingPosition =
-    jawOpen > 0.07 && jawOpen < 0.58;
-
-  if (fingerIsNearMouth && mouthIsInBitingPosition) {
-    return {
-      key: "FingerBiting",
-      score: Math.max(
-        0,
-        1 - closestFingerDistance / (faceWidth * 0.22)
-      ),
-    };
-  }
-
-  return null;
+  // The thumb can be folded across the palm or slightly open.
+  // Ignoring its exact position makes the sign much easier to trigger.
+  return indexExtended && middleFolded && ringFolded && pinkyExtended;
 }
 
 function inferFacialReaction(faceResult) {
@@ -246,8 +180,12 @@ function inferFacialReaction(faceResult) {
     return { key: "EyesClosed", score: eyesClosedScore };
   }
 
-  if (tongueOut > 0.42) {
-    return { key: "TongueOut", score: tongueOut };
+  // Kept deliberately lenient because tongueOut is often a low score.
+  if (tongueOut > 0.1 && jawOpen > 0.08 && mouthPucker < 0.7) {
+    return {
+      key: "TongueOut",
+      score: Math.min(1, tongueOut * 2.1 + jawOpen * 0.22),
+    };
   }
 
   if (mouthPucker > 0.52 && jawOpen < 0.32) {
@@ -271,6 +209,89 @@ function inferFacialReaction(faceResult) {
 
   if (raisedBrowScore > 0.38 && eyeWide > 0.12 && jawOpen < 0.36) {
     return { key: "RaisedBrows", score: raisedBrowScore };
+  }
+
+  return null;
+}
+
+function inferCustomPose(handResult, faceResult) {
+  const hands = handResult?.landmarks ?? [];
+
+  // Heart made with both hands.
+  if (hands.length >= 2) {
+    const firstHand = hands[0];
+    const secondHand = hands[1];
+
+    const indexTipDistance = landmarkDistance(firstHand[8], secondHand[8]);
+    const thumbTipDistance = landmarkDistance(firstHand[4], secondHand[4]);
+    const wristDistance = landmarkDistance(firstHand[0], secondHand[0]);
+
+    const palmsSeparated = wristDistance > 0.13;
+    const indexTipsClose = indexTipDistance < 0.16;
+    const thumbTipsClose = thumbTipDistance < 0.16;
+
+    if (palmsSeparated && indexTipsClose && thumbTipsClose) {
+      return {
+        key: "HeartHands",
+        score: Math.max(
+          0.72,
+          1 - Math.max(indexTipDistance, thumbTipDistance) / 0.2
+        ),
+      };
+    }
+  }
+
+  // Rock-on sign: index and pinky raised, middle and ring folded.
+  for (const hand of hands) {
+    if (detectRockOnHand(hand)) {
+      return {
+        key: "RockOn",
+        score: 0.94,
+      };
+    }
+  }
+
+  // Finger positioned close to the lips.
+  const faceLandmarks = faceResult?.faceLandmarks?.[0];
+
+  if (!faceLandmarks || !hands.length) return null;
+
+  const mouthCenter = averageLandmark([
+    faceLandmarks[13],
+    faceLandmarks[14],
+    faceLandmarks[61],
+    faceLandmarks[291],
+  ]);
+
+  const faceWidth = landmarkDistance(faceLandmarks[234], faceLandmarks[454]);
+
+  if (!mouthCenter || !Number.isFinite(faceWidth)) return null;
+
+  const fingerTipIndexes = [4, 8, 12, 16, 20];
+  let closestFingerDistance = Infinity;
+
+  hands.forEach((hand) => {
+    fingerTipIndexes.forEach((fingerIndex) => {
+      closestFingerDistance = Math.min(
+        closestFingerDistance,
+        landmarkDistance(hand[fingerIndex], mouthCenter)
+      );
+    });
+  });
+
+  const scores = blendshapeMap(faceResult);
+  const jawOpen = scores.jawOpen ?? 0;
+  const fingerNearMouth = closestFingerDistance < faceWidth * 0.25;
+  const mouthReady = jawOpen > 0.035 && jawOpen < 0.65;
+
+  if (fingerNearMouth && mouthReady) {
+    return {
+      key: "FingerBiting",
+      score: Math.max(
+        0.7,
+        1 - closestFingerDistance / (faceWidth * 0.25)
+      ),
+    };
   }
 
   return null;
@@ -303,11 +324,11 @@ async function createVisionTasks() {
       },
       runningMode: "VIDEO",
       numHands: 2,
-      minHandDetectionConfidence: 0.58,
-      minHandPresenceConfidence: 0.58,
-      minTrackingConfidence: 0.55,
+      minHandDetectionConfidence: 0.55,
+      minHandPresenceConfidence: 0.55,
+      minTrackingConfidence: 0.52,
       cannedGesturesClassifierOptions: {
-        scoreThreshold: 0.62,
+        scoreThreshold: 0.6,
       },
     });
 
@@ -371,6 +392,12 @@ export default function MemeMirror() {
     ? memeMirrorReactionMap[activeReactionKey]
     : null;
 
+  const activeReactionIsVideo = Boolean(
+    activeReaction &&
+      (activeReaction.mediaType === "video" ||
+        /\.mp4(?:$|\?)/i.test(activeReaction.image ?? ""))
+  );
+
   const unlockedSet = useMemo(() => new Set(unlockedKeys), [unlockedKeys]);
   const completed = unlockedKeys.length === memeMirrorReactions.length;
 
@@ -378,10 +405,7 @@ export default function MemeMirror() {
     const now = performance.now();
     const previous = lastCommittedRef.current;
 
-    if (
-      previous.key === key &&
-      now - previous.at < REACTION_COOLDOWN_MS
-    ) {
+    if (previous.key === key && now - previous.at < REACTION_COOLDOWN_MS) {
       return;
     }
 
@@ -410,11 +434,16 @@ export default function MemeMirror() {
         return;
       }
 
-      const holdMs = COMBO_REACTION_KEYS.has(key)
-        ? COMBO_HOLD_MS
-        : FACIAL_REACTION_KEYS.has(key)
-          ? FACE_HOLD_MS
-          : HAND_HOLD_MS;
+      const holdMs =
+        key === "TongueOut"
+          ? TONGUE_HOLD_MS
+          : CUSTOM_POSE_KEYS.has(key)
+            ? CUSTOM_POSE_HOLD_MS
+            : COMBO_REACTION_KEYS.has(key)
+              ? COMBO_HOLD_MS
+              : FACIAL_REACTION_KEYS.has(key)
+                ? FACE_HOLD_MS
+                : HAND_HOLD_MS;
 
       if (now - currentCandidate.startedAt >= holdMs) {
         commitReaction(key);
@@ -459,10 +488,12 @@ export default function MemeMirror() {
             video,
             now
           );
-latestHandResultRef.current = handResult
-  ? { result: handResult, at: now }
-  : null;
- const handCategory = handResult?.gestures?.[0]?.[0];
+
+          latestHandResultRef.current = handResult
+            ? { result: handResult, at: now }
+            : null;
+
+          const handCategory = handResult?.gestures?.[0]?.[0];
           latestHandRef.current =
             handCategory && handCategory.categoryName !== "None"
               ? {
@@ -476,47 +507,48 @@ latestHandResultRef.current = handResult
         }
 
         if (now - lastFaceInferenceRef.current >= FACE_INTERVAL_MS) {
-          const faceResult = faceLandmarkerRef.current?.detectForVideo(video, now);
-latestFaceResultRef.current = faceResult
-  ? { result: faceResult, at: now }
-  : null;
+          const faceResult =
+            faceLandmarkerRef.current?.detectForVideo(video, now);
+
+          latestFaceResultRef.current = faceResult
+            ? { result: faceResult, at: now }
+            : null;
+
           const facialReaction = inferFacialReaction(faceResult);
           latestFaceRef.current = facialReaction
             ? { ...facialReaction, at: now }
             : null;
+
           lastFaceInferenceRef.current = now;
         }
 
         const freshHand =
-          latestHandRef.current && now - latestHandRef.current.at < 300
+          latestHandRef.current && now - latestHandRef.current.at < 320
             ? latestHandRef.current
             : null;
+
         const freshFace =
-          latestFaceRef.current && now - latestFaceRef.current.at < 350
+          latestFaceRef.current && now - latestFaceRef.current.at < 420
             ? latestFaceRef.current
             : null;
 
-const freshHandResult =
-  latestHandResultRef.current &&
-  now - latestHandResultRef.current.at < 350
-    ? latestHandResultRef.current.result
-    : null;
+        const freshHandResult =
+          latestHandResultRef.current &&
+          now - latestHandResultRef.current.at < 380
+            ? latestHandResultRef.current.result
+            : null;
 
-const freshFaceResult =
-  latestFaceResultRef.current &&
-  now - latestFaceResultRef.current.at < 450
-    ? latestFaceResultRef.current.result
-    : null;
+        const freshFaceResult =
+          latestFaceResultRef.current &&
+          now - latestFaceResultRef.current.at < 480
+            ? latestFaceResultRef.current.result
+            : null;
 
-const customPose = inferCustomPose(
-  freshHandResult,
-  freshFaceResult
-);
+        const customPose = inferCustomPose(freshHandResult, freshFaceResult);
+        const detection =
+          customPose ?? combineDetections(freshHand, freshFace);
 
-const detection =
-  customPose ?? combineDetections(freshHand, freshFace);
-
-considerReaction(detection, now);
+        considerReaction(detection, now);
 
         if (detection) {
           const reaction = memeMirrorReactionMap[detection.key];
@@ -591,7 +623,8 @@ considerReaction(detection, now);
       streamRef.current = null;
 
       const permissionDenied =
-        error?.name === "NotAllowedError" || error?.name === "PermissionDeniedError";
+        error?.name === "NotAllowedError" ||
+        error?.name === "PermissionDeniedError";
 
       setErrorMessage(
         permissionDenied
@@ -606,9 +639,11 @@ considerReaction(detection, now);
   useEffect(() => {
     return () => {
       runningRef.current = false;
+
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
+
       streamRef.current?.getTracks().forEach((track) => track.stop());
       gestureRecognizerRef.current?.close?.();
       faceLandmarkerRef.current?.close?.();
@@ -645,7 +680,7 @@ considerReaction(detection, now);
               <button className="meme-primary-btn" onClick={startCamera}>
                 Start the diagnosis
               </button>
-              <span>Best used with your face and one hand clearly visible.</span>
+              <span>Best used with your face and both hands clearly visible.</span>
             </section>
           )}
 
@@ -678,30 +713,95 @@ considerReaction(detection, now);
                 phase === "loading" ? "is-loading" : ""
               }`}
             >
-              <article className="meme-reaction-panel" aria-live="polite">
+              <article
+                className="meme-reaction-panel"
+                aria-live="polite"
+                style={{
+                  height: "clamp(520px, 64vh, 680px)",
+                  minHeight: "520px",
+                  overflow: "hidden",
+                }}
+              >
                 {activeReaction ? (
-                  <div className="meme-reaction-content" key={activeReaction.key}>
-                   {activeReaction.mediaType === "video" ? (
-  <video
-    key={activeReaction.image}
-    src={activeReaction.image}
-    aria-label={`Meme for ${activeReaction.label}`}
-    autoPlay
-    loop
-    muted
-    playsInline
-  />
-) : (
-  <img
-    src={activeReaction.image}
-    alt={`Meme for ${activeReaction.label}`}
-  />
-)}
-                    <div className="meme-reaction-copy">
-                      <span>{activeReaction.emoji} reaction detected</span>
-                      <h2>{activeReaction.title}</h2>
+                  <div
+                    className="meme-reaction-content"
+                    key={activeReaction.key}
+                    style={{
+                      display: "grid",
+                      gridTemplateRows: "minmax(0, 9fr) minmax(58px, 1fr)",
+                      width: "100%",
+                      height: "100%",
+                      minHeight: 0,
+                    }}
+                  >
+                    {activeReactionIsVideo ? (
+                      <video
+                        key={activeReaction.image}
+                        src={activeReaction.image}
+                        aria-label={`Meme for ${activeReaction.label}`}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          height: "100%",
+                          minHeight: 0,
+                          maxHeight: "none",
+                          objectFit: "contain",
+                          background: "#050d0a",
+                        }}
+                      />
+                    ) : (
+                      <img
+                        src={activeReaction.image}
+                        alt={`Meme for ${activeReaction.label}`}
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          height: "100%",
+                          minHeight: 0,
+                          maxHeight: "none",
+                          objectFit: "contain",
+                          background: "#050d0a",
+                        }}
+                      />
+                    )}
+
+                    <div
+                      className="meme-reaction-copy"
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        minHeight: 0,
+                        padding: "7px 15px 9px",
+                        overflow: "hidden",
+                      }}
+                    >
+                      <span style={{ fontSize: "0.58rem" }}>
+                        {activeReaction.emoji} reaction detected
+                      </span>
+                      <h2
+                        style={{
+                          margin: "3px 0 0",
+                          fontSize: "clamp(0.95rem, 1.7vw, 1.18rem)",
+                          lineHeight: 1.14,
+                        }}
+                      >
+                        {activeReaction.title}
+                      </h2>
                       {activeReaction.message && (
-                        <p>{activeReaction.message}</p>
+                        <p
+                          style={{
+                            margin: "3px 0 0",
+                            fontSize: "0.74rem",
+                            lineHeight: 1.3,
+                          }}
+                        >
+                          {activeReaction.message}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -740,7 +840,9 @@ considerReaction(detection, now);
             <div className="meme-progress-heading">
               <div>
                 <p>Vanilla Reaction Challenge</p>
-                <h2>{unlockedKeys.length} / {memeMirrorReactions.length} discovered</h2>
+                <h2>
+                  {unlockedKeys.length} / {memeMirrorReactions.length} discovered
+                </h2>
               </div>
               <div
                 className="meme-progress-ring"
@@ -758,10 +860,13 @@ considerReaction(detection, now);
             <div className="meme-reaction-grid">
               {memeMirrorReactions.map((reaction) => {
                 const unlocked = unlockedSet.has(reaction.key);
+
                 return (
                   <article
                     key={reaction.key}
-                    className={`meme-reaction-chip ${unlocked ? "is-unlocked" : ""}`}
+                    className={`meme-reaction-chip ${
+                      unlocked ? "is-unlocked" : ""
+                    }`}
                   >
                     <span>{unlocked ? reaction.emoji : "?"}</span>
                     <div>
@@ -787,7 +892,8 @@ considerReaction(detection, now);
                 <span>Actual tequila: legally unconfirmed</span>
               </div>
               <p className="meme-complete-note">
-                You found every reaction. The internet regrets giving you this much power.
+                You found every reaction. The internet regrets giving you this
+                much power.
               </p>
             </section>
           )}
