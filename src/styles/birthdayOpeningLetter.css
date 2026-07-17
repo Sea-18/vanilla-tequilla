@@ -1,0 +1,1058 @@
+.birthday-opening-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 90px clamp(18px, 5vw, 72px) 130px;
+  color: #f3fff8;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(115, 255, 185, 0.12), transparent 34%),
+    radial-gradient(circle at 12% 82%, rgba(207, 162, 255, 0.08), transparent 28%),
+    linear-gradient(145deg, rgba(1, 12, 9, 0.84), rgba(4, 24, 18, 0.76));
+}
+
+.birthday-opening-page::after {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 44%, transparent 12%, rgba(0, 7, 5, 0.34) 76%),
+    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.025) 49%, transparent 63%);
+  transition: background 700ms ease;
+}
+
+.birthday-opening-page--opening::after {
+  background:
+    radial-gradient(circle at 50% 43%, rgba(217, 255, 235, 0.08), rgba(0, 5, 4, 0.6) 64%),
+    rgba(0, 6, 4, 0.34);
+}
+
+.birthday-opening-ambient {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.opening-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(15px);
+  opacity: 0.52;
+  animation: openingGlowFloat 8s ease-in-out infinite alternate;
+}
+
+.opening-glow--one {
+  top: 6%;
+  left: 11%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(104, 255, 178, 0.2), transparent 68%);
+}
+
+.opening-glow--two {
+  right: 6%;
+  bottom: 5%;
+  width: 330px;
+  height: 330px;
+  background: radial-gradient(circle, rgba(220, 183, 255, 0.13), transparent 68%);
+  animation-delay: -3s;
+}
+
+.opening-star,
+.opening-rose {
+  position: absolute;
+  color: rgba(215, 255, 235, 0.65);
+  text-shadow: 0 0 18px rgba(112, 255, 185, 0.55);
+  animation: openingStarPulse 3.8s ease-in-out infinite;
+}
+
+.opening-star--one {
+  top: 17%;
+  left: 18%;
+}
+
+.opening-star--two {
+  top: 27%;
+  right: 15%;
+  animation-delay: -1.2s;
+}
+
+.opening-star--three {
+  right: 23%;
+  bottom: 19%;
+  animation-delay: -2.1s;
+}
+
+.opening-rose {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+  filter: grayscale(1);
+}
+
+.opening-rose--one {
+  left: 9%;
+  bottom: 15%;
+  transform: rotate(-18deg);
+}
+
+.opening-rose--two {
+  top: 13%;
+  right: 9%;
+  transform: rotate(17deg);
+  animation-delay: -1.7s;
+}
+
+.birthday-opening-envelope-stage,
+.birthday-opening-letter-shell {
+  width: min(840px, 100%);
+}
+
+.birthday-opening-envelope-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  animation: openingStageEnter 0.8s ease both;
+}
+
+.birthday-opening-kicker {
+  margin: 0 0 32px;
+  color: rgba(184, 255, 218, 0.7);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+
+.birthday-opening-envelope-stage.is-opening .birthday-opening-kicker {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.birthday-opening-focus {
+  position: absolute;
+  z-index: -1;
+  top: 50px;
+  left: 50%;
+  width: min(560px, 96vw);
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(98, 255, 175, 0.14), transparent 68%);
+  filter: blur(20px);
+  opacity: 0;
+  transform: translateX(-50%) scale(0.72);
+  transition:
+    opacity 700ms ease,
+    transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.birthday-opening-envelope-stage.is-opening .birthday-opening-focus {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.12);
+}
+
+.birthday-opening-envelope {
+  position: relative;
+  width: min(390px, 84vw);
+  aspect-ratio: 1.42;
+  margin-bottom: 38px;
+  perspective: 1000px;
+  filter: drop-shadow(0 30px 55px rgba(0, 0, 0, 0.43));
+  animation: openingEnvelopeFloat 4.4s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.birthday-opening-envelope.is-opening {
+  animation:
+    openingEnvelopeDrama 2.1s cubic-bezier(0.2, 0.76, 0.18, 1) forwards;
+}
+
+.birthday-opening-envelope-back,
+.birthday-opening-envelope-front,
+.birthday-opening-envelope-flap {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(195, 255, 226, 0.18);
+  border-radius: 22px;
+}
+
+.birthday-opening-envelope-back {
+  z-index: 1;
+  background:
+    linear-gradient(145deg, rgba(32, 101, 75, 0.96), rgba(8, 46, 34, 0.98));
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.15),
+    0 0 45px rgba(72, 255, 159, 0.12);
+}
+
+.birthday-opening-envelope-front {
+  z-index: 4;
+  clip-path: polygon(0 34%, 50% 72%, 100% 34%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(155deg, rgba(25, 91, 66, 0.98), rgba(5, 41, 29, 0.99));
+  transition:
+    opacity 500ms ease 1.2s,
+    transform 700ms ease 1.15s;
+}
+
+.birthday-opening-envelope.is-opening .birthday-opening-envelope-front {
+  opacity: 0.72;
+  transform: translateY(9px);
+}
+
+.birthday-opening-envelope-flap {
+  z-index: 5;
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  background:
+    linear-gradient(175deg, rgba(50, 126, 94, 0.98), rgba(14, 64, 46, 0.98));
+  transform-origin: 50% 0%;
+  backface-visibility: hidden;
+}
+
+.birthday-opening-envelope.is-opening .birthday-opening-envelope-flap {
+  animation: openingFlapLift 900ms cubic-bezier(0.2, 0.75, 0.2, 1) 420ms forwards;
+}
+
+.birthday-opening-paper-peek {
+  position: absolute;
+  z-index: 2;
+  top: 14%;
+  left: 8%;
+  display: grid;
+  width: 84%;
+  height: 68%;
+  place-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(72, 93, 79, 0.11);
+  border-radius: 15px;
+  background:
+    linear-gradient(90deg, rgba(50, 80, 63, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.96), rgba(226, 241, 232, 0.97));
+  background-size: 24px 100%, auto;
+  color: #153f30;
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.24),
+    inset 0 0 60px rgba(70, 99, 82, 0.045);
+  transform-origin: center bottom;
+}
+
+.birthday-opening-envelope.is-opening .birthday-opening-paper-peek {
+  animation: openingPaperRise 1.35s cubic-bezier(0.18, 0.86, 0.22, 1) 720ms forwards;
+}
+
+.birthday-opening-paper-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.23;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      rgba(40, 75, 57, 0.14) 28px
+    );
+}
+
+.birthday-opening-paper-peek span,
+.birthday-opening-paper-peek small {
+  position: relative;
+  z-index: 1;
+}
+
+.birthday-opening-paper-peek span {
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    "Baskerville Old Face",
+    Georgia,
+    serif;
+  font-size: clamp(1.05rem, 4vw, 1.5rem);
+  font-style: italic;
+  letter-spacing: 0.015em;
+}
+
+.birthday-opening-paper-peek small {
+  margin-top: 6px;
+  color: rgba(21, 63, 48, 0.58);
+  font-family:
+    "American Typewriter",
+    "Courier New",
+    monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.birthday-opening-seal {
+  position: absolute;
+  z-index: 7;
+  top: 48%;
+  left: 50%;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgba(255, 224, 236, 0.34);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, #da7d9e, #8e284f 66%, #5c1734);
+  color: #ffeef5;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: 1.28rem;
+  box-shadow:
+    0 10px 28px rgba(60, 3, 27, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.32);
+  transform: translate(-50%, -50%);
+}
+
+.birthday-opening-envelope.is-opening .birthday-opening-seal {
+  animation: openingSealBreak 650ms cubic-bezier(0.3, 0.6, 0.25, 1) forwards;
+}
+
+.birthday-opening-seal span {
+  position: relative;
+  z-index: 2;
+}
+
+.seal-crack {
+  position: absolute;
+  top: 10px;
+  left: 27px;
+  width: 2px;
+  height: 40px;
+  background: rgba(73, 11, 34, 0.64);
+  opacity: 0;
+  transform-origin: center;
+}
+
+.seal-crack--one {
+  transform: rotate(16deg);
+}
+
+.seal-crack--two {
+  transform: rotate(-29deg) translateX(3px);
+}
+
+.birthday-opening-envelope.is-opening .seal-crack {
+  animation: openingCrackAppear 180ms ease 180ms forwards;
+}
+
+.birthday-opening-wax-pieces,
+.birthday-opening-spark-ring {
+  position: absolute;
+  z-index: 8;
+  top: 48%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.birthday-opening-wax-pieces i {
+  position: absolute;
+  width: 15px;
+  height: 13px;
+  border-radius: 60% 35% 55% 40%;
+  background: #8f2a50;
+  opacity: 0;
+}
+
+.birthday-opening-wax-pieces i:nth-child(1) {
+  transform: translate(-8px, -5px) rotate(12deg);
+}
+
+.birthday-opening-wax-pieces i:nth-child(2) {
+  transform: translate(-3px, -7px) rotate(-35deg);
+}
+
+.birthday-opening-wax-pieces i:nth-child(3) {
+  transform: translate(-6px, -3px) rotate(68deg);
+}
+
+.birthday-opening-envelope.is-opening .birthday-opening-wax-pieces i:nth-child(1) {
+  animation: openingWaxPieceOne 760ms ease 260ms forwards;
+}
+
+.birthday-opening-envelope.is-opening .birthday-opening-wax-pieces i:nth-child(2) {
+  animation: openingWaxPieceTwo 760ms ease 260ms forwards;
+}
+
+.birthday-opening-envelope.is-opening .birthday-opening-wax-pieces i:nth-child(3) {
+  animation: openingWaxPieceThree 760ms ease 260ms forwards;
+}
+
+.birthday-opening-spark-ring i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b9ffdb;
+  box-shadow: 0 0 14px rgba(131, 255, 193, 0.9);
+  opacity: 0;
+}
+
+.birthday-opening-spark-ring i:nth-child(1) { --spark-x: -70px; --spark-y: -45px; }
+.birthday-opening-spark-ring i:nth-child(2) { --spark-x: 62px; --spark-y: -52px; }
+.birthday-opening-spark-ring i:nth-child(3) { --spark-x: -81px; --spark-y: 22px; }
+.birthday-opening-spark-ring i:nth-child(4) { --spark-x: 77px; --spark-y: 29px; }
+.birthday-opening-spark-ring i:nth-child(5) { --spark-x: -26px; --spark-y: 65px; }
+.birthday-opening-spark-ring i:nth-child(6) { --spark-x: 32px; --spark-y: 67px; }
+
+.birthday-opening-envelope.is-opening .birthday-opening-spark-ring i {
+  animation: openingSparkBurst 800ms ease-out 260ms forwards;
+}
+
+.birthday-opening-intro {
+  transition:
+    opacity 450ms ease,
+    transform 600ms ease,
+    filter 500ms ease;
+}
+
+.birthday-opening-envelope-stage.is-opening .birthday-opening-intro {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(18px);
+}
+
+.birthday-opening-intro h1 {
+  margin: 0;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    "Baskerville Old Face",
+    Georgia,
+    serif;
+  font-size: clamp(2.1rem, 8vw, 4.7rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.birthday-opening-intro p {
+  max-width: 550px;
+  margin: 18px auto 26px;
+  color: rgba(234, 255, 245, 0.66);
+  font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+  line-height: 1.75;
+}
+
+.birthday-opening-primary,
+.birthday-opening-enter {
+  border: 1px solid rgba(151, 255, 204, 0.28);
+  border-radius: 999px;
+  color: #effff6;
+  background:
+    linear-gradient(135deg, rgba(68, 198, 135, 0.24), rgba(24, 92, 65, 0.5));
+  font: inherit;
+  font-weight: 800;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.26),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.birthday-opening-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 205px;
+  padding: 13px 20px;
+}
+
+.birthday-opening-primary:disabled {
+  cursor: wait;
+}
+
+.birthday-opening-enter {
+  padding: 14px 23px;
+}
+
+.birthday-opening-primary:hover:not(:disabled),
+.birthday-opening-enter:hover {
+  transform: translateY(-3px);
+  border-color: rgba(151, 255, 204, 0.52);
+  background:
+    linear-gradient(135deg, rgba(68, 198, 135, 0.34), rgba(24, 92, 65, 0.64));
+}
+
+.opening-button-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #baffda;
+  box-shadow: 0 0 12px rgba(138, 255, 198, 0.9);
+  animation: openingButtonPulse 750ms ease-in-out infinite alternate;
+}
+
+.birthday-opening-whisper {
+  position: absolute;
+  bottom: -18px;
+  margin: 0;
+  color: rgba(220, 255, 237, 0.55);
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: 0.83rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: openingWhisper 850ms ease 850ms forwards;
+}
+
+.birthday-opening-letter-shell {
+  perspective: 1400px;
+  animation: openingLetterShellEnter 1s cubic-bezier(0.16, 0.78, 0.2, 1) both;
+}
+
+.birthday-opening-letter {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201, 255, 227, 0.18);
+  border-radius: clamp(22px, 4vw, 36px);
+  background:
+    linear-gradient(90deg, rgba(33, 66, 49, 0.028) 1px, transparent 1px),
+    linear-gradient(
+      145deg,
+      rgba(247, 248, 238, 0.98),
+      rgba(225, 235, 218, 0.98)
+    );
+  background-size: 28px 100%, auto;
+  color: #23392f;
+  box-shadow:
+    0 42px 120px rgba(0, 0, 0, 0.52),
+    inset 0 1px rgba(255, 255, 255, 0.82),
+    inset 24px 0 45px rgba(88, 101, 82, 0.035),
+    inset -24px 0 45px rgba(88, 101, 82, 0.035);
+  transform-origin: center top;
+  animation: openingPaperUnfold 1.15s cubic-bezier(0.16, 0.82, 0.19, 1) both;
+}
+
+.birthday-opening-letter::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.32;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(47, 77, 60, 0.075) 32px
+    );
+  mix-blend-mode: multiply;
+}
+
+.birthday-opening-letter::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 7% 6%, rgba(108, 91, 54, 0.06), transparent 21%),
+    radial-gradient(circle at 92% 93%, rgba(64, 91, 72, 0.055), transparent 23%);
+}
+
+.birthday-opening-paper-corner {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 66px;
+  height: 66px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.birthday-opening-paper-corner--left {
+  left: 0;
+  background: linear-gradient(135deg, rgba(55, 81, 64, 0.14), transparent 53%);
+}
+
+.birthday-opening-paper-corner--right {
+  right: 0;
+  background: linear-gradient(225deg, rgba(55, 81, 64, 0.12), transparent 53%);
+}
+
+.birthday-opening-letter header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px clamp(23px, 5vw, 48px);
+  border-bottom: 1px solid rgba(20, 75, 55, 0.11);
+  background: rgba(255, 255, 255, 0.19);
+}
+
+.birthday-opening-letter header > div {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+}
+
+.birthday-opening-letter header p,
+.birthday-opening-letter header span,
+.birthday-opening-letter header small {
+  margin: 0;
+}
+
+.birthday-opening-letter header p {
+  color: #276b51;
+  font-family:
+    "American Typewriter",
+    "Courier New",
+    monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.birthday-opening-letter header small {
+  color: rgba(27, 66, 50, 0.46);
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: 0.74rem;
+  font-style: italic;
+}
+
+.birthday-opening-letter header span {
+  color: rgba(22, 57, 45, 0.55);
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    "Baskerville Old Face",
+    Georgia,
+    serif;
+  font-size: 0.94rem;
+  font-style: italic;
+}
+
+.birthday-opening-letter-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(34px, 6vw, 64px) clamp(27px, 7vw, 74px);
+}
+
+.birthday-opening-letter-copy p {
+  margin: 0 0 24px;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    "Baskerville Old Face",
+    Georgia,
+    serif;
+  font-size: clamp(1.02rem, 2.5vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.92;
+  letter-spacing: 0.008em;
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(2px);
+  animation: openingParagraphReveal 760ms ease forwards;
+  animation-delay: calc(0.35s + var(--opening-line) * 0.16s);
+}
+
+.birthday-opening-letter-copy p:first-child {
+  color: #15523b;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.birthday-opening-letter-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.birthday-opening-letter footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 24px clamp(24px, 6vw, 55px) 30px;
+  border-top: 1px solid rgba(20, 75, 55, 0.11);
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.birthday-opening-signature span,
+.birthday-opening-signature strong {
+  display: block;
+}
+
+.birthday-opening-signature span {
+  margin-bottom: 5px;
+  color: rgba(22, 57, 45, 0.57);
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.birthday-opening-signature strong {
+  color: #174735;
+  font-family:
+    "American Typewriter",
+    "Courier New",
+    monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.birthday-opening-enter {
+  flex: 0 0 auto;
+  color: #f4fff8;
+  background:
+    linear-gradient(135deg, #267a56, #135038);
+}
+
+@keyframes openingEnvelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.4deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(0.4deg);
+  }
+}
+
+@keyframes openingEnvelopeDrama {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  22% {
+    transform: translateY(-5px) scale(1.025);
+    opacity: 1;
+  }
+
+  73% {
+    transform: translateY(-12px) scale(1.04);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-34px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes openingFlapLift {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 5;
+  }
+
+  48% {
+    transform: rotateX(95deg);
+    z-index: 5;
+  }
+
+  49% {
+    z-index: 1;
+  }
+
+  100% {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+}
+
+@keyframes openingPaperRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  62% {
+    transform: translateY(-145px) scale(1.04);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-205px) scale(1.13);
+    opacity: 0;
+  }
+}
+
+@keyframes openingSealBreak {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: none;
+    opacity: 1;
+  }
+
+  36% {
+    transform: translate(-50%, -50%) scale(1.12) rotate(-4deg);
+    filter: brightness(1.25);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translate(-50%, -50%) scale(0.92) rotate(10deg);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate(-50%, 45px) scale(0.58) rotate(34deg);
+    opacity: 0;
+  }
+}
+
+@keyframes openingCrackAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes openingWaxPieceOne {
+  0% {
+    opacity: 0;
+    transform: translate(-8px, -5px) rotate(12deg);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-68px, 72px) rotate(155deg);
+  }
+}
+
+@keyframes openingWaxPieceTwo {
+  0% {
+    opacity: 0;
+    transform: translate(-3px, -7px) rotate(-35deg);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(55px, 82px) rotate(-184deg);
+  }
+}
+
+@keyframes openingWaxPieceThree {
+  0% {
+    opacity: 0;
+    transform: translate(-6px, -3px) rotate(68deg);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(4px, 95px) rotate(260deg);
+  }
+}
+
+@keyframes openingSparkBurst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--spark-x), var(--spark-y)) scale(1.25);
+  }
+}
+
+@keyframes openingButtonPulse {
+  from {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes openingWhisper {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes openingPaperUnfold {
+  0% {
+    opacity: 0;
+    transform: rotateX(-62deg) scaleY(0.52) translateY(-28px);
+    filter: blur(5px);
+  }
+
+  55% {
+    opacity: 1;
+    transform: rotateX(5deg) scaleY(1.015) translateY(0);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) scaleY(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes openingGlowFloat {
+  from {
+    transform: translate3d(-8px, 6px, 0) scale(0.96);
+  }
+
+  to {
+    transform: translate3d(10px, -7px, 0) scale(1.06);
+  }
+}
+
+@keyframes openingStarPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.88);
+  }
+
+  50% {
+    opacity: 0.82;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes openingStageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes openingLetterShellEnter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes openingParagraphReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 660px) {
+  .birthday-opening-page {
+    align-items: start;
+    padding-top: 105px;
+  }
+
+  .birthday-opening-kicker {
+    margin-bottom: 24px;
+    font-size: 0.62rem;
+  }
+
+  .birthday-opening-envelope {
+    margin-bottom: 30px;
+  }
+
+  .birthday-opening-letter header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .birthday-opening-letter header > div {
+    flex-wrap: wrap;
+  }
+
+  .birthday-opening-letter footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .birthday-opening-enter {
+    width: 100%;
+  }
+
+  .birthday-opening-whisper {
+    position: static;
+    margin-top: -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-opening-page *,
+  .birthday-opening-page *::before,
+  .birthday-opening-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

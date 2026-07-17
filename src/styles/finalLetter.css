@@ -22,27 +22,51 @@
 }
 
 .final-letter-card {
+  position: relative;
   width: calc(100% - 20px);
-  max-width: 680px;
+  max-width: 720px;
   padding: 44px 38px;
   border-radius: 34px;
   text-align: center;
-
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.18),
-    rgba(255, 255, 255, 0.07)
-  );
-
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 226, 171, 0.075), transparent 35%),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.07)
+    );
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(20px);
-
   box-shadow:
     0 24px 70px rgba(0, 0, 0, 0.42),
     0 0 45px rgba(180, 130, 255, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
-
   animation: finalLetterIn 0.5s ease;
+}
+
+.final-letter-preview-badge,
+.final-letter-placeholder-badge {
+  display: inline-flex;
+  margin-bottom: 13px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.final-letter-preview-badge {
+  border: 1px solid rgba(255, 221, 151, 0.24);
+  color: #ffe7b6;
+  background: rgba(255, 205, 112, 0.08);
+}
+
+.final-letter-placeholder-badge {
+  margin-left: 5px;
+  border: 1px dashed rgba(166, 255, 211, 0.24);
+  color: rgba(195, 255, 225, 0.72);
+  background: rgba(93, 255, 176, 0.045);
 }
 
 .final-letter-emoji {
@@ -60,21 +84,28 @@
 }
 
 .final-letter-card h1 {
-  font-size: 2.4rem;
-  margin-bottom: 28px;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  font-weight: 500;
+  margin-bottom: 30px;
   text-shadow: 0 0 24px rgba(190, 150, 255, 0.45);
 }
 
 .final-letter-text {
   text-align: left;
-  max-width: 560px;
+  max-width: 590px;
   margin: 0 auto;
 }
 
 .final-letter-text p {
-  line-height: 1.8;
+  line-height: 1.85;
   opacity: 0.88;
-  margin-bottom: 18px;
+  margin-bottom: 19px;
 }
 
 .final-letter-text p:first-child {
@@ -83,14 +114,12 @@
 }
 
 .final-letter-signature {
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 30px;
+  padding-top: 21px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-
   display: flex;
   flex-direction: column;
   gap: 5px;
-
   color: #f0dcff;
 }
 
@@ -103,25 +132,173 @@
   font-size: 1.08rem;
 }
 
-.final-letter-song {
-  margin-top: 26px;
-  display: inline-flex;
+.final-letter-smile-transition {
+  display: flex;
   align-items: center;
-  justify-content: center;
-
-  padding: 13px 24px;
+  justify-content: space-between;
+  gap: 18px;
+  width: min(520px, 100%);
+  margin: 31px auto 0;
+  padding: 15px 18px 15px 21px;
+  border: 1px solid rgba(139, 255, 196, 0.28);
   border-radius: 999px;
-
-  color: #2c2340;
-  background: white;
+  color: #f2fff8;
+  background:
+    linear-gradient(135deg, rgba(55, 190, 128, 0.19), rgba(16, 69, 48, 0.48));
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.23);
   text-decoration: none;
+  font: inherit;
   font-weight: 800;
-
-  transition: 0.25s;
+  cursor: pointer;
+  transition:
+    transform 190ms ease,
+    border-color 190ms ease,
+    background 190ms ease;
 }
 
-.final-letter-song:hover {
+.final-letter-smile-transition:hover {
   transform: translateY(-3px);
+  border-color: rgba(139, 255, 196, 0.5);
+  background:
+    linear-gradient(135deg, rgba(55, 190, 128, 0.28), rgba(16, 69, 48, 0.61));
+}
+
+.final-letter-smile-transition i {
+  display: grid;
+  flex: 0 0 auto;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #a4ffd0;
+  font-style: normal;
+}
+
+.final-letter-page--locked {
+  align-items: flex-start;
+  padding-top: 110px;
+}
+
+.final-letter-lock-card {
+  width: min(820px, calc(100% - 20px));
+  padding: clamp(28px, 5vw, 46px);
+  border: 1px solid rgba(164, 255, 208, 0.17);
+  border-radius: 34px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(96, 255, 177, 0.09), transparent 42%),
+    rgba(5, 20, 15, 0.78);
+  box-shadow: 0 28px 85px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(22px);
+  animation: finalLetterIn 0.5s ease;
+}
+
+.final-letter-lock-icon {
+  font-size: 3.4rem;
+  margin-bottom: 10px;
+}
+
+.final-letter-lock-card h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+.final-letter-lock-copy {
+  max-width: 600px;
+  margin: 16px auto 25px;
+  color: rgba(238, 255, 246, 0.62);
+  line-height: 1.7;
+}
+
+.final-letter-lock-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 9px;
+  color: rgba(236, 255, 245, 0.72);
+  font-size: 0.78rem;
+}
+
+.final-letter-lock-progress {
+  overflow: hidden;
+  height: 8px;
+  margin-bottom: 23px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.final-letter-lock-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #63e9a3, #adffd2);
+  box-shadow: 0 0 18px rgba(103, 255, 178, 0.38);
+}
+
+.final-letter-lock-stops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+
+.final-letter-lock-stops a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 17px;
+  color: rgba(239, 255, 247, 0.58);
+  background: rgba(255, 255, 255, 0.025);
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.final-letter-lock-stops a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(137, 255, 195, 0.24);
+}
+
+.final-letter-lock-stops a.is-visited {
+  color: #effff6;
+  border-color: rgba(125, 255, 188, 0.2);
+  background: rgba(76, 255, 160, 0.05);
+}
+
+.final-letter-lock-stops a > span {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 1.15rem;
+}
+
+.final-letter-lock-stops strong,
+.final-letter-lock-stops small {
+  display: block;
+}
+
+.final-letter-lock-stops strong {
+  color: inherit;
+  font-size: 0.84rem;
+}
+
+.final-letter-lock-stops small {
+  margin-top: 3px;
+  color: rgba(235, 255, 245, 0.38);
+  font-size: 0.68rem;
+}
+
+.final-letter-lock-stops i {
+  color: #89f7be;
+  font-style: normal;
 }
 
 @keyframes finalLetterIn {
@@ -136,12 +313,230 @@
   }
 }
 
-@media (max-width: 600px) {
-  .final-letter-card {
-    padding: 36px 26px;
+
+
+.final-letter-smile-transition:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.final-letter-page.is-transitioning {
+  overflow: hidden;
+}
+
+.final-letter-page.is-transitioning .final-letter-card,
+.final-letter-page.is-transitioning .final-letter-back-btn {
+  pointer-events: none;
+  animation: finalLetterFadeAway 900ms ease forwards;
+}
+
+.final-letter-transition-screen {
+  position: fixed;
+  z-index: 6000;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  padding: 24px;
+  color: #effff6;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(88, 255, 174, 0.16), transparent 31%),
+    radial-gradient(circle at 24% 18%, rgba(211, 156, 255, 0.1), transparent 27%),
+    linear-gradient(145deg, rgba(1, 13, 9, 0.98), rgba(6, 24, 18, 0.99));
+  opacity: 0;
+  animation: finalTransitionScreenIn 700ms ease 280ms forwards;
+}
+
+.final-letter-transition-screen::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.04) 49%, transparent 64%),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.34));
+}
+
+.final-letter-transition-screen p,
+.final-letter-transition-screen h2,
+.final-letter-transition-screen > span,
+.final-letter-transition-loader {
+  position: relative;
+  z-index: 2;
+}
+
+.final-letter-transition-screen p {
+  margin: 0 0 9px;
+  color: #91ffc7;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: finalTransitionTextIn 500ms ease 620ms forwards;
+}
+
+.final-letter-transition-screen h2 {
+  max-width: 760px;
+  margin: 0;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: clamp(2.2rem, 8vw, 5.3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: finalTransitionTextIn 620ms ease 780ms forwards;
+}
+
+.final-letter-transition-screen > span {
+  display: block;
+  margin-top: 18px;
+  color: rgba(235, 255, 245, 0.58);
+  font-size: clamp(0.83rem, 2.4vw, 1rem);
+  opacity: 0;
+  animation: finalTransitionTextIn 550ms ease 1040ms forwards;
+}
+
+.final-letter-transition-loader {
+  display: flex;
+  gap: 7px;
+  margin-top: 27px;
+}
+
+.final-letter-transition-loader i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #99ffca;
+  box-shadow: 0 0 16px rgba(112, 255, 185, 0.72);
+  animation: finalTransitionDot 720ms ease-in-out infinite alternate;
+}
+
+.final-letter-transition-loader i:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.final-letter-transition-loader i:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+.final-letter-transition-sparkles {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.final-letter-transition-sparkles i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #abffd3;
+  box-shadow: 0 0 20px rgba(117, 255, 187, 0.8);
+  opacity: 0;
+  animation: finalTransitionSpark 1.5s ease-in-out infinite;
+}
+
+.final-letter-transition-sparkles i:nth-child(1) {
+  top: 21%;
+  left: 16%;
+}
+
+.final-letter-transition-sparkles i:nth-child(2) {
+  top: 28%;
+  right: 18%;
+  animation-delay: 250ms;
+}
+
+.final-letter-transition-sparkles i:nth-child(3) {
+  right: 25%;
+  bottom: 20%;
+  animation-delay: 520ms;
+}
+
+.final-letter-transition-sparkles i:nth-child(4) {
+  left: 24%;
+  bottom: 24%;
+  animation-delay: 780ms;
+}
+
+.final-letter-transition-sparkles i:nth-child(5) {
+  top: 14%;
+  left: 52%;
+  animation-delay: 1040ms;
+}
+
+@keyframes finalLetterFadeAway {
+  to {
+    opacity: 0;
+    transform: scale(0.965) translateY(-12px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes finalTransitionScreenIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes finalTransitionTextIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes finalTransitionDot {
+  from {
+    opacity: 0.32;
+    transform: translateY(2px) scale(0.82);
   }
 
-  .final-letter-card h1 {
-    font-size: 2rem;
+  to {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.12);
+  }
+}
+
+@keyframes finalTransitionSpark {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.75);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.22);
+  }
+}
+
+@media (max-width: 650px) {
+  .final-letter-back-btn {
+    left: 18px;
+    top: 22px;
+  }
+
+  .final-letter-card {
+    padding: 36px 24px;
+  }
+
+  .final-letter-lock-stops {
+    grid-template-columns: 1fr;
+  }
+
+  .final-letter-smile-transition {
+    border-radius: 23px;
+    text-align: left;
   }
 }

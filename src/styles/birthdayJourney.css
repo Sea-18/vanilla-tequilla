@@ -1,0 +1,225 @@
+.birthday-journey-panel {
+  width: min(1120px, calc(100% - 34px));
+  margin: 34px auto 0;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid rgba(151, 255, 204, 0.17);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(92, 255, 170, 0.1), transparent 44%),
+    rgba(4, 20, 15, 0.72);
+  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(22px);
+}
+
+.birthday-journey-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.birthday-journey-heading p {
+  margin: 0 0 7px;
+  color: #90ffc6;
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.birthday-journey-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.45rem, 4vw, 2.25rem);
+}
+
+.birthday-journey-heading > span {
+  color: rgba(232, 255, 243, 0.66);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.birthday-journey-progress {
+  overflow: hidden;
+  height: 8px;
+  margin: 20px 0 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.birthday-journey-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #69eaa7, #adffd2);
+  box-shadow: 0 0 18px rgba(103, 255, 178, 0.42);
+  transition: width 500ms ease;
+}
+
+.birthday-journey-stops {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.birthday-journey-stop {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  color: rgba(240, 255, 247, 0.56);
+  background: rgba(255, 255, 255, 0.025);
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.birthday-journey-stop:hover {
+  transform: translateY(-2px);
+  border-color: rgba(143, 255, 200, 0.23);
+}
+
+.birthday-journey-stop.is-visited {
+  color: #f2fff8;
+  border-color: rgba(126, 255, 190, 0.22);
+  background: rgba(81, 255, 165, 0.055);
+}
+
+.birthday-journey-stop > span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 1.25rem;
+}
+
+.birthday-journey-stop strong,
+.birthday-journey-stop small {
+  display: block;
+}
+
+.birthday-journey-stop strong {
+  color: inherit;
+  font-size: 0.91rem;
+}
+
+.birthday-journey-stop small {
+  margin-top: 4px;
+  color: rgba(231, 255, 243, 0.4);
+  font-size: 0.71rem;
+}
+
+.birthday-journey-stop > i {
+  color: #84f5ba;
+  font-style: normal;
+}
+
+.birthday-final-letter-gate {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 22px;
+  text-decoration: none;
+}
+
+.birthday-final-letter-gate > span {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 1.55rem;
+}
+
+.birthday-final-letter-gate small,
+.birthday-final-letter-gate strong,
+.birthday-final-letter-gate p {
+  display: block;
+}
+
+.birthday-final-letter-gate small {
+  margin-bottom: 5px;
+  font-size: 0.63rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.birthday-final-letter-gate strong {
+  color: #fff;
+  font-size: clamp(1rem, 3vw, 1.28rem);
+}
+
+.birthday-final-letter-gate p {
+  margin: 5px 0 0;
+  color: rgba(235, 255, 245, 0.52);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.birthday-final-letter-gate > i {
+  font-style: normal;
+  font-size: 1.3rem;
+}
+
+.birthday-final-letter-gate.is-locked {
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  color: rgba(235, 255, 245, 0.37);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.birthday-final-letter-gate.is-unlocked {
+  border: 1px solid rgba(142, 255, 199, 0.3);
+  color: #96ffc9;
+  background:
+    linear-gradient(135deg, rgba(80, 232, 155, 0.11), rgba(28, 90, 64, 0.15));
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.birthday-final-letter-gate.is-unlocked:hover {
+  transform: translateY(-3px);
+  border-color: rgba(142, 255, 199, 0.5);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 700px) {
+  .birthday-journey-stops {
+    grid-template-columns: 1fr;
+  }
+
+  .birthday-journey-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-final-letter-gate {
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+
+  .birthday-final-letter-gate > span {
+    width: 50px;
+    height: 50px;
+  }
+
+  .birthday-final-letter-gate > i {
+    display: none;
+  }
+}

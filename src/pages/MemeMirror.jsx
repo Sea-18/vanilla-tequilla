@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import {
   FaceLandmarker,
   FilesetResolver,
   GestureRecognizer,
 } from "@mediapipe/tasks-vision";
-import BirthdayGate from "../components/BirthdayGate";
 import {
   memeMirrorReactionMap,
   memeMirrorReactions,
 } from "../data/memeMirrorReactions";
+import useBirthdayJourney from "../hooks/useBirthdayJourney";
 import "../styles/memeMirror.css";
 
 const MEDIAPIPE_VERSION = "0.10.35";
@@ -389,6 +389,12 @@ async function createVisionTasks() {
 }
 
 export default function MemeMirror() {
+  const location = useLocation();
+  const { isComplete: birthdayJourneyComplete } = useBirthdayJourney();
+
+  const previewAccess = ["vanilla-16", "1"].includes(
+    new URLSearchParams(location.search).get("preview")
+  );
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const animationFrameRef = useRef(null);
@@ -793,13 +799,16 @@ export default function MemeMirror() {
     };
   }, []);
 
+  if (!birthdayJourneyComplete && !previewAccess) {
+    return <Navigate to="/birthday-preview" replace />;
+  }
+
   return (
-    <BirthdayGate>
-      <main className="meme-mirror-page">
+    <main className="meme-mirror-page">
         <div className="meme-mirror-shell">
           <header className="meme-mirror-header">
-            <Link className="meme-mirror-back" to="/surprise-room">
-              ← birthday room
+            <Link className="meme-mirror-back" to="/final-letter">
+              ← final letter
             </Link>
 
             <p className="meme-mirror-eyebrow">one last unserious surprise</p>
@@ -1073,14 +1082,15 @@ export default function MemeMirror() {
             <section className="meme-complete-card" aria-live="polite">
               <span aria-hidden="true">🏆</span>
               <p>diagnosis complete</p>
-              <h2>100% certified baddie</h2>
+              <h2>100% Vanilla Tequila</h2>
               <div>
                 <span>Soft-hearted: dangerously high</span>
-                <span>Drama levels: ooofff badddie levelss slayyy</span>
-                <span>Title: Sassy Pagaent queen</span>
+                <span>Drama levels: season-finale worthy</span>
+                <span>Normal behaviour: unavailable</span>
+                <span>Actual tequila: legally unconfirmed</span>
               </div>
               <p className="meme-complete-note">
-                You found every reaction. I regret giving you this
+                You found every reaction. The internet regrets giving you this
                 much power.
               </p>
             </section>
@@ -1136,7 +1146,6 @@ export default function MemeMirror() {
             </div>
           )}
         </div>
-      </main>
-    </BirthdayGate>
+    </main>
   );
 }

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -32,10 +33,12 @@ import WeatherToggle from "./components/WeatherToggle";
 import Snow from "./components/Snow";
 import GlobalMusicVisualizer from "./components/GlobalMusicVisualizer";
 import SecretEasterEggs from "./components/SecretEasterEggs";
+import MovieSceneEasterEggs from "./components/MovieSceneEasterEggs";
 
 import { WeatherProvider } from "./context/WeatherContext";
 import { MusicPlayerProvider } from "./context/MusicPlayerContext";
 
+import { recordBirthdayJourneyVisit } from "./data/birthdayJourney";
 import useParallax from "./hooks/useParallax";
 
 import "./App.css";
@@ -106,6 +109,10 @@ function App() {
 
   useParallax();
 
+  useEffect(() => {
+    recordBirthdayJourneyVisit(location.pathname);
+  }, [location.pathname]);
+
   return (
     <WeatherProvider>
       <MusicPlayerProvider>
@@ -122,6 +129,7 @@ function App() {
           <PageLayer>
             <WeatherToggle />
             <SecretEasterEggs />
+            <MovieSceneEasterEggs />
 
             <div className="page-transition-shell" key={location.pathname}>
               <Routes location={location}>
