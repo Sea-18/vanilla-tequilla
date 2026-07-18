@@ -1,44 +1,52 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { useMusicPlayer } from "../context/MusicPlayerContext";
 import "../styles/photocardStoryModal.css";
 
 function normalizeFrame(frame, index) {
   if (typeof frame === "string") {
     return {
-      label: frame,
-      alt: frame,
       src: "",
+      alt: frame,
+      label: frame,
     };
   }
 
   return {
-    label: frame?.label || frame?.alt || `image ${index + 1}`,
-    alt: frame?.alt || frame?.label || "",
     src: frame?.src || "",
+    alt: frame?.alt || frame?.label || "",
+    label: frame?.label || frame?.alt || `image ${index + 1}`,
   };
 }
 
-function StoryFrame({ frame, index, className }) {
-  const normalizedFrame = normalizeFrame(frame, index);
-  const [imageFailed, setImageFailed] = useState(false);
+function AlbumStoryImage({ frame, index, className }) {
+  const normalized = normalizeFrame(frame, index);
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(normalized.src && !failed);
 
   return (
-    <div
-      className={`fake-polaroid ${className} ${
-        !normalizedFrame.src || imageFailed ? "is-placeholder" : "has-image"
+    <figure
+      className={`pc-story-polaroid ${className} ${
+        showImage ? "has-image" : "is-placeholder"
       }`}
     >
-      {normalizedFrame.src && !imageFailed && (
+      {showImage && (
         <img
-          src={normalizedFrame.src}
-          alt={normalizedFrame.alt}
+          src={normalized.src}
+          alt={normalized.alt}
           loading="lazy"
-          onError={() => setImageFailed(true)}
+          onError={() => setFailed(true)}
         />
       )}
 
-      <span>{normalizedFrame.label}</span>
-    </div>
+      {!showImage && (
+        <div className="pc-story-photo-placeholder" aria-hidden="true">
+          <span>✦</span>
+        </div>
+      )}
+
+      <figcaption>{normalized.label}</figcaption>
+    </figure>
   );
 }
 
@@ -51,18 +59,22 @@ export default function PhotocardStoryModal({
   const [stepIndex, setStepIndex] = useState(0);
   const [randomSong, setRandomSong] = useState(null);
 
-  const touchStartRef = useRef(null);
-  const touchTargetWasInteractiveRef = useRef(false);
-
   const { playSong } = useMusicPlayer();
 
   const steps = useMemo(() => card?.story || [], [card]);
-
   const cardIndex = useMemo(
     () => cards.findIndex((item) => item.id === card?.id),
     [card, cards]
   );
 
+  const safeStepIndex = Math.min(
+    stepIndex,
+    Math.max(steps.length - 1, 0)
+  );
+
+  const currentStep = steps[safeStepIndex];
+  const isFirstStep = safeStepIndex === 0;
+  const isLastStep = safeStepIndex === steps.length - 1;
   const hasPreviousCard = cardIndex > 0;
   const hasNextCard =
     cardIndex >= 0 && cardIndex < cards.length - 1;
@@ -70,29 +82,33 @@ export default function PhotocardStoryModal({
   useEffect(() => {
     setStepIndex(0);
     setRandomSong(null);
-  }, [card]);
+  }, [card?.id]);
 
   useEffect(() => {
     if (!card) return undefined;
 
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow =
-      document.documentElement.style.overflow;
-    const previousBodyOverscroll =
-      document.body.style.overscrollBehavior;
+    const body = document.body;
+    const html = document.documentElement;
 
-    document.body.classList.add("story-modal-open");
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overscrollBehavior = "none";
+    const previousBodyOverflow = body.style.overflow;
+    const previousHtmlOverflow = html.style.overflow;
+    const previousBodyPaddingRight = body.style.paddingRight;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    body.classList.add("photocard-story-is-open");
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
 
     return () => {
-      document.body.classList.remove("story-modal-open");
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow =
-        previousHtmlOverflow;
-      document.body.style.overscrollBehavior =
-        previousBodyOverscroll;
+      body.classList.remove("photocard-story-is-open");
+      body.style.overflow = previousBodyOverflow;
+      html.style.overflow = previousHtmlOverflow;
+      body.style.paddingRight = previousBodyPaddingRight;
     };
   }, [card]);
 
@@ -105,26 +121,34 @@ export default function PhotocardStoryModal({
         return;
       }
 
-      if (event.altKey && event.key === "ArrowRight") {
+      if (event.altKey && event.key === "ArrowLeft") {
         event.preventDefault();
-        changeCard(1);
+
+        if (hasPreviousCard) {
+          onCardChange?.(cards[cardIndex - 1]);
+        }
+
         return;
       }
 
-      if (event.altKey && event.key === "ArrowLeft") {
+      if (event.altKey && event.key === "ArrowRight") {
         event.preventDefault();
-        changeCard(-1);
+
+        if (hasNextCard) {
+          onCardChange?.(cards[cardIndex + 1]);
+        }
+
         return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        setStepIndex((current) => Math.max(0, current - 1));
       }
 
       if (event.key === "ArrowRight") {
         setStepIndex((current) =>
-          Math.min(current + 1, steps.length - 1)
+          Math.min(steps.length - 1, current + 1)
         );
-      }
-
-      if (event.key === "ArrowLeft") {
-        setStepIndex((current) => Math.max(current - 1, 0));
       }
     }
 
@@ -133,34 +157,40 @@ export default function PhotocardStoryModal({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [card, cardIndex, cards, onCardChange, onClose, steps.length]);
+  }, [
+    card,
+    cardIndex,
+    cards,
+    hasNextCard,
+    hasPreviousCard,
+    onCardChange,
+    onClose,
+    steps.length,
+  ]);
 
-  if (!card || steps.length === 0) return null;
-
-  const safeStepIndex = Math.min(
-    stepIndex,
-    Math.max(steps.length - 1, 0)
-  );
-
-  const currentStep = steps[safeStepIndex] || steps[0];
-  const isFirstStep = safeStepIndex === 0;
-  const isLastStep = safeStepIndex === steps.length - 1;
-
-  function nextStep() {
-    setStepIndex((previous) =>
-      Math.min(previous + 1, steps.length - 1)
-    );
+  if (
+    !card ||
+    steps.length === 0 ||
+    !currentStep ||
+    typeof document === "undefined"
+  ) {
+    return null;
   }
 
-  function previousStep() {
-    setStepIndex((previous) => Math.max(previous - 1, 0));
+  function goToPreviousStep() {
+    setStepIndex((current) => Math.max(0, current - 1));
+  }
+
+  function goToNextStep() {
+    setStepIndex((current) =>
+      Math.min(steps.length - 1, current + 1)
+    );
   }
 
   function changeCard(direction) {
     if (!onCardChange || cardIndex < 0) return;
 
-    const nextIndex = cardIndex + direction;
-    const nextCard = cards[nextIndex];
+    const nextCard = cards[cardIndex + direction];
 
     if (nextCard) {
       onCardChange(nextCard);
@@ -168,69 +198,21 @@ export default function PhotocardStoryModal({
   }
 
   function pickRandomSong(songs) {
-    if (!songs || songs.length === 0) return;
+    if (!Array.isArray(songs) || songs.length === 0) return;
 
-    const selectedSong =
+    const nextSong =
       songs[Math.floor(Math.random() * songs.length)];
 
-    setRandomSong(selectedSong);
-    playSong(selectedSong, songs);
-  }
-
-  function handleTouchStart(event) {
-    touchTargetWasInteractiveRef.current = Boolean(
-      event.target.closest(
-        "button, a, input, textarea, select, video, audio"
-      )
-    );
-
-    if (touchTargetWasInteractiveRef.current) {
-      touchStartRef.current = null;
-      return;
-    }
-
-    const touch = event.touches[0];
-
-    touchStartRef.current = {
-      x: touch.clientX,
-      y: touch.clientY,
-    };
-  }
-
-  function handleTouchEnd(event) {
-    if (
-      !touchStartRef.current ||
-      touchTargetWasInteractiveRef.current
-    ) {
-      touchStartRef.current = null;
-      return;
-    }
-
-    const touch = event.changedTouches[0];
-    const deltaX = touch.clientX - touchStartRef.current.x;
-    const deltaY = touch.clientY - touchStartRef.current.y;
-
-    touchStartRef.current = null;
-
-    if (
-      Math.abs(deltaX) < 55 ||
-      Math.abs(deltaX) <= Math.abs(deltaY)
-    ) {
-      return;
-    }
-
-    if (deltaX < 0) {
-      nextStep();
-    } else {
-      previousStep();
-    }
+    setRandomSong(nextSong);
+    playSong(nextSong, songs);
   }
 
   const galleryFrames = currentStep.frames || [];
 
-  return (
+  const modal = (
     <div
-      className="story-modal-backdrop"
+      className="pc-story-overlay"
+      role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -238,23 +220,23 @@ export default function PhotocardStoryModal({
       }}
     >
       <section
-        className={`story-modal photocard-modal--player-safe story-theme-${
+        className={`pc-story-shell pc-story-theme-${
           card.storyTheme || "emerald"
         }`}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="photocard-story-title"
+        aria-labelledby="pc-story-title"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <div className="story-glow story-glow-one"></div>
-        <div className="story-glow story-glow-two"></div>
+        <div className="pc-story-ambient pc-story-ambient-one" />
+        <div className="pc-story-ambient pc-story-ambient-two" />
 
-        <header className="story-modal-header">
-          <div className="story-modal-heading">
+        <header className="pc-story-header">
+          <div className="pc-story-heading">
             <span>{card.type}</span>
-            <h2 id="photocard-story-title">{card.title}</h2>
+            <h2 id="pc-story-title">{card.title}</h2>
 
-            {cards.length > 1 && cardIndex >= 0 && (
+            {cardIndex >= 0 && cards.length > 1 && (
               <small>
                 Card {String(cardIndex + 1).padStart(2, "0")} of{" "}
                 {String(cards.length).padStart(2, "0")}
@@ -262,16 +244,16 @@ export default function PhotocardStoryModal({
             )}
           </div>
 
-          <div className="story-header-actions">
+          <div className="pc-story-header-actions">
             {cards.length > 1 && (
               <div
-                className="story-card-switcher"
+                className="pc-story-card-navigation"
                 aria-label="Move between photocards"
               >
                 <button
                   type="button"
-                  aria-label="Open previous photocard"
                   disabled={!hasPreviousCard}
+                  aria-label="Previous photocard"
                   onClick={() => changeCard(-1)}
                 >
                   ‹
@@ -279,8 +261,8 @@ export default function PhotocardStoryModal({
 
                 <button
                   type="button"
-                  aria-label="Open next photocard"
                   disabled={!hasNextCard}
+                  aria-label="Next photocard"
                   onClick={() => changeCard(1)}
                 >
                   ›
@@ -290,46 +272,50 @@ export default function PhotocardStoryModal({
 
             <button
               type="button"
-              onClick={onClose}
-              className="story-close-btn"
+              className="pc-story-close"
               aria-label="Close photocard story"
+              onClick={onClose}
             >
               ×
             </button>
           </div>
         </header>
 
-        <div
-          className="story-progress"
-          aria-label={`Story step ${safeStepIndex + 1} of ${steps.length}`}
+        <nav
+          className="pc-story-progress"
+          aria-label={`Story step ${safeStepIndex + 1} of ${
+            steps.length
+          }`}
         >
           {steps.map((_, index) => (
             <button
               type="button"
-              key={index}
-              className={`${index === safeStepIndex ? "active" : ""} ${
-                index < safeStepIndex ? "complete" : ""
-              }`}
-              onClick={() => setStepIndex(index)}
+              key={`${card.id}-step-${index}`}
+              className={
+                index === safeStepIndex
+                  ? "is-current"
+                  : index < safeStepIndex
+                    ? "is-complete"
+                    : ""
+              }
               aria-label={`Go to story step ${index + 1}`}
+              onClick={() => setStepIndex(index)}
             />
           ))}
-        </div>
+        </nav>
 
         <article
-          className="story-stage story-stage--swipeable"
+          className={`pc-story-stage pc-story-stage-${currentStep.type}`}
           key={`${card.id}-${safeStepIndex}`}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
         >
-          <span className="story-step-count">
+          <span className="pc-story-step-number">
             {String(safeStepIndex + 1).padStart(2, "0")} /{" "}
             {String(steps.length).padStart(2, "0")}
           </span>
 
           {currentStep.type === "intro" && (
-            <div className="story-intro">
-              <div className="story-intro-cover">
+            <div className="pc-story-centered">
+              <div className="pc-story-cover">
                 {card.coverImage && (
                   <img
                     src={card.coverImage}
@@ -340,36 +326,38 @@ export default function PhotocardStoryModal({
                   />
                 )}
 
-                <div className="story-big-icon">{card.emoji}</div>
+                <span aria-hidden="true">{card.emoji}</span>
               </div>
 
-              <p>{currentStep.kicker}</p>
-              <h3>{currentStep.title}</h3>
-              <span>{currentStep.text}</span>
+              <div className="pc-story-copy pc-story-copy-centered">
+                <p>{currentStep.kicker}</p>
+                <h3>{currentStep.title}</h3>
+                <span>{currentStep.text}</span>
+              </div>
             </div>
           )}
 
           {currentStep.type === "gallery" && (
-            <div className="story-gallery">
-              <div className="story-gallery-frame">
-                <StoryFrame
+            <div className="pc-story-split pc-story-gallery">
+              <div className="pc-story-gallery-board">
+                <AlbumStoryImage
                   frame={galleryFrames[0] || "image 01"}
                   index={0}
                   className="one"
                 />
-                <StoryFrame
+                <AlbumStoryImage
                   frame={galleryFrames[1] || "image 02"}
                   index={1}
                   className="two"
                 />
-                <StoryFrame
+                <AlbumStoryImage
                   frame={galleryFrames[2] || "image 03"}
                   index={2}
                   className="three"
                 />
               </div>
 
-              <div className="story-copy">
+              <div className="pc-story-copy">
                 <p>{currentStep.kicker}</p>
                 <h3>{currentStep.title}</h3>
                 <span>{currentStep.text}</span>
@@ -378,9 +366,9 @@ export default function PhotocardStoryModal({
           )}
 
           {currentStep.type === "video" && (
-            <div className="story-video-step">
+            <div className="pc-story-split pc-story-video-layout">
               {currentStep.src ? (
-                <div className="story-real-video">
+                <div className="pc-story-video">
                   <video
                     src={currentStep.src}
                     poster={currentStep.poster || undefined}
@@ -390,16 +378,16 @@ export default function PhotocardStoryModal({
                   />
                 </div>
               ) : (
-                <div className="video-placeholder">
-                  <div className="play-circle">▶</div>
-                  <span>
+                <div className="pc-story-video-placeholder">
+                  <span aria-hidden="true">▶</span>
+                  <strong>
                     {currentStep.assetLabel ||
                       "video clip placeholder"}
-                  </span>
+                  </strong>
                 </div>
               )}
 
-              <div className="story-copy">
+              <div className="pc-story-copy">
                 <p>{currentStep.kicker}</p>
                 <h3>{currentStep.title}</h3>
                 <span>{currentStep.text}</span>
@@ -408,17 +396,21 @@ export default function PhotocardStoryModal({
           )}
 
           {currentStep.type === "audio" && (
-            <div className="story-audio-step">
-              <div className="audio-disc">
-                <div>{card.emoji}</div>
+            <div className="pc-story-split pc-story-audio-layout">
+              <div className="pc-story-record" aria-hidden="true">
+                <span>{card.emoji}</span>
               </div>
 
-              <div className="audio-panel">
+              <div className="pc-story-copy">
                 <p>{currentStep.kicker}</p>
                 <h3>{currentStep.title}</h3>
                 <span>{currentStep.text}</span>
 
-                <button type="button" className="fake-play-btn">
+                <button
+                  type="button"
+                  className="pc-story-muted-action"
+                  disabled
+                >
                   ▶ audio file will go here later
                 </button>
               </div>
@@ -426,28 +418,29 @@ export default function PhotocardStoryModal({
           )}
 
           {currentStep.type === "randomizer" && (
-            <div className="story-randomizer-step">
-              <div className="randomizer-disc">
+            <div className="pc-story-split pc-story-randomizer-layout">
+              <div
+                className="pc-story-randomizer-disc"
+                aria-hidden="true"
+              >
                 <span>🎲</span>
               </div>
 
-              <div className="randomizer-panel">
+              <div className="pc-story-copy pc-story-randomizer-copy">
                 <p>{currentStep.kicker}</p>
                 <h3>{currentStep.title}</h3>
                 <span>{currentStep.text}</span>
 
                 <button
                   type="button"
-                  className="random-song-btn"
-                  onClick={() =>
-                    pickRandomSong(currentStep.songs)
-                  }
+                  className="pc-story-primary-action"
+                  onClick={() => pickRandomSong(currentStep.songs)}
                 >
                   ✨ Pick a random song
                 </button>
 
                 {randomSong && (
-                  <div className="random-song-result">
+                  <div className="pc-story-song-result">
                     <small>now chosen</small>
                     <h4>{randomSong.title}</h4>
                     <p>{randomSong.artist}</p>
@@ -459,21 +452,23 @@ export default function PhotocardStoryModal({
           )}
 
           {currentStep.type === "note" && (
-            <div className="story-final-note">
-              <div className="white-rose-sticker">♡</div>
+            <div className="pc-story-note">
+              <div className="pc-story-note-seal" aria-hidden="true">
+                ♡
+              </div>
+
               <p>{currentStep.kicker}</p>
               <h3>{currentStep.title}</h3>
               <span>{currentStep.text}</span>
             </div>
           )}
-
         </article>
 
-        <footer className="story-controls">
+        <footer className="pc-story-footer">
           <button
             type="button"
-            onClick={previousStep}
             disabled={isFirstStep}
+            onClick={goToPreviousStep}
           >
             ← Previous
           </button>
@@ -482,8 +477,8 @@ export default function PhotocardStoryModal({
 
           <button
             type="button"
-            onClick={nextStep}
             disabled={isLastStep}
+            onClick={goToNextStep}
           >
             Next →
           </button>
@@ -491,4 +486,6 @@ export default function PhotocardStoryModal({
       </section>
     </div>
   );
+
+  return createPortal(modal, document.body);
 }
