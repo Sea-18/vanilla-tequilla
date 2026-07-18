@@ -13,8 +13,7 @@ import useBirthdayJourney from "../hooks/useBirthdayJourney";
 import "../styles/memeMirror.css";
 import "../styles/memeMirrorAccuracy.css";
 
-const MEDIAPIPE_VERSION = "0.10.35";
-const WASM_PATH = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
+const WASM_PATH = "/meme-mirror/mediapipe/wasm";
 const GESTURE_MODEL =
   "https://storage.googleapis.com/mediapipe-tasks/gesture_recognizer/gesture_recognizer.task";
 const FACE_MODEL =
@@ -47,14 +46,14 @@ const BONUS_CLIPS = [
     emoji: "💃",
     title: "U dancing at your birthday party",
     description: "Exclusive birthday footage obtained from questionable sources.",
-    src: "/meme-mirror/bonus-clips/birthday-party-dance.mp4?v=2",
+    src: "/meme-mirror/bonus-clips/birthday-party-dance.mp4?v=3",
   },
   {
     key: "last-30-mins-mood",
     emoji: "😭",
     title: "Your mood for the last 30 mins",
     description: "A completely accurate emotional reconstruction.",
-    src: "/meme-mirror/bonus-clips/last-30-mins-mood.mp4?v=2",
+    src: "/meme-mirror/bonus-clips/last-30-mins-mood.mp4?v=3",
   },
 ];
 
@@ -1172,6 +1171,21 @@ export default function MemeMirror() {
     }
   }, []);
 
+  useEffect(() => {
+    const video = activeMemeVideoRef.current;
+    if (!video) return;
+
+    video.volume = 1;
+    video.muted = !memeSoundEnabled;
+
+    if (memeSoundEnabled) {
+      video.play().then(
+        () => setMemePlaybackBlocked(false),
+        () => setMemePlaybackBlocked(true)
+      );
+    }
+  }, [activeReactionKey, memeSoundEnabled]);
+
   const commitReaction = useCallback((key) => {
     const now = performance.now();
     const previous = lastCommittedRef.current;
@@ -1473,7 +1487,7 @@ export default function MemeMirror() {
   const startCamera = useCallback(async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
       setErrorMessage(
-        "This browser cannot open the camera. Try the latest Chrome, Edge, or Safari."
+        "This browser cannot open the camera. Try a current Chrome, Edge, or Safari browser."
       );
       setPhase("error");
       return;
@@ -1481,17 +1495,13 @@ export default function MemeMirror() {
 
     setErrorMessage("");
     setPhase("loading");
-    updateStatus("Loading the tiny reaction detective…");
+    updateStatus("Asking the browser for camera permission…");
+
+    let startStage = "camera";
 
     try {
-      if (!gestureRecognizerRef.current || !faceLandmarkerRef.current) {
-        const { gestureRecognizer, faceLandmarker } = await createVisionTasks();
-        gestureRecognizerRef.current = gestureRecognizer;
-        faceLandmarkerRef.current = faceLandmarker;
-      }
-
-      updateStatus("Asking the browser for camera permission…");
-
+      // Open the camera first. This lets us distinguish a busy/blocked camera
+      // from a model-loading failure instead of showing one generic message.
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: {
@@ -1510,8 +1520,17 @@ export default function MemeMirror() {
       videoRef.current.srcObject = stream;
       await videoRef.current.play();
 
+      startStage = "models";
+      updateStatus("Loading the tiny reaction detective…");
+
+      if (!gestureRecognizerRef.current || !faceLandmarkerRef.current) {
+        const { gestureRecognizer, faceLandmarker } = await createVisionTasks();
+        gestureRecognizerRef.current = gestureRecognizer;
+        faceLandmarkerRef.current = faceLandmarker;
+      }
+
       runningRef.current = true;
-      setMemeSoundEnabled(true);
+      setMemeSoundEnabled(false);
       setMemePlaybackBlocked(false);
       lastHandInferenceRef.current = 0;
       lastFaceInferenceRef.current = 0;
@@ -1540,15 +1559,40 @@ export default function MemeMirror() {
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
 
+      const errorName = error?.name ?? "";
       const permissionDenied =
-        error?.name === "NotAllowedError" ||
-        error?.name === "PermissionDeniedError";
+        errorName === "NotAllowedError" ||
+        errorName === "PermissionDeniedError";
+      const cameraBusy =
+        errorName === "NotReadableError" ||
+        errorName === "TrackStartError" ||
+        errorName === "AbortError";
+      const cameraMissing =
+        errorName === "NotFoundError" ||
+        errorName === "DevicesNotFoundError";
+      const unsupportedConstraint = errorName === "OverconstrainedError";
 
-      setErrorMessage(
-        permissionDenied
-          ? "Camera permission was blocked. Allow camera access for this site, then press Try again."
-          : "The camera or reaction models could not start. Check your internet connection and try again."
-      );
+      let nextMessage =
+        "The camera could not start. Close other camera apps and try again.";
+
+      if (permissionDenied) {
+        nextMessage =
+          "Camera permission was blocked. Allow camera access for localhost, then press Try again.";
+      } else if (cameraBusy) {
+        nextMessage =
+          "Your camera is already being used by another tab or app. Stop the camera in the VS Code preview, Camera, Teams, Discord, or another browser, then press Try again.";
+      } else if (cameraMissing) {
+        nextMessage =
+          "No available camera was found. Connect or enable a camera, then press Try again.";
+      } else if (unsupportedConstraint) {
+        nextMessage =
+          "The camera rejected the requested resolution. Reload the page and try again.";
+      } else if (startStage === "models") {
+        nextMessage =
+          "The camera opened, but the reaction models could not load. Check the connection or temporarily disable a content-blocking extension for localhost, then try again.";
+      }
+
+      setErrorMessage(nextMessage);
       setPhase("error");
       updateStatus("The reaction detective is temporarily confused.");
     }
@@ -1566,10 +1610,6 @@ export default function MemeMirror() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const playbackTimer = window.setTimeout(() => {
-      playBonusWithSound();
-    }, 90);
-
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setSelectedBonusClip(null);
@@ -1579,12 +1619,11 @@ export default function MemeMirror() {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.clearTimeout(playbackTimer);
       detectionPausedRef.current = false;
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [playBonusWithSound, selectedBonusClip]);
+  }, [selectedBonusClip]);
 
   useEffect(() => {
     const sources = [
@@ -1832,8 +1871,8 @@ export default function MemeMirror() {
                   <div className="meme-camera-actions">
                     <button type="button" onClick={toggleMemeSound}>
                       {memeSoundEnabled
-                        ? "🔊 Meme sound on"
-                        : "🔇 Enable meme sound"}
+                        ? "🔊 Meme sound enabled"
+                        : "🔇 Turn meme sound on"}
                     </button>
 
                     <button type="button" onClick={stopCamera}>
@@ -1990,11 +2029,12 @@ export default function MemeMirror() {
                     ref={bonusVideoRef}
                     key={selectedBonusClip.src}
                     src={selectedBonusClip.src}
-                    autoPlay
                     controls
                     playsInline
-                    preload="auto"
-                    onCanPlay={(event) => {
+                    preload="metadata"
+                    onLoadedMetadata={(event) => {
+                      event.currentTarget.pause();
+                      event.currentTarget.currentTime = 0;
                       event.currentTarget.muted = false;
                       event.currentTarget.volume = 1;
                     }}
