@@ -1381,18 +1381,9 @@ body.story-modal-open .now-playing-pill {
   background: rgba(5, 2, 20, 0.12);
 }
 
-/* More aggressive hide for floating widgets while story modal is open */
-body.story-modal-open [class*="weather"],
-body.story-modal-open [class*="Weather"],
-body.story-modal-open [class*="globalMusic"],
-body.story-modal-open [class*="GlobalMusic"],
-body.story-modal-open [class*="global-music"],
-body.story-modal-open [class*="music-pill"],
-body.story-modal-open [class*="MusicPill"],
-body.story-modal-open [class*="now-playing"],
-body.story-modal-open [class*="NowPlaying"] {
-  display: none !important;
-}
+/* Floating widgets are hidden using the specific selectors above.
+   Do not use broad [class*="weather"] selectors here because
+   .app-weather-route is the main website wrapper. */
 
 /* If the music widget uses a fixed bottom-right style, hide it too */
 body.story-modal-open a[href="/birthday-music"],
@@ -1408,5 +1399,612 @@ body.story-modal-open a[href="/music"] {
 
   .story-randomizer-step {
     min-height: 520px;
+  }
+}
+
+/* =========================================================
+   FINAL NO-SCROLL STORY MODAL FIT
+   The whole story remains inside one viewport. No modal,
+   stage or background-page scrollbar is used while open.
+   ========================================================= */
+
+body.story-modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+/* Hide fixed widgets instead of letting them cover story controls. */
+body.story-modal-open .global-visualizer,
+body.story-modal-open .weather-toggle,
+body.story-modal-open .weather-menu,
+body.story-modal-open .weather-panel,
+body.story-modal-open .secret-eggs,
+body.story-modal-open .secret-whisper-launcher,
+body.story-modal-open .movie-scene-clue {
+  display: none !important;
+}
+
+.story-modal-backdrop {
+  box-sizing: border-box !important;
+  padding: 10px !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+.story-modal {
+  box-sizing: border-box !important;
+  width: min(940px, calc(100vw - 20px)) !important;
+  height: min(650px, calc(100dvh - 20px)) !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 20px) !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  display: grid !important;
+  grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.story-modal::-webkit-scrollbar,
+.story-stage::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.story-modal-header {
+  min-height: 0 !important;
+  align-items: center !important;
+}
+
+.story-modal-heading h2 {
+  font-size: clamp(1.75rem, 3.7vw, 3rem) !important;
+  line-height: 0.9 !important;
+}
+
+.story-modal-heading small {
+  margin-top: 5px !important;
+  font-size: 0.62rem !important;
+}
+
+.story-modal-header span {
+  margin-bottom: 6px !important;
+  padding: 6px 9px !important;
+  font-size: 0.58rem !important;
+}
+
+.story-header-actions {
+  flex: 0 0 auto !important;
+}
+
+.story-card-switcher button,
+.story-close-btn {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+.story-progress {
+  min-height: 0 !important;
+  margin: 10px 0 !important;
+  gap: 7px !important;
+}
+
+.story-progress button {
+  height: 7px !important;
+}
+
+.story-stage {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 16px !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: pan-x !important;
+}
+
+.story-step-count {
+  top: 13px !important;
+  right: 15px !important;
+  font-size: 0.6rem !important;
+}
+
+/* Every story type occupies the same fixed stage. */
+.story-intro,
+.story-gallery,
+.story-video-step,
+.story-audio-step,
+.story-randomizer-step,
+.story-final-note {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Intro */
+.story-intro {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 8px 28px !important;
+}
+
+.story-intro-cover {
+  width: clamp(86px, 18vh, 128px) !important;
+  height: clamp(86px, 18vh, 128px) !important;
+  flex: 0 0 auto !important;
+  border-radius: 30px !important;
+}
+
+.story-intro-cover .story-big-icon {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 17px !important;
+  font-size: 1.7rem !important;
+}
+
+.story-intro p,
+.story-copy p,
+.audio-panel p,
+.story-final-note p {
+  margin: 5px 0 0 !important;
+  font-size: 0.62rem !important;
+}
+
+.story-intro h3,
+.story-copy h3,
+.audio-panel h3,
+.story-final-note h3 {
+  margin: 5px 0 0 !important;
+  font-size: clamp(1.6rem, 4.1vh, 2.65rem) !important;
+  line-height: 0.94 !important;
+}
+
+.story-intro span,
+.story-copy span,
+.audio-panel span,
+.story-final-note span {
+  margin: 7px auto 0 !important;
+  font-size: clamp(0.76rem, 1.8vh, 0.9rem) !important;
+  line-height: 1.42 !important;
+}
+
+/* Gallery */
+.story-gallery {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(220px, 0.88fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+
+.story-gallery-frame {
+  width: 100% !important;
+  height: min(100%, 315px) !important;
+  min-height: 0 !important;
+}
+
+.fake-polaroid {
+  width: clamp(118px, 18vw, 160px) !important;
+  height: clamp(158px, 24vw, 210px) !important;
+  padding: 11px !important;
+  border-radius: 17px !important;
+  font-size: 0.76rem !important;
+}
+
+.fake-polaroid::before {
+  left: 11px !important;
+  right: 11px !important;
+  top: 11px !important;
+  height: calc(100% - 57px) !important;
+}
+
+.fake-polaroid.one {
+  left: 5% !important;
+  top: 12% !important;
+}
+
+.fake-polaroid.two {
+  left: 31% !important;
+  top: 20% !important;
+}
+
+.fake-polaroid.three {
+  left: 57% !important;
+  top: 9% !important;
+}
+
+/* Video */
+.story-video-step {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(220px, 0.88fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+
+.video-placeholder,
+.story-real-video {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  border-radius: 22px !important;
+}
+
+.story-real-video video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+.play-circle {
+  width: 66px !important;
+  height: 66px !important;
+  font-size: 1.35rem !important;
+}
+
+/* Audio */
+.story-audio-step {
+  display: grid !important;
+  grid-template-columns: minmax(180px, 0.72fr) minmax(0, 1.28fr) !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+.audio-disc {
+  width: clamp(125px, 27vh, 190px) !important;
+  height: clamp(125px, 27vh, 190px) !important;
+}
+
+.audio-disc div {
+  width: 58px !important;
+  height: 58px !important;
+  font-size: 1.8rem !important;
+}
+
+.fake-play-btn {
+  margin-top: 10px !important;
+  padding: 9px 13px !important;
+  font-size: 0.76rem !important;
+}
+
+/* Top 10 randomizer */
+.story-randomizer-step {
+  display: grid !important;
+  grid-template-columns: 150px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+  padding: 0 8px !important;
+}
+
+.randomizer-disc {
+  width: 125px !important;
+  height: 125px !important;
+}
+
+.randomizer-disc::after {
+  width: 52px !important;
+  height: 52px !important;
+}
+
+.randomizer-disc span {
+  font-size: 1.75rem !important;
+}
+
+.randomizer-panel {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.randomizer-panel h3 {
+  margin-top: 6px !important;
+  font-size: clamp(1.65rem, 4vh, 2.45rem) !important;
+}
+
+.randomizer-panel > span {
+  margin-top: 7px !important;
+  font-size: 0.76rem !important;
+  line-height: 1.35 !important;
+}
+
+.random-song-btn {
+  margin-top: 9px !important;
+  padding: 9px 14px !important;
+  font-size: 0.78rem !important;
+}
+
+.random-song-result {
+  margin: 8px 0 0 !important;
+  padding: 9px 12px !important;
+  border-radius: 17px !important;
+}
+
+.random-song-result small {
+  font-size: 0.56rem !important;
+}
+
+.random-song-result h4 {
+  margin-top: 4px !important;
+  font-size: 1.35rem !important;
+}
+
+.random-song-result p {
+  margin-top: 3px !important;
+  font-size: 0.78rem !important;
+}
+
+.random-song-result span {
+  margin-top: 6px !important;
+  padding: 5px 8px !important;
+  font-size: 0.62rem !important;
+}
+
+/* Final note: keep its light card behind every line of text. */
+.story-final-note {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: clamp(18px, 4vh, 30px) !important;
+  border-radius: 22px !important;
+  color: #2d243d !important;
+  background:
+    radial-gradient(
+      circle at 12% 12%,
+      rgba(255, 255, 255, 0.9),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 90%,
+      rgba(0, 255, 170, 0.14),
+      transparent 34%
+    ),
+    linear-gradient(
+      145deg,
+      #fff8f0 0%,
+      #f4ecff 48%,
+      #effcf5 100%
+    ) !important;
+}
+
+.story-final-note > * {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.story-final-note p {
+  color: rgba(45, 36, 61, 0.52) !important;
+}
+
+.story-final-note h3 {
+  color: #2b223c !important;
+}
+
+.story-final-note span {
+  max-width: 680px !important;
+  color: rgba(45, 36, 61, 0.82) !important;
+}
+
+.white-rose-sticker {
+  width: 46px !important;
+  height: 46px !important;
+  font-size: 2.55rem !important;
+}
+
+/* Footer always fits below the stage. */
+.story-controls {
+  min-height: 0 !important;
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  background: transparent !important;
+}
+
+.photocard-modal--player-safe .story-controls {
+  margin-bottom: 0 !important;
+}
+
+.story-controls button {
+  padding: 9px 15px !important;
+  font-size: 0.78rem !important;
+}
+
+.story-controls span {
+  font-size: 0.62rem !important;
+}
+
+/* Short laptop windows */
+@media (max-height: 690px) and (min-width: 721px) {
+  .story-modal {
+    height: calc(100dvh - 14px) !important;
+    max-height: calc(100dvh - 14px) !important;
+    padding: 12px !important;
+  }
+
+  .story-modal-heading h2 {
+    font-size: 1.85rem !important;
+  }
+
+  .story-progress {
+    margin: 7px 0 !important;
+  }
+
+  .story-stage {
+    padding: 12px !important;
+  }
+
+  .story-intro-cover {
+    width: 86px !important;
+    height: 86px !important;
+  }
+
+  .story-intro h3,
+  .story-copy h3,
+  .audio-panel h3,
+  .story-final-note h3 {
+    font-size: 1.7rem !important;
+  }
+
+  .story-controls {
+    margin-top: 7px !important;
+  }
+}
+
+/* Phones and narrow preview windows */
+@media (max-width: 720px) {
+  .story-modal-backdrop {
+    padding: 5px !important;
+  }
+
+  .story-modal {
+    width: calc(100vw - 10px) !important;
+    height: calc(100dvh - 10px) !important;
+    max-height: calc(100dvh - 10px) !important;
+    padding: 10px !important;
+    border-radius: 20px !important;
+  }
+
+  .story-modal-heading h2 {
+    font-size: 1.55rem !important;
+  }
+
+  .story-modal-heading small {
+    font-size: 0.55rem !important;
+  }
+
+  .story-card-switcher button,
+  .story-close-btn {
+    width: 33px !important;
+    height: 33px !important;
+  }
+
+  .story-progress {
+    margin: 7px 0 !important;
+  }
+
+  .story-stage {
+    padding: 11px !important;
+    border-radius: 18px !important;
+  }
+
+  .story-gallery,
+  .story-video-step,
+  .story-audio-step,
+  .story-randomizer-step {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 0.48fr) minmax(0, 0.52fr) !important;
+    gap: 8px !important;
+  }
+
+  .story-gallery-frame {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .fake-polaroid {
+    width: clamp(86px, 29vw, 118px) !important;
+    height: clamp(112px, 37vw, 150px) !important;
+    font-size: 0.62rem !important;
+  }
+
+  .video-placeholder,
+  .story-real-video {
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+
+  .story-audio-step {
+    grid-template-rows: minmax(0, 0.42fr) minmax(0, 0.58fr) !important;
+  }
+
+  .audio-disc {
+    width: min(115px, 17vh) !important;
+    height: min(115px, 17vh) !important;
+  }
+
+  .story-randomizer-step {
+    grid-template-rows: 88px minmax(0, 1fr) !important;
+    padding: 0 !important;
+  }
+
+  .randomizer-disc {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  .randomizer-disc::after {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .randomizer-panel {
+    text-align: center !important;
+  }
+
+  .randomizer-panel h3 {
+    font-size: 1.55rem !important;
+  }
+
+  .randomizer-panel > span {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-size: 0.7rem !important;
+  }
+
+  .random-song-btn {
+    margin-top: 6px !important;
+    padding: 8px 12px !important;
+  }
+
+  .random-song-result {
+    margin-top: 6px !important;
+    padding: 7px 9px !important;
+  }
+
+  .story-intro {
+    padding: 4px 12px !important;
+  }
+
+  .story-intro-cover {
+    width: min(96px, 15vh) !important;
+    height: min(96px, 15vh) !important;
+  }
+
+  .story-final-note {
+    padding: 16px !important;
+  }
+
+  .story-controls {
+    gap: 7px !important;
+    margin-top: 7px !important;
+  }
+
+  .story-controls button {
+    flex: 1 !important;
+    padding: 8px 10px !important;
+  }
+
+  .story-controls span {
+    display: none !important;
+  }
+
+  .story-swipe-hint {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-modal,
+  .story-stage,
+  .story-final-note {
+    scroll-behavior: auto !important;
   }
 }

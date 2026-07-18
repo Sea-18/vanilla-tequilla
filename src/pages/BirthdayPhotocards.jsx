@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import PhotocardStoryModal from "../components/PhotocardStoryModal";
 import "../styles/birthdayPhotocards.css";
+import "../styles/photocardAlbumExperience.css";
 
 const photocards = [
   {
@@ -599,9 +600,60 @@ const albumStats = [
   { label: "Flower", value: "White Rose" },
 ];
 
+function CardCoverArtwork({ card }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <div
+      className={`card-image-layer ${
+        imageFailed || !card.coverImage ? "is-placeholder" : ""
+      }`}
+    >
+      {card.coverImage && !imageFailed && (
+        <img
+          src={card.coverImage}
+          alt=""
+          loading="lazy"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+
+      <div className="card-cover-placeholder" aria-hidden="true">
+        <span>{card.emoji}</span>
+        <small>photo placeholder</small>
+      </div>
+    </div>
+  );
+}
+
 export default function BirthdayPhotocards() {
   const [activeCard, setActiveCard] = useState(photocards[0]);
   const [storyCard, setStoryCard] = useState(null);
+  const albumGridRef = useRef(null);
+
+  const displayStats = useMemo(() => {
+    const unlockedCount = photocards.filter((card) => card.unlocked).length;
+    const lockedCount = photocards.length - unlockedCount;
+
+    return [
+      { label: "Unlocked", value: String(unlockedCount).padStart(2, "0") },
+      { label: "Locked", value: String(lockedCount).padStart(2, "0") },
+      { label: "Theme", value: "Emerald" },
+      { label: "Flower", value: "White Rose" },
+    ];
+  }, []);
+
+  function openCard(card) {
+    setActiveCard(card);
+    setStoryCard(card);
+  }
+
+  function scrollToAlbum() {
+    albumGridRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
 
   return (
     <main className="photocard-page">
@@ -630,7 +682,7 @@ export default function BirthdayPhotocards() {
         </p>
 
         <div className="album-stats">
-          {albumStats.map((stat) => (
+          {displayStats.map((stat) => (
             <div className="album-stat-card" key={stat.label}>
               <span>{stat.label}</span>
               <strong>{stat.value}</strong>
@@ -639,8 +691,11 @@ export default function BirthdayPhotocards() {
         </div>
       </section>
 
-      <section className="album-showcase">
-        <article className="album-preview-card">
+      <section className="album-showcase" aria-label="Selected photocard">
+        <article
+          className="album-preview-card album-cover-card"
+          aria-live="polite"
+        >
           <div className="preview-card-shine"></div>
 
           <div className="preview-card-header">
@@ -648,17 +703,29 @@ export default function BirthdayPhotocards() {
             <span>{activeCard.rarity}</span>
           </div>
 
-          <div className="preview-emoji">{activeCard.emoji}</div>
+          <div className="album-preview-art">
+            <CardCoverArtwork key={activeCard.id} card={activeCard} />
+          </div>
 
-          <h2>{activeCard.title}</h2>
+          <div className="album-preview-copy">
+            <div className="preview-emoji">{activeCard.emoji}</div>
 
-          <p>
-            {activeCard.unlocked
-              ? activeCard.backText
-              : "Locked collectible. This one is waiting for the birthday update."}
-          </p>
+            <h2>{activeCard.title}</h2>
 
-          <small>#{activeCard.tag}</small>
+            <p>
+              {activeCard.unlocked
+                ? activeCard.backText
+                : "Locked collectible. This one is waiting for the birthday update."}
+            </p>
+
+            <div className="album-preview-meta">
+              <small>#{activeCard.tag}</small>
+
+              <button type="button" onClick={() => openCard(activeCard)}>
+                Open this card →
+              </button>
+            </div>
+          </div>
         </article>
 
         <div className="album-note">
@@ -666,9 +733,18 @@ export default function BirthdayPhotocards() {
           <h2>Tap. Reveal. Collect.</h2>
 
           <p>
-            Each photocard now opens a mini story sequence. Later, we’ll replace
-            placeholders with real images, clips, audio, and private memories.
+            Every card keeps its current story, jokes, music moments and
+            surprises. The album now simply feels more like a physical
+            collection and is easier to explore on both laptops and phones.
           </p>
+
+          <div className="album-note-actions">
+            <button type="button" onClick={scrollToAlbum}>
+              Open the album
+            </button>
+
+            <span>{photocards.length} cards inside</span>
+          </div>
 
           <div className="collection-progress">
             <div>
@@ -682,52 +758,80 @@ export default function BirthdayPhotocards() {
         </div>
       </section>
 
-      <section className="photocard-grid">
-        {photocards.map((card, index) => (
-          <button
-            key={card.id}
-            className={`photocard card-${card.id} ${card.unlocked ? "" : "locked"}`}
-            onMouseEnter={() => setActiveCard(card)}
-            onFocus={() => setActiveCard(card)}
-            onClick={() => {
-              setActiveCard(card);
-              setStoryCard(card);
-            }}
-          >
-            <div className="photocard-inner">
-              <div
-                className="photocard-face photocard-front image-front"
+      <section
+        className="photocard-grid-section"
+        ref={albumGridRef}
+        aria-labelledby="photocard-grid-title"
+      >
+        <header className="photocard-grid-heading">
+          <div>
+            <span>THE CARD SHELF</span>
+            <h2 id="photocard-grid-title">Choose a card to open</h2>
+          </div>
+
+          <p>
+            Hover or focus to preview it above. Tap any card to enter its
+            existing mini story.
+          </p>
+        </header>
+
+        <div className="photocard-grid">
+          {photocards.map((card, index) => {
+            const tiltPattern = [-2.2, 1.4, -0.8, 2, -1.4];
+            const isActive = activeCard.id === card.id;
+
+            return (
+              <button
+                key={card.id}
+                type="button"
+                className={`photocard card-${card.id} ${
+                  card.unlocked ? "" : "locked"
+                } ${isActive ? "is-selected" : ""}`}
                 style={{
-                  "--cover-image": `url(${card.coverImage})`,
+                  "--card-tilt": `${tiltPattern[index % tiltPattern.length]}deg`,
                 }}
+                aria-label={`Open ${card.title}`}
+                aria-pressed={isActive}
+                onMouseEnter={() => setActiveCard(card)}
+                onFocus={() => setActiveCard(card)}
+                onClick={() => openCard(card)}
               >
-                <div className="card-image-layer"></div>
-                <div className="card-image-glow"></div>
+                <div className="photocard-inner">
+                  <div className="photocard-face photocard-front image-front">
+                    <CardCoverArtwork card={card} />
+                    <div className="card-image-glow"></div>
 
-                <div className="card-topline">
-                  <span>{card.type}</span>
-                  <span>{card.unlocked ? "story" : "locked"}</span>
+                    <div className="card-topline">
+                      <span>{card.type}</span>
+                      <span>{card.unlocked ? "story" : "locked"}</span>
+                    </div>
+
+                    <div className="card-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+
+                    <div className="front-image-content">
+                      <div className="tiny-card-icon">{card.emoji}</div>
+                      <h2>{card.title}</h2>
+                      <p>{card.frontText}</p>
+                    </div>
+
+                    <div className="card-bottomline">open story</div>
+                  </div>
                 </div>
-
-                <div className="card-number">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-
-                <div className="front-image-content">
-                  <div className="tiny-card-icon">{card.emoji}</div>
-                  <h2>{card.title}</h2>
-                  <p>{card.frontText}</p>
-                </div>
-
-                <div className="card-bottomline">open story</div>
-              </div>
-            </div>
-          </button>
-        ))}
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       <PhotocardStoryModal
         card={storyCard}
+        cards={photocards}
+        onCardChange={(nextCard) => {
+          setActiveCard(nextCard);
+          setStoryCard(nextCard);
+        }}
         onClose={() => setStoryCard(null)}
       />
     </main>
