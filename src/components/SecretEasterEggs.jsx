@@ -1,7 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
 import { beautifulThingsExperience } from "../data/birthdayPersonalization";
 import { useMusicPlayer } from "../context/MusicPlayerContext";
 import SecretPhraseWhisper from "./SecretPhraseWhisper";
+import BeautifulThingsMediaPlayer from "./BeautifulThingsMediaPlayer";
 import {
   SECRET_PHRASE_SUBMIT_EVENT,
   announceSecretPhraseMatch,
@@ -105,7 +112,6 @@ export default function SecretEasterEggs() {
 
   const typedBufferRef = useRef("");
   const toastTimerRef = useRef(null);
-  const beautifulVideoRef = useRef(null);
   const resumeMusicRef = useRef(false);
 
   const showFloatingText = useCallback((text, event) => {
@@ -142,6 +148,7 @@ export default function SecretEasterEggs() {
     [showFloatingText]
   );
 
+
   const openBeautifulThings = useCallback(() => {
     window.clearTimeout(toastTimerRef.current);
     setActiveSecret(null);
@@ -169,6 +176,14 @@ export default function SecretEasterEggs() {
     resumeMusicRef.current = false;
   }, [currentSong, resumeSong]);
 
+  const chooseBeautifulScene = useCallback((scene) => {
+    setSelectedScene(scene);
+  }, []);
+
+  const returnToSceneChooser = useCallback(() => {
+    setSelectedScene(null);
+  }, []);
+
   const matchExactPhrase = useCallback(
     (rawPhrase) => {
       const phrase = normalizeSecretPhrase(rawPhrase);
@@ -191,7 +206,8 @@ export default function SecretEasterEggs() {
       }
 
       const matchedSecret = typedSecrets.find(
-        (secret) => normalizeSecretPhrase(secret.code) === phrase
+        (secret) =>
+          normalizeSecretPhrase(secret.code) === phrase
       );
 
       if (!matchedSecret) return false;
@@ -209,7 +225,9 @@ export default function SecretEasterEggs() {
   );
 
   const matchTypedBuffer = useCallback(() => {
-    const buffer = normalizeSecretPhrase(typedBufferRef.current);
+    const buffer = normalizeSecretPhrase(
+      typedBufferRef.current
+    );
 
     const beautifulTrigger = normalizeSecretPhrase(
       beautifulThingsExperience.trigger
@@ -306,21 +324,143 @@ export default function SecretEasterEggs() {
   useEffect(() => {
     if (!beautifulThingsOpen) return undefined;
 
-    return acquireBodyScrollLock();
+    document.body.classList.add("beautiful-things-is-open");
+    const releaseScrollLock = acquireBodyScrollLock();
+
+    return () => {
+      document.body.classList.remove("beautiful-things-is-open");
+      releaseScrollLock();
+    };
   }, [beautifulThingsOpen]);
 
-  useEffect(() => {
-    const video = beautifulVideoRef.current;
+  const beautifulThingsModal =
+    beautifulThingsOpen && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            className="beautiful-things-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="beautiful-things-title"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                closeBeautifulThings();
+              }
+            }}
+          >
+            <section
+              className="beautiful-things-modal"
+              onMouseDown={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="beautiful-things-close"
+                aria-label="Close Beautiful Things"
+                onClick={closeBeautifulThings}
+              >
+                ×
+              </button>
 
-    if (!selectedScene || !video) return;
+              <div
+                className="beautiful-things-orbit"
+                aria-hidden="true"
+              >
+                <i />
+                <i />
+                <i />
+                <i />
+              </div>
 
-    video.muted = false;
-    video.volume = 1;
+              {!selectedScene ? (
+                <>
+                  <header className="beautiful-things-header">
+                    <p>{beautifulThingsExperience.eyebrow}</p>
+                    <h2 id="beautiful-things-title">
+                      {beautifulThingsExperience.title}
+                    </h2>
+                    <span>
+                      {beautifulThingsExperience.intro}
+                    </span>
+                  </header>
 
-    video.play().catch(() => {
-      // Controls remain visible when autoplay with sound is blocked.
-    });
-  }, [selectedScene]);
+                  <div className="beautiful-things-scene-grid">
+                    {beautifulThingsExperience.scenes.map(
+                      (scene) => (
+                        <button
+                          type="button"
+                          className="beautiful-things-scene-card"
+                          key={scene.id}
+                          onClick={() =>
+                            chooseBeautifulScene(scene)
+                          }
+                        >
+                          <div className="beautiful-things-scene-visual">
+                            {scene.poster ? (
+                              <img
+                                src={scene.poster}
+                                alt=""
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="beautiful-things-media-placeholder">
+                                <span>{scene.emoji}</span>
+                                <small>
+                                  poster placeholder
+                                </small>
+                              </div>
+                            )}
+
+                            <span className="beautiful-things-scene-number">
+                              {scene.number}
+                            </span>
+
+                            <i aria-hidden="true">▶</i>
+                          </div>
+
+                          <div className="beautiful-things-scene-copy">
+                            <strong>{scene.title}</strong>
+                            <span>{scene.caption}</span>
+                          </div>
+                        </button>
+                      )
+                    )}
+                  </div>
+
+                  <p className="beautiful-things-hint">
+                    Secret found by typing “beautiful things”.
+                  </p>
+                </>
+              ) : (
+                <div className="beautiful-things-player-view">
+                  <button
+                    type="button"
+                    className="beautiful-things-back"
+                    onClick={returnToSceneChooser}
+                  >
+                    ← Choose the other scene
+                  </button>
+
+                  <header>
+                    <p>SCENE {selectedScene.number}</p>
+                    <h2 id="beautiful-things-title">
+                      {selectedScene.title}
+                    </h2>
+                    <span>{selectedScene.caption}</span>
+                  </header>
+
+                  <div className="beautiful-things-player-frame">
+                    <BeautifulThingsMediaPlayer scene={selectedScene} />
+                  </div>
+
+                  <p className="beautiful-things-sound-note">
+                    Sound uses a dedicated synchronized audio track for reliable browser playback.
+                  </p>
+                </div>
+              )}
+            </section>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <>
@@ -337,9 +477,7 @@ export default function SecretEasterEggs() {
             type="button"
             aria-label={secret.label}
             title="tiny secret"
-            onClick={(event) =>
-              revealSecret(secret, event)
-            }
+            onClick={(event) => revealSecret(secret, event)}
           >
             {secret.icon}
           </button>
@@ -371,160 +509,7 @@ export default function SecretEasterEggs() {
         ))}
       </div>
 
-      {beautifulThingsOpen && (
-        <div
-          className="beautiful-things-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="beautiful-things-title"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              closeBeautifulThings();
-            }
-          }}
-        >
-          <section className="beautiful-things-modal">
-            <button
-              type="button"
-              className="beautiful-things-close"
-              aria-label="Close Beautiful Things"
-              onClick={closeBeautifulThings}
-            >
-              ×
-            </button>
-
-            <div
-              className="beautiful-things-orbit"
-              aria-hidden="true"
-            >
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-
-            {!selectedScene ? (
-              <>
-                <header className="beautiful-things-header">
-                  <p>{beautifulThingsExperience.eyebrow}</p>
-                  <h2 id="beautiful-things-title">
-                    {beautifulThingsExperience.title}
-                  </h2>
-                  <span>
-                    {beautifulThingsExperience.intro}
-                  </span>
-                </header>
-
-                <div className="beautiful-things-scene-grid">
-                  {beautifulThingsExperience.scenes.map(
-                    (scene) => (
-                      <button
-                        type="button"
-                        className="beautiful-things-scene-card"
-                        key={scene.id}
-                        onClick={() =>
-                          setSelectedScene(scene)
-                        }
-                      >
-                        <div className="beautiful-things-scene-visual">
-                          {scene.poster ? (
-                            <img
-                              src={scene.poster}
-                              alt=""
-                            />
-                          ) : (
-                            <div className="beautiful-things-media-placeholder">
-                              <span>{scene.emoji}</span>
-                              <small>
-                                poster placeholder
-                              </small>
-                            </div>
-                          )}
-
-                          <span className="beautiful-things-scene-number">
-                            {scene.number}
-                          </span>
-
-                          <i aria-hidden="true">▶</i>
-                        </div>
-
-                        <div className="beautiful-things-scene-copy">
-                          <strong>{scene.title}</strong>
-                          <span>{scene.caption}</span>
-                        </div>
-                      </button>
-                    )
-                  )}
-                </div>
-
-                <p className="beautiful-things-hint">
-                  Secret found by typing “beautiful things”.
-                </p>
-              </>
-            ) : (
-              <div className="beautiful-things-player-view">
-                <button
-                  type="button"
-                  className="beautiful-things-back"
-                  onClick={() => setSelectedScene(null)}
-                >
-                  ← Choose the other scene
-                </button>
-
-                <header>
-                  <p>SCENE {selectedScene.number}</p>
-                  <h2 id="beautiful-things-title">
-                    {selectedScene.title}
-                  </h2>
-                  <span>{selectedScene.caption}</span>
-                </header>
-
-                <div className="beautiful-things-player-frame">
-                  {selectedScene.src ? (
-                    <video
-                      ref={beautifulVideoRef}
-                      key={selectedScene.src}
-                      src={selectedScene.src}
-                      poster={
-                        selectedScene.poster || undefined
-                      }
-                      autoPlay
-                      controls
-                      playsInline
-                      preload="metadata"
-                      onLoadedMetadata={(event) => {
-                        event.currentTarget.muted = false;
-                        event.currentTarget.volume = 1;
-                      }}
-                    />
-                  ) : (
-                    <div className="beautiful-things-video-placeholder">
-                      <span>{selectedScene.emoji}</span>
-                      <strong>Video placeholder</strong>
-                      <p>
-                        Add this clip later in
-                        <code>
-                          public/story-assets/beautiful-things/
-                        </code>
-                        and update its <code>src</code> in
-                        <code>
-                          birthdayPersonalization.js
-                        </code>
-                        .
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <p className="beautiful-things-sound-note">
-                  The real clip will open with visible
-                  controls and its original sound.
-                </p>
-              </div>
-            )}
-          </section>
-        </div>
-      )}
+      {beautifulThingsModal}
     </>
   );
 }
