@@ -97,7 +97,7 @@ export const memeMirrorReactions = [
     message: "",
     image: "/meme-mirror/memes/10-wink.mp4?v=2",
     mediaType: "video",
-    prompt: "Wink clearly at the camera",
+    prompt: "Face the camera, keep one eye fully open, close only the other eye, and hold briefly",
   },
   {
     key: "Kiss",
@@ -117,7 +117,7 @@ export const memeMirrorReactions = [
     message: "",
     image: "/meme-mirror/memes/12-tongue-out.gif",
     mediaType: "image",
-    prompt: "Open your mouth, extend your tongue clearly, and hold it for a second",
+    prompt: "Keep your eyebrows relaxed, open your mouth moderately, show your tongue clearly toward the camera, and hold",
   },
   {
     key: "EyesClosed",
@@ -137,7 +137,7 @@ export const memeMirrorReactions = [
     message: "",
     image: "/meme-mirror/memes/14-raised-brows.jpg",
     mediaType: "image",
-    prompt: "Raise your eyebrows without opening your mouth",
+    prompt: "Keep your mouth fully closed and raise one or both eyebrows clearly",
   },
   {
     key: "Pout",

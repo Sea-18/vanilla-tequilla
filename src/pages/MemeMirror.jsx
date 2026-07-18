@@ -23,9 +23,10 @@ const FACE_MODEL =
 // Faster response without committing one-frame mistakes.
 const HAND_HOLD_MS = 240;
 const FACE_HOLD_MS = 390;
+const WINK_HOLD_MS = 180;
 const COMBO_HOLD_MS = 300;
 const CUSTOM_POSE_HOLD_MS = 310;
-const TONGUE_HOLD_MS = 330;
+const TONGUE_HOLD_MS = 520;
 const KISS_HOLD_MS = 560;
 const POUT_HOLD_MS = 560;
 const HAND_INTERVAL_MS = 62;
@@ -122,6 +123,143 @@ function averageLandmark(points) {
   };
 }
 
+function eyeOpenRatio(
+  landmarks,
+  outerIndex,
+  innerIndex,
+  upperIndexes,
+  lowerIndexes
+) {
+  if (!landmarks) return null;
+
+  const eyeWidth = landmarkDistance(
+    landmarks[outerIndex],
+    landmarks[innerIndex]
+  );
+
+  if (!Number.isFinite(eyeWidth) || eyeWidth <= 0.0001) {
+    return null;
+  }
+
+  const verticalDistances = upperIndexes.map((upperIndex, index) =>
+    landmarkDistance(
+      landmarks[upperIndex],
+      landmarks[lowerIndexes[index]]
+    )
+  );
+
+  const validDistances = verticalDistances.filter(Number.isFinite);
+
+  if (!validDistances.length) return null;
+
+  const averageHeight =
+    validDistances.reduce((sum, distance) => sum + distance, 0) /
+    validDistances.length;
+
+  return averageHeight / eyeWidth;
+}
+
+function averageLandmarkY(landmarks, indexes) {
+  if (!landmarks) return null;
+
+  const points = indexes
+    .map((index) => landmarks[index])
+    .filter(Boolean);
+
+  if (!points.length) return null;
+
+  return (
+    points.reduce((sum, point) => sum + point.y, 0) /
+    points.length
+  );
+}
+
+function mouthOpenRatio(landmarks) {
+  if (!landmarks) return null;
+
+  const mouthWidth = landmarkDistance(
+    landmarks[61],
+    landmarks[291]
+  );
+  const innerLipGap = landmarkDistance(
+    landmarks[13],
+    landmarks[14]
+  );
+
+  if (
+    !Number.isFinite(mouthWidth) ||
+    mouthWidth <= 0.0001 ||
+    !Number.isFinite(innerLipGap)
+  ) {
+    return null;
+  }
+
+  return innerLipGap / mouthWidth;
+}
+
+function browEyeGapRatio(
+  landmarks,
+  browIndexes,
+  upperEyeIndexes
+) {
+  if (!landmarks) return null;
+
+  const faceWidth = landmarkDistance(
+    landmarks[234],
+    landmarks[454]
+  );
+  const browY = averageLandmarkY(landmarks, browIndexes);
+  const eyeY = averageLandmarkY(
+    landmarks,
+    upperEyeIndexes
+  );
+
+  if (
+    !Number.isFinite(faceWidth) ||
+    faceWidth <= 0.0001 ||
+    !Number.isFinite(browY) ||
+    !Number.isFinite(eyeY)
+  ) {
+    return null;
+  }
+
+  return (eyeY - browY) / faceWidth;
+}
+
+function faceGeometryMetrics(faceResult) {
+  const landmarks = faceResult?.faceLandmarks?.[0];
+
+  if (!landmarks) return {};
+
+  return {
+    __leftEyeOpenRatio: eyeOpenRatio(
+      landmarks,
+      33,
+      133,
+      [159, 158],
+      [145, 153]
+    ),
+    __rightEyeOpenRatio: eyeOpenRatio(
+      landmarks,
+      362,
+      263,
+      [386, 385],
+      [374, 380]
+    ),
+    __mouthOpenRatio: mouthOpenRatio(landmarks),
+    __leftBrowGapRatio: browEyeGapRatio(
+      landmarks,
+      [70, 63, 105, 66, 107],
+      [159, 158, 157]
+    ),
+    __rightBrowGapRatio: browEyeGapRatio(
+      landmarks,
+      [336, 296, 334, 293, 300],
+      [386, 385, 384]
+    ),
+  };
+}
+
 function isFingerExtended(hand, tipIndex, pipIndex, mcpIndex) {
   const wrist = hand?.[0];
   const tip = hand?.[tipIndex];
@@ -191,11 +329,17 @@ function createFaceBaselineState() {
     startedAt: 0,
     count: 0,
     sums: {},
+    sampleCounts: {},
     values: {},
   };
 }
 
-function addFaceBaselineSample(state, scores, now) {
+function addFaceBaselineSample(
+  state,
+  scores,
+  geometryMetrics,
+  now
+) {
   if (!state.startedAt) state.startedAt = now;
 
   const trackedKeys = [
@@ -203,6 +347,8 @@ function addFaceBaselineSample(state, scores, now) {
     "eyeBlinkRight",
     "eyeWideLeft",
     "eyeWideRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
     "mouthSmileLeft",
     "mouthSmileRight",
     "mouthFrownLeft",
@@ -219,10 +365,26 @@ function addFaceBaselineSample(state, scores, now) {
     "browOuterUpLeft",
     "browOuterUpRight",
     "tongueOut",
+    "__leftEyeOpenRatio",
+    "__rightEyeOpenRatio",
+    "__mouthOpenRatio",
+    "__leftBrowGapRatio",
+    "__rightBrowGapRatio",
   ];
 
+  const allMetrics = {
+    ...scores,
+    ...geometryMetrics,
+  };
+
   trackedKeys.forEach((key) => {
-    state.sums[key] = (state.sums[key] ?? 0) + (scores[key] ?? 0);
+    const value = allMetrics[key];
+
+    if (!Number.isFinite(value)) return;
+
+    state.sums[key] = (state.sums[key] ?? 0) + value;
+    state.sampleCounts[key] =
+      (state.sampleCounts[key] ?? 0) + 1;
   });
 
   state.count += 1;
@@ -234,7 +396,8 @@ function addFaceBaselineSample(state, scores, now) {
     state.values = Object.fromEntries(
       trackedKeys.map((key) => [
         key,
-        (state.sums[key] ?? 0) / Math.max(1, state.count),
+        (state.sums[key] ?? 0) /
+          Math.max(1, state.sampleCounts[key] ?? 0),
       ])
     );
     state.ready = true;
@@ -266,7 +429,25 @@ function inferFacialReaction(faceResult, smoothedScores, baseline = {}) {
     rise("browOuterUpLeft"),
     rise("browOuterUpRight")
   );
-  const raisedBrowScore = Math.max(browInnerRise, browOuterRise);
+
+  const geometryMetrics = faceGeometryMetrics(faceResult);
+  const leftBrowGapRise = Math.max(
+    0,
+    (geometryMetrics.__leftBrowGapRatio ?? 0) -
+      base("__leftBrowGapRatio")
+  );
+  const rightBrowGapRise = Math.max(
+    0,
+    (geometryMetrics.__rightBrowGapRatio ?? 0) -
+      base("__rightBrowGapRatio")
+  );
+  const browGeometryScore =
+    Math.max(leftBrowGapRise, rightBrowGapRise) * 7.2;
+  const raisedBrowScore = Math.max(
+    browInnerRise,
+    browOuterRise,
+    browGeometryScore
+  );
   const eyeWideRise = Math.max(
     rise("eyeWideLeft"),
     rise("eyeWideRight")
@@ -285,19 +466,115 @@ function inferFacialReaction(faceResult, smoothedScores, baseline = {}) {
     (rise("mouthLowerDownLeft") + rise("mouthLowerDownRight")) / 2
   );
 
+  const squintLeftRise = rise("eyeSquintLeft");
+  const squintRightRise = rise("eyeSquintRight");
+
+  /*
+    Winks are brief and the blendshape score differs a lot between webcams.
+    Use both calibrated blendshapes and the actual eyelid landmark distance:
+    one eye must close while the other remains visibly open.
+  */
+  const faceLandmarks = faceResult?.faceLandmarks?.[0];
+  const leftEyeRatio =
+    geometryMetrics.__leftEyeOpenRatio ??
+    eyeOpenRatio(
+      faceLandmarks,
+      33,
+      133,
+      [159, 158],
+      [145, 153]
+    );
+  const rightEyeRatio =
+    geometryMetrics.__rightEyeOpenRatio ??
+    eyeOpenRatio(
+      faceLandmarks,
+      362,
+      263,
+      [386, 385],
+      [374, 380]
+    );
+
+  const baselineLeftEyeRatio = base(
+    "__leftEyeOpenRatio"
+  );
+  const baselineRightEyeRatio = base(
+    "__rightEyeOpenRatio"
+  );
+  const leftEyeDrop = Math.max(
+    0,
+    baselineLeftEyeRatio - (leftEyeRatio ?? baselineLeftEyeRatio)
+  );
+  const rightEyeDrop = Math.max(
+    0,
+    baselineRightEyeRatio -
+      (rightEyeRatio ?? baselineRightEyeRatio)
+  );
+
+  const ratiosAvailable =
+    Number.isFinite(leftEyeRatio) &&
+    Number.isFinite(rightEyeRatio);
+
+  const leftGeometryWink =
+    ratiosAvailable &&
+    ((leftEyeRatio < 0.12 &&
+      rightEyeRatio > 0.137 &&
+      rightEyeRatio > leftEyeRatio * 1.38) ||
+      (leftEyeDrop > 0.022 &&
+        rightEyeDrop < 0.016 &&
+        rightEyeRatio > leftEyeRatio * 1.3));
+  const rightGeometryWink =
+    ratiosAvailable &&
+    ((rightEyeRatio < 0.12 &&
+      leftEyeRatio > 0.137 &&
+      leftEyeRatio > rightEyeRatio * 1.38) ||
+      (rightEyeDrop > 0.022 &&
+        leftEyeDrop < 0.016 &&
+        leftEyeRatio > rightEyeRatio * 1.3));
+
+  const leftBlendshapeWink =
+    ((blinkLeftRise > 0.16 &&
+      blinkLeft > Math.max(0.34, base("eyeBlinkLeft") + 0.13)) ||
+      (blinkLeftRise > 0.105 && squintLeftRise > 0.075)) &&
+    blinkRightRise < 0.17 &&
+    blinkLeftRise > blinkRightRise + 0.09;
+
+  const rightBlendshapeWink =
+    ((blinkRightRise > 0.16 &&
+      blinkRight > Math.max(0.34, base("eyeBlinkRight") + 0.13)) ||
+      (blinkRightRise > 0.105 && squintRightRise > 0.075)) &&
+    blinkLeftRise < 0.17 &&
+    blinkRightRise > blinkLeftRise + 0.09;
+
   const leftWink =
-    blinkLeftRise > 0.43 &&
-    blinkLeft > 0.58 &&
-    blinkRightRise < 0.22;
+    leftBlendshapeWink ||
+    (leftGeometryWink &&
+      blinkLeftRise > 0.07 &&
+      blinkLeftRise > blinkRightRise + 0.045);
   const rightWink =
-    blinkRightRise > 0.43 &&
-    blinkRight > 0.58 &&
-    blinkLeftRise < 0.22;
+    rightBlendshapeWink ||
+    (rightGeometryWink &&
+      blinkRightRise > 0.07 &&
+      blinkRightRise > blinkLeftRise + 0.045);
 
   if (leftWink || rightWink) {
+    const blendshapeAsymmetry = Math.max(
+      Math.abs(blinkLeftRise - blinkRightRise),
+      Math.abs(blinkLeft - blinkRight)
+    );
+
+    const geometryAsymmetry = ratiosAvailable
+      ? Math.abs(leftEyeRatio - rightEyeRatio) /
+        Math.max(leftEyeRatio, rightEyeRatio, 0.001)
+      : 0;
+
     return {
       key: "Wink",
-      score: Math.max(blinkLeftRise, blinkRightRise),
+      score: Math.min(
+        1,
+        0.58 +
+          blendshapeAsymmetry * 0.75 +
+          geometryAsymmetry * 0.42
+      ),
     };
   }
 
@@ -309,20 +586,70 @@ function inferFacialReaction(faceResult, smoothedScores, baseline = {}) {
     return { key: "EyesClosed", score: eyesClosedRise };
   }
 
-  // Tongue blendshapes can be small on webcams, so the threshold is low,
-  // but the mouth must also be clearly open and not puckered.
-  const tongueSignal = Math.max(tongueRise, tongueOut * 0.72);
+  /*
+    Tongue scores are unusually weak on many laptop webcams. Use three
+    increasingly forgiving routes:
+    1. MediaPipe reports a clear tongue signal.
+    2. It reports only a tiny tongue signal, but the calibrated mouth shape
+       strongly agrees.
+    3. A guarded geometry fallback handles cameras that report almost zero.
+
+    Shock, smile and kiss safeguards stop a normal open mouth from stealing
+    the tongue reaction.
+  */
+  const tongueSignal = Math.max(
+    tongueRise,
+    tongueOut * 0.9
+  );
+  const currentMouthOpenRatio =
+    geometryMetrics.__mouthOpenRatio ?? 0;
+  const baselineMouthOpenRatio = base(
+    "__mouthOpenRatio"
+  );
+  const mouthGeometryRise = Math.max(
+    0,
+    currentMouthOpenRatio - baselineMouthOpenRatio
+  );
+  const calmUpperFace =
+    raisedBrowScore < 0.23 && eyeWideRise < 0.14;
+  const relaxedLips =
+    mouthPuckerRise < 0.17 && mouthFunnelRise < 0.2;
+  const notSmiling = smileScore < 0.17;
+  const mouthClearlyOpen =
+    jawOpenRise > 0.075 || mouthGeometryRise > 0.026;
+
+  const directTongueDetection =
+    tongueSignal > 0.011 && mouthClearlyOpen;
+  const weakSignalTongueDetection =
+    tongueSignal > 0.0035 &&
+    jawOpenRise > 0.095 &&
+    currentMouthOpenRatio >
+      Math.max(0.1, baselineMouthOpenRatio + 0.032);
+  const geometryTongueFallback =
+    tongueSignal > 0.0008 &&
+    jawOpenRise > 0.16 &&
+    jawOpenRise < 0.58 &&
+    currentMouthOpenRatio >
+      Math.max(0.145, baselineMouthOpenRatio + 0.07) &&
+    lowerLipScore > 0.022;
+
   if (
-    tongueSignal > 0.024 &&
-    jawOpenRise > 0.09 &&
-    jawOpen > 0.12 &&
-    mouthPuckerRise < 0.2 &&
-    mouthFunnelRise < 0.24 &&
-    raisedBrowScore < 0.34
+    (directTongueDetection ||
+      weakSignalTongueDetection ||
+      geometryTongueFallback) &&
+    calmUpperFace &&
+    relaxedLips &&
+    notSmiling
   ) {
     return {
       key: "TongueOut",
-      score: Math.min(1, tongueSignal * 4.4 + jawOpenRise * 0.7),
+      score: Math.min(
+        1,
+        0.56 +
+          tongueSignal * 7.5 +
+          mouthGeometryRise * 2.2 +
+          lowerLipScore * 0.35
+      ),
     };
   }
 
@@ -371,11 +698,20 @@ function inferFacialReaction(faceResult, smoothedScores, baseline = {}) {
   }
 
   if (
-    raisedBrowScore > 0.23 &&
-    eyeWideRise > 0.07 &&
-    jawOpenRise < 0.22
+    raisedBrowScore > 0.17 &&
+    (eyeWideRise > 0.035 || browGeometryScore > 0.14) &&
+    jawOpenRise < 0.14 &&
+    currentMouthOpenRatio <
+      Math.max(0.095, baselineMouthOpenRatio + 0.035) &&
+    mouthPuckerRise < 0.16
   ) {
-    return { key: "RaisedBrows", score: raisedBrowScore };
+    return {
+      key: "RaisedBrows",
+      score: Math.min(
+        1,
+        raisedBrowScore + browGeometryScore * 0.24
+      ),
+    };
   }
 
   return null;
@@ -517,6 +853,13 @@ const FACE_FEATURE_GROUPS = [
   [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95, 78, 61],
 ];
 
+const FACE_EYEBROW_GROUPS = [
+  [70, 63, 105, 66, 107],
+  [46, 53, 52, 65, 55],
+  [336, 296, 334, 293, 300],
+  [285, 295, 282, 283, 276],
+];
+
 function drawTrackingOverlay(canvas, video, handResult, faceResult) {
   if (!canvas || !video?.videoWidth || !video?.videoHeight) return;
 
@@ -591,11 +934,53 @@ function drawTrackingOverlay(canvas, video, handResult, faceResult) {
         const point = face[index];
         if (!point) return;
         const converted = pointToCanvas(point);
-        if (groupIndex === 0) context.moveTo(converted.x, converted.y);
-        else context.lineTo(converted.x, converted.y);
+        if (groupIndex === 0) {
+          context.moveTo(converted.x, converted.y);
+        } else {
+          context.lineTo(converted.x, converted.y);
+        }
       });
       context.stroke();
     });
+
+    // Eyebrows are drawn separately and more brightly so their movement is
+    // visible while testing the raised-brow and pout reactions.
+    context.lineWidth = 1.8;
+    context.strokeStyle = "rgba(151, 255, 206, 0.82)";
+    context.fillStyle = "rgba(211, 255, 233, 0.94)";
+
+    FACE_EYEBROW_GROUPS.forEach((group) => {
+      context.beginPath();
+
+      group.forEach((index, groupIndex) => {
+        const point = face[index];
+        if (!point) return;
+
+        const converted = pointToCanvas(point);
+
+        if (groupIndex === 0) {
+          context.moveTo(converted.x, converted.y);
+        } else {
+          context.lineTo(converted.x, converted.y);
+        }
+
+        context.save();
+        context.beginPath();
+        context.arc(
+          converted.x,
+          converted.y,
+          1.85,
+          0,
+          Math.PI * 2
+        );
+        context.fill();
+        context.restore();
+      });
+
+      context.stroke();
+    });
+
+    context.fillStyle = "rgba(225, 211, 255, 0.62)";
 
     face.forEach((point, index) => {
       if (index % 7 !== 0) return;
@@ -852,19 +1237,21 @@ export default function MemeMirror() {
       currentCandidate.bestScore = Math.max(currentCandidate.bestScore, score);
 
       const baseHoldMs =
-        key === "TongueOut"
-          ? TONGUE_HOLD_MS
-          : key === "Kiss"
-            ? KISS_HOLD_MS
-            : key === "Pout"
-              ? POUT_HOLD_MS
-              : CUSTOM_POSE_KEYS.has(key)
-                ? CUSTOM_POSE_HOLD_MS
-                : COMBO_REACTION_KEYS.has(key)
-                  ? COMBO_HOLD_MS
-                  : FACIAL_REACTION_KEYS.has(key)
-                    ? FACE_HOLD_MS
-                    : HAND_HOLD_MS;
+        key === "Wink"
+          ? WINK_HOLD_MS
+          : key === "TongueOut"
+            ? TONGUE_HOLD_MS
+            : key === "Kiss"
+              ? KISS_HOLD_MS
+              : key === "Pout"
+                ? POUT_HOLD_MS
+                : CUSTOM_POSE_KEYS.has(key)
+                  ? CUSTOM_POSE_HOLD_MS
+                  : COMBO_REACTION_KEYS.has(key)
+                    ? COMBO_HOLD_MS
+                    : FACIAL_REACTION_KEYS.has(key)
+                      ? FACE_HOLD_MS
+                      : HAND_HOLD_MS;
 
       const confidenceMultiplier =
         currentCandidate.bestScore >= HIGH_CONFIDENCE_SCORE
@@ -988,7 +1375,12 @@ export default function MemeMirror() {
 
           const baselineState = faceBaselineRef.current;
           if (!baselineState.ready && Object.keys(rawFaceScores).length) {
-            addFaceBaselineSample(baselineState, smoothedFaceScores, now);
+            addFaceBaselineSample(
+              baselineState,
+              smoothedFaceScores,
+              faceGeometryMetrics(faceResult),
+              now
+            );
           }
 
           const facialReaction = baselineState.ready
