@@ -6,7 +6,14 @@ import {
   getEnabledMovieSceneEasterEggs,
   routeMatchesMovieClue,
 } from "../data/movieSceneEasterEggs";
+import {
+  SECRET_PHRASE_SUBMIT_EVENT,
+  announceSecretPhraseMatch,
+  normalizeSecretPhrase,
+  openSecretWhisper,
+} from "../utils/secretPhraseEvents";
 import "../styles/movieSceneEasterEggs.css";
+import "../styles/movieSceneMobileWhisper.css";
 
 function getSavedDiscoveries() {
   try {
@@ -42,11 +49,16 @@ export default function MovieSceneEasterEggs() {
     togglePlay,
   } = useMusicPlayer();
 
-  const scenes = useMemo(() => getEnabledMovieSceneEasterEggs(), []);
+  const scenes = useMemo(
+    () => getEnabledMovieSceneEasterEggs(),
+    []
+  );
 
   const [activeScene, setActiveScene] = useState(null);
-  const [discoveries, setDiscoveries] = useState(getSavedDiscoveries);
-  const [clueDismissed, setClueDismissed] = useState(false);
+  const [discoveries, setDiscoveries] =
+    useState(getSavedDiscoveries);
+  const [clueDismissed, setClueDismissed] =
+    useState(false);
 
   const typedBufferRef = useRef("");
   const videoRef = useRef(null);
@@ -58,7 +70,9 @@ export default function MovieSceneEasterEggs() {
   );
 
   const routeClue = scenes.find((scene) => {
-    if (!routeMatchesMovieClue(scene, location.pathname)) {
+    if (
+      !routeMatchesMovieClue(scene, location.pathname)
+    ) {
       return false;
     }
 
@@ -83,7 +97,9 @@ export default function MovieSceneEasterEggs() {
   }
 
   function openScene(scene) {
-    resumeMusicRef.current = Boolean(isPlaying && currentSong);
+    resumeMusicRef.current = Boolean(
+      isPlaying && currentSong
+    );
 
     if (resumeMusicRef.current) {
       pauseSong();
@@ -103,6 +119,56 @@ export default function MovieSceneEasterEggs() {
     }
 
     resumeMusicRef.current = false;
+  }
+
+  function matchExactPhrase(rawPhrase) {
+    const phrase = normalizeSecretPhrase(rawPhrase);
+
+    if (!phrase) return false;
+
+    const matchedScene = scenes.find(
+      (scene) =>
+        normalizeSecretPhrase(scene.trigger) === phrase
+    );
+
+    if (!matchedScene) return false;
+
+    openScene(matchedScene);
+
+    announceSecretPhraseMatch({
+      id: matchedScene.id,
+      phrase,
+    });
+
+    return true;
+  }
+
+  function matchTypedBuffer() {
+    const buffer = normalizeSecretPhrase(
+      typedBufferRef.current
+    );
+
+    const matchedScene = scenes.find((scene) =>
+      buffer.endsWith(
+        normalizeSecretPhrase(scene.trigger)
+      )
+    );
+
+    if (!matchedScene) return false;
+
+    const phrase = normalizeSecretPhrase(
+      matchedScene.trigger
+    );
+
+    typedBufferRef.current = "";
+    openScene(matchedScene);
+
+    announceSecretPhraseMatch({
+      id: matchedScene.id,
+      phrase,
+    });
+
+    return true;
   }
 
   useEffect(() => {
@@ -126,27 +192,40 @@ export default function MovieSceneEasterEggs() {
         return;
       }
 
-      if (activeScene || event.key.length !== 1) return;
+      if (activeScene || event.key.length !== 1) {
+        return;
+      }
 
       typedBufferRef.current =
-        `${typedBufferRef.current}${event.key.toLowerCase()}`.slice(-100);
+        `${typedBufferRef.current}${event.key}`.slice(-140);
 
-      const matchedScene = scenes.find((scene) =>
-        typedBufferRef.current.endsWith(
-          scene.trigger.toLowerCase().trim()
-        )
-      );
-
-      if (!matchedScene) return;
-
-      typedBufferRef.current = "";
-      openScene(matchedScene);
+      matchTypedBuffer();
     }
 
-    window.addEventListener("keydown", handleSecretTyping);
+    function handleWhisperedPhrase(event) {
+      if (activeScene) return;
+
+      matchExactPhrase(event.detail?.phrase);
+    }
+
+    window.addEventListener(
+      "keydown",
+      handleSecretTyping
+    );
+    window.addEventListener(
+      SECRET_PHRASE_SUBMIT_EVENT,
+      handleWhisperedPhrase
+    );
 
     return () => {
-      window.removeEventListener("keydown", handleSecretTyping);
+      window.removeEventListener(
+        "keydown",
+        handleSecretTyping
+      );
+      window.removeEventListener(
+        SECRET_PHRASE_SUBMIT_EVENT,
+        handleWhisperedPhrase
+      );
     };
   }, [
     activeScene,
@@ -160,7 +239,9 @@ export default function MovieSceneEasterEggs() {
   useEffect(() => {
     if (!activeScene) return undefined;
 
-    const previousOverflow = document.body.style.overflow;
+    const previousOverflow =
+      document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
 
     const video = videoRef.current;
@@ -182,18 +263,32 @@ export default function MovieSceneEasterEggs() {
   return (
     <>
       {routeClue && !clueDismissed && (
-        <aside className="movie-scene-clue" aria-label="Hidden movie clue">
-          <div className="movie-scene-clue-icon" aria-hidden="true">
-            🎞️
-          </div>
+        <aside
+          className="movie-scene-clue"
+          aria-label="Hidden movie clue"
+        >
+          <button
+            type="button"
+            className="movie-scene-clue-open"
+            aria-label="Whisper the answer to this movie clue"
+            onClick={() => openSecretWhisper()}
+          >
+            <div
+              className="movie-scene-clue-icon"
+              aria-hidden="true"
+            >
+              🎞️
+            </div>
 
-          <div>
-            <p>A tiny cinema clue</p>
-            <span>{routeClue.clueText}</span>
-          </div>
+            <div>
+              <p>A tiny cinema clue</p>
+              <span>{routeClue.clueText}</span>
+            </div>
+          </button>
 
           <button
             type="button"
+            className="movie-scene-clue-dismiss"
             aria-label="Hide clue"
             onClick={() => setClueDismissed(true)}
           >
@@ -224,7 +319,10 @@ export default function MovieSceneEasterEggs() {
               ×
             </button>
 
-            <div className="movie-scene-film-strip" aria-hidden="true">
+            <div
+              className="movie-scene-film-strip"
+              aria-hidden="true"
+            >
               <i />
               <i />
               <i />
@@ -238,7 +336,9 @@ export default function MovieSceneEasterEggs() {
               <p>{activeScene.collectionLabel}</p>
 
               <div className="movie-scene-title-row">
-                <span aria-hidden="true">{activeScene.emoji}</span>
+                <span aria-hidden="true">
+                  {activeScene.emoji}
+                </span>
 
                 <div>
                   <small>{activeScene.movieTitle}</small>
@@ -248,7 +348,9 @@ export default function MovieSceneEasterEggs() {
                 </div>
               </div>
 
-              <blockquote>{activeScene.message}</blockquote>
+              <blockquote>
+                {activeScene.message}
+              </blockquote>
             </header>
 
             <div className="movie-scene-player">
@@ -257,7 +359,9 @@ export default function MovieSceneEasterEggs() {
                   ref={videoRef}
                   key={activeScene.clipSrc}
                   src={activeScene.clipSrc}
-                  poster={activeScene.posterSrc || undefined}
+                  poster={
+                    activeScene.posterSrc || undefined
+                  }
                   autoPlay
                   controls
                   playsInline
@@ -270,20 +374,30 @@ export default function MovieSceneEasterEggs() {
               ) : (
                 <div className="movie-scene-placeholder">
                   {activeScene.posterSrc ? (
-                    <img src={activeScene.posterSrc} alt="" />
+                    <img
+                      src={activeScene.posterSrc}
+                      alt=""
+                    />
                   ) : (
-                    <span aria-hidden="true">{activeScene.emoji}</span>
+                    <span aria-hidden="true">
+                      {activeScene.emoji}
+                    </span>
                   )}
 
                   <div>
-                    <strong>Movie clip placeholder</strong>
+                    <strong>
+                      Movie clip placeholder
+                    </strong>
                     <p>
                       Add the real scene later inside
                       <code>
                         public/story-assets/movie-scenes/
                       </code>
                       and fill its path in
-                      <code>movieSceneEasterEggs.js</code>.
+                      <code>
+                        movieSceneEasterEggs.js
+                      </code>
+                      .
                     </p>
                   </div>
                 </div>
@@ -292,11 +406,13 @@ export default function MovieSceneEasterEggs() {
 
             <footer className="movie-scene-footer">
               <span>
-                🔓 Scene discovered · {discoveries.length} found so far
+                🔓 Scene discovered · {discoveries.length}{" "}
+                found so far
               </span>
 
               <small>
-                The real video will keep its original sound.
+                The real video will keep its original
+                sound.
               </small>
             </footer>
           </article>

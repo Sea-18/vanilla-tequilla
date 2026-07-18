@@ -1,0 +1,73 @@
+/*
+  Loaded after movieSceneEasterEggs.css.
+  Turns the clue copy into a safe, clickable whisper trigger.
+*/
+
+.movie-scene-clue {
+  grid-template-columns: minmax(0, 1fr) 28px;
+}
+
+.movie-scene-clue .movie-scene-clue-open {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.movie-scene-clue .movie-scene-clue-open:hover,
+.movie-scene-clue .movie-scene-clue-open:focus-visible {
+  color: inherit;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.movie-scene-clue .movie-scene-clue-open:focus-visible {
+  outline: 2px solid rgba(145, 255, 199, 0.35);
+  outline-offset: 4px;
+}
+
+.movie-scene-clue .movie-scene-clue-dismiss {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: rgba(239, 255, 247, 0.55);
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.movie-scene-clue .movie-scene-clue-dismiss:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 680px) {
+  .movie-scene-clue {
+    right: 14px;
+    bottom: 132px;
+    width: min(390px, calc(100vw - 28px));
+  }
+
+  .movie-scene-clue .movie-scene-clue-open {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .movie-scene-clue-icon {
+    width: 38px;
+    height: 38px;
+  }
+}

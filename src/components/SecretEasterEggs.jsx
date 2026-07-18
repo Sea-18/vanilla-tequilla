@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { beautifulThingsExperience } from "../data/birthdayPersonalization";
+import { useMusicPlayer } from "../context/MusicPlayerContext";
+import SecretPhraseWhisper from "./SecretPhraseWhisper";
+import {
+  SECRET_PHRASE_SUBMIT_EVENT,
+  announceSecretPhraseMatch,
+  normalizeSecretPhrase,
+} from "../utils/secretPhraseEvents";
 import "../styles/easterEggs.css";
 import "../styles/beautifulThings.css";
 
@@ -82,13 +89,23 @@ function createId() {
 }
 
 export default function SecretEasterEggs() {
+  const {
+    currentSong,
+    isPlaying,
+    pauseSong,
+    togglePlay,
+  } = useMusicPlayer();
+
   const [activeSecret, setActiveSecret] = useState(null);
   const [floaters, setFloaters] = useState([]);
-  const [beautifulThingsOpen, setBeautifulThingsOpen] = useState(false);
+  const [beautifulThingsOpen, setBeautifulThingsOpen] =
+    useState(false);
   const [selectedScene, setSelectedScene] = useState(null);
 
   const typedBufferRef = useRef("");
   const toastTimerRef = useRef(null);
+  const beautifulVideoRef = useRef(null);
+  const resumeMusicRef = useRef(false);
 
   function showFloatingText(text, event) {
     const x = event?.clientX ?? window.innerWidth / 2;
@@ -125,12 +142,104 @@ export default function SecretEasterEggs() {
     window.clearTimeout(toastTimerRef.current);
     setActiveSecret(null);
     setSelectedScene(null);
+
+    resumeMusicRef.current = Boolean(isPlaying && currentSong);
+
+    if (resumeMusicRef.current) {
+      pauseSong();
+    }
+
     setBeautifulThingsOpen(true);
   }
 
   function closeBeautifulThings() {
     setBeautifulThingsOpen(false);
     setSelectedScene(null);
+
+    if (resumeMusicRef.current && currentSong) {
+      window.setTimeout(() => {
+        togglePlay();
+      }, 180);
+    }
+
+    resumeMusicRef.current = false;
+  }
+
+  function matchExactPhrase(rawPhrase) {
+    const phrase = normalizeSecretPhrase(rawPhrase);
+
+    if (!phrase) return false;
+
+    const beautifulTrigger = normalizeSecretPhrase(
+      beautifulThingsExperience.trigger
+    );
+
+    if (phrase === beautifulTrigger) {
+      openBeautifulThings();
+
+      announceSecretPhraseMatch({
+        id: "beautiful-things",
+        phrase,
+      });
+
+      return true;
+    }
+
+    const matchedSecret = typedSecrets.find(
+      (secret) =>
+        normalizeSecretPhrase(secret.code) === phrase
+    );
+
+    if (!matchedSecret) return false;
+
+    revealSecret(matchedSecret);
+
+    announceSecretPhraseMatch({
+      id: `typed-${phrase}`,
+      phrase,
+    });
+
+    return true;
+  }
+
+  function matchTypedBuffer() {
+    const buffer = normalizeSecretPhrase(
+      typedBufferRef.current
+    );
+
+    const beautifulTrigger = normalizeSecretPhrase(
+      beautifulThingsExperience.trigger
+    );
+
+    if (buffer.endsWith(beautifulTrigger)) {
+      openBeautifulThings();
+
+      announceSecretPhraseMatch({
+        id: "beautiful-things",
+        phrase: beautifulTrigger,
+      });
+
+      typedBufferRef.current = "";
+      return true;
+    }
+
+    const matchedSecret = typedSecrets.find((secret) =>
+      buffer.endsWith(normalizeSecretPhrase(secret.code))
+    );
+
+    if (!matchedSecret) return false;
+
+    const phrase = normalizeSecretPhrase(matchedSecret.code);
+
+    revealSecret(matchedSecret);
+
+    announceSecretPhraseMatch({
+      id: `typed-${phrase}`,
+      phrase,
+    });
+
+    typedBufferRef.current = "";
+    return true;
   }
 
   useEffect(() => {
@@ -150,38 +259,46 @@ export default function SecretEasterEggs() {
         return;
       }
 
-      if (beautifulThingsOpen || event.key.length !== 1) return;
-
-      typedBufferRef.current =
-        `${typedBufferRef.current}${event.key.toLowerCase()}`.slice(-60);
-
-      if (
-        typedBufferRef.current.endsWith(
-          beautifulThingsExperience.trigger.toLowerCase()
-        )
-      ) {
-        openBeautifulThings();
-        typedBufferRef.current = "";
+      if (beautifulThingsOpen || event.key.length !== 1) {
         return;
       }
 
-      const matchedSecret = typedSecrets.find((secret) =>
-        typedBufferRef.current.endsWith(secret.code)
-      );
+      typedBufferRef.current =
+        `${typedBufferRef.current}${event.key}`.slice(-120);
 
-      if (matchedSecret) {
-        revealSecret(matchedSecret);
-        typedBufferRef.current = "";
-      }
+      matchTypedBuffer();
+    }
+
+    function handleWhisperedPhrase(event) {
+      if (beautifulThingsOpen) return;
+
+      matchExactPhrase(event.detail?.phrase);
     }
 
     window.addEventListener("keydown", handleTypedSecret);
+    window.addEventListener(
+      SECRET_PHRASE_SUBMIT_EVENT,
+      handleWhisperedPhrase
+    );
 
     return () => {
       window.clearTimeout(toastTimerRef.current);
-      window.removeEventListener("keydown", handleTypedSecret);
+      window.removeEventListener(
+        "keydown",
+        handleTypedSecret
+      );
+      window.removeEventListener(
+        SECRET_PHRASE_SUBMIT_EVENT,
+        handleWhisperedPhrase
+      );
     };
-  }, [beautifulThingsOpen]);
+  }, [
+    beautifulThingsOpen,
+    currentSong,
+    isPlaying,
+    pauseSong,
+    togglePlay,
+  ]);
 
   useEffect(() => {
     if (!beautifulThingsOpen) return undefined;
@@ -194,9 +311,27 @@ export default function SecretEasterEggs() {
     };
   }, [beautifulThingsOpen]);
 
+  useEffect(() => {
+    const video = beautifulVideoRef.current;
+
+    if (!selectedScene || !video) return;
+
+    video.muted = false;
+    video.volume = 1;
+
+    video.play().catch(() => {
+      // Controls remain visible when autoplay with sound is blocked.
+    });
+  }, [selectedScene]);
+
   return (
     <>
-      <div className="secret-eggs" aria-label="Hidden website surprises">
+      <SecretPhraseWhisper />
+
+      <div
+        className="secret-eggs"
+        aria-label="Hidden website surprises"
+      >
         {charmSecrets.map((secret) => (
           <button
             key={secret.id}
@@ -204,7 +339,9 @@ export default function SecretEasterEggs() {
             type="button"
             aria-label={secret.label}
             title="tiny secret"
-            onClick={(event) => revealSecret(secret, event)}
+            onClick={(event) =>
+              revealSecret(secret, event)
+            }
           >
             {secret.icon}
           </button>
@@ -218,7 +355,10 @@ export default function SecretEasterEggs() {
         </aside>
       )}
 
-      <div className="secret-floater-layer" aria-hidden="true">
+      <div
+        className="secret-floater-layer"
+        aria-hidden="true"
+      >
         {floaters.map((floater) => (
           <span
             key={floater.id}
@@ -255,7 +395,10 @@ export default function SecretEasterEggs() {
               ×
             </button>
 
-            <div className="beautiful-things-orbit" aria-hidden="true">
+            <div
+              className="beautiful-things-orbit"
+              aria-hidden="true"
+            >
               <i />
               <i />
               <i />
@@ -269,40 +412,51 @@ export default function SecretEasterEggs() {
                   <h2 id="beautiful-things-title">
                     {beautifulThingsExperience.title}
                   </h2>
-                  <span>{beautifulThingsExperience.intro}</span>
+                  <span>
+                    {beautifulThingsExperience.intro}
+                  </span>
                 </header>
 
                 <div className="beautiful-things-scene-grid">
-                  {beautifulThingsExperience.scenes.map((scene) => (
-                    <button
-                      type="button"
-                      className="beautiful-things-scene-card"
-                      key={scene.id}
-                      onClick={() => setSelectedScene(scene)}
-                    >
-                      <div className="beautiful-things-scene-visual">
-                        {scene.poster ? (
-                          <img src={scene.poster} alt="" />
-                        ) : (
-                          <div className="beautiful-things-media-placeholder">
-                            <span>{scene.emoji}</span>
-                            <small>poster placeholder</small>
-                          </div>
-                        )}
+                  {beautifulThingsExperience.scenes.map(
+                    (scene) => (
+                      <button
+                        type="button"
+                        className="beautiful-things-scene-card"
+                        key={scene.id}
+                        onClick={() =>
+                          setSelectedScene(scene)
+                        }
+                      >
+                        <div className="beautiful-things-scene-visual">
+                          {scene.poster ? (
+                            <img
+                              src={scene.poster}
+                              alt=""
+                            />
+                          ) : (
+                            <div className="beautiful-things-media-placeholder">
+                              <span>{scene.emoji}</span>
+                              <small>
+                                poster placeholder
+                              </small>
+                            </div>
+                          )}
 
-                        <span className="beautiful-things-scene-number">
-                          {scene.number}
-                        </span>
+                          <span className="beautiful-things-scene-number">
+                            {scene.number}
+                          </span>
 
-                        <i aria-hidden="true">▶</i>
-                      </div>
+                          <i aria-hidden="true">▶</i>
+                        </div>
 
-                      <div className="beautiful-things-scene-copy">
-                        <strong>{scene.title}</strong>
-                        <span>{scene.caption}</span>
-                      </div>
-                    </button>
-                  ))}
+                        <div className="beautiful-things-scene-copy">
+                          <strong>{scene.title}</strong>
+                          <span>{scene.caption}</span>
+                        </div>
+                      </button>
+                    )
+                  )}
                 </div>
 
                 <p className="beautiful-things-hint">
@@ -321,20 +475,29 @@ export default function SecretEasterEggs() {
 
                 <header>
                   <p>SCENE {selectedScene.number}</p>
-                  <h2 id="beautiful-things-title">{selectedScene.title}</h2>
+                  <h2 id="beautiful-things-title">
+                    {selectedScene.title}
+                  </h2>
                   <span>{selectedScene.caption}</span>
                 </header>
 
                 <div className="beautiful-things-player-frame">
                   {selectedScene.src ? (
                     <video
+                      ref={beautifulVideoRef}
                       key={selectedScene.src}
                       src={selectedScene.src}
-                      poster={selectedScene.poster || undefined}
+                      poster={
+                        selectedScene.poster || undefined
+                      }
                       autoPlay
                       controls
                       playsInline
                       preload="metadata"
+                      onLoadedMetadata={(event) => {
+                        event.currentTarget.muted = false;
+                        event.currentTarget.volume = 1;
+                      }}
                     />
                   ) : (
                     <div className="beautiful-things-video-placeholder">
@@ -346,15 +509,18 @@ export default function SecretEasterEggs() {
                           public/story-assets/beautiful-things/
                         </code>
                         and update its <code>src</code> in
-                        <code>birthdayPersonalization.js</code>.
+                        <code>
+                          birthdayPersonalization.js
+                        </code>
+                        .
                       </p>
                     </div>
                   )}
                 </div>
 
                 <p className="beautiful-things-sound-note">
-                  The real clip will open with visible controls and its original
-                  sound.
+                  The real clip will open with visible
+                  controls and its original sound.
                 </p>
               </div>
             )}
