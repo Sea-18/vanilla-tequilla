@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useMusicPlayer } from "../context/MusicPlayerContext";
 import {
@@ -12,6 +12,7 @@ import {
   normalizeSecretPhrase,
   openSecretWhisper,
 } from "../utils/secretPhraseEvents";
+import { acquireBodyScrollLock } from "../utils/bodyScrollLock";
 import "../styles/movieSceneEasterEggs.css";
 import "../styles/movieSceneMobileWhisper.css";
 
@@ -46,7 +47,7 @@ export default function MovieSceneEasterEggs() {
     currentSong,
     isPlaying,
     pauseSong,
-    togglePlay,
+    resumeSong,
   } = useMusicPlayer();
 
   const scenes = useMemo(
@@ -86,7 +87,7 @@ export default function MovieSceneEasterEggs() {
     return true;
   });
 
-  function markDiscovered(sceneId) {
+  const markDiscovered = useCallback((sceneId) => {
     setDiscoveries((current) => {
       if (current.includes(sceneId)) return current;
 
@@ -94,71 +95,68 @@ export default function MovieSceneEasterEggs() {
       saveDiscoveries(next);
       return next;
     });
-  }
+  }, []);
 
-  function openScene(scene) {
-    resumeMusicRef.current = Boolean(
-      isPlaying && currentSong
-    );
+  const openScene = useCallback(
+    (scene) => {
+      resumeMusicRef.current = Boolean(isPlaying && currentSong);
 
-    if (resumeMusicRef.current) {
-      pauseSong();
-    }
+      if (resumeMusicRef.current) {
+        pauseSong();
+      }
 
-    markDiscovered(scene.id);
-    setActiveScene(scene);
-  }
+      markDiscovered(scene.id);
+      setActiveScene(scene);
+    },
+    [currentSong, isPlaying, markDiscovered, pauseSong]
+  );
 
-  function closeScene() {
+  const closeScene = useCallback(() => {
     setActiveScene(null);
 
     if (resumeMusicRef.current && currentSong) {
       window.setTimeout(() => {
-        togglePlay();
+        void resumeSong();
       }, 180);
     }
 
     resumeMusicRef.current = false;
-  }
+  }, [currentSong, resumeSong]);
 
-  function matchExactPhrase(rawPhrase) {
-    const phrase = normalizeSecretPhrase(rawPhrase);
+  const matchExactPhrase = useCallback(
+    (rawPhrase) => {
+      const phrase = normalizeSecretPhrase(rawPhrase);
 
-    if (!phrase) return false;
+      if (!phrase) return false;
 
-    const matchedScene = scenes.find(
-      (scene) =>
-        normalizeSecretPhrase(scene.trigger) === phrase
-    );
+      const matchedScene = scenes.find(
+        (scene) => normalizeSecretPhrase(scene.trigger) === phrase
+      );
 
-    if (!matchedScene) return false;
+      if (!matchedScene) return false;
 
-    openScene(matchedScene);
+      openScene(matchedScene);
 
-    announceSecretPhraseMatch({
-      id: matchedScene.id,
-      phrase,
-    });
+      announceSecretPhraseMatch({
+        id: matchedScene.id,
+        phrase,
+      });
 
-    return true;
-  }
+      return true;
+    },
+    [openScene, scenes]
+  );
 
-  function matchTypedBuffer() {
-    const buffer = normalizeSecretPhrase(
-      typedBufferRef.current
-    );
+  const matchTypedBuffer = useCallback(() => {
+    const buffer = normalizeSecretPhrase(typedBufferRef.current);
 
     const matchedScene = scenes.find((scene) =>
-      buffer.endsWith(
-        normalizeSecretPhrase(scene.trigger)
-      )
+      buffer.endsWith(normalizeSecretPhrase(scene.trigger))
     );
 
     if (!matchedScene) return false;
 
-    const phrase = normalizeSecretPhrase(
-      matchedScene.trigger
-    );
+    const phrase = normalizeSecretPhrase(matchedScene.trigger);
 
     typedBufferRef.current = "";
     openScene(matchedScene);
@@ -169,7 +167,7 @@ export default function MovieSceneEasterEggs() {
     });
 
     return true;
-  }
+  }, [openScene, scenes]);
 
   useEffect(() => {
     setClueDismissed(false);
@@ -229,21 +227,15 @@ export default function MovieSceneEasterEggs() {
     };
   }, [
     activeScene,
-    currentSong,
-    isPlaying,
-    pauseSong,
-    scenes,
-    togglePlay,
+    closeScene,
+    matchExactPhrase,
+    matchTypedBuffer,
   ]);
 
   useEffect(() => {
     if (!activeScene) return undefined;
 
-    const previousOverflow =
-      document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-
+    const releaseScrollLock = acquireBodyScrollLock();
     const video = videoRef.current;
 
     if (video) {
@@ -255,9 +247,7 @@ export default function MovieSceneEasterEggs() {
       });
     }
 
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
+    return releaseScrollLock;
   }, [activeScene]);
 
   return (

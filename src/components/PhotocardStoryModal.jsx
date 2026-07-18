@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMusicPlayer } from "../context/MusicPlayerContext";
+import { acquireBodyScrollLock } from "../utils/bodyScrollLock";
 import "../styles/photocardStoryModal.css";
 
 function normalizeFrame(frame, index) {
@@ -87,28 +88,12 @@ export default function PhotocardStoryModal({
   useEffect(() => {
     if (!card) return undefined;
 
-    const body = document.body;
-    const html = document.documentElement;
-
-    const previousBodyOverflow = body.style.overflow;
-    const previousHtmlOverflow = html.style.overflow;
-    const previousBodyPaddingRight = body.style.paddingRight;
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-
-    body.classList.add("photocard-story-is-open");
-    body.style.overflow = "hidden";
-    html.style.overflow = "hidden";
-
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`;
-    }
+    document.body.classList.add("photocard-story-is-open");
+    const releaseScrollLock = acquireBodyScrollLock();
 
     return () => {
-      body.classList.remove("photocard-story-is-open");
-      body.style.overflow = previousBodyOverflow;
-      html.style.overflow = previousHtmlOverflow;
-      body.style.paddingRight = previousBodyPaddingRight;
+      document.body.classList.remove("photocard-story-is-open");
+      releaseScrollLock();
     };
   }, [card]);
 

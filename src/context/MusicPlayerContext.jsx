@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { birthdayPlaylist } from "../data/birthdayPlaylist";
 
 const MusicPlayerContext = createContext(null);
@@ -26,8 +26,13 @@ export function MusicPlayerProvider({ children }) {
   function getAudio() {
     if (!audioRef.current) {
       audioRef.current = new Audio();
+      audioRef.current.preload = "metadata";
       audioRef.current.addEventListener("ended", () => {
         nextSong();
+      });
+      audioRef.current.addEventListener("error", () => {
+        setIsPlaying(false);
+        setAudioStatus("missing");
       });
     }
 
@@ -86,6 +91,39 @@ export function MusicPlayerProvider({ children }) {
     startSong(song, safePlaylist, foundIndex >= 0 ? foundIndex : 0);
   }
 
+  function resumeSong() {
+    if (!currentSong) return Promise.resolve(false);
+
+    cancelAudioFade();
+
+    const audio = getAudio();
+
+    if (!audio.src && currentSong.audioSrc) {
+      audio.src = currentSong.audioSrc;
+    }
+
+    if (!audio.src) {
+      setIsPlaying(false);
+      setAudioStatus("missing");
+      return Promise.resolve(false);
+    }
+
+    audio.volume = 0.75;
+
+    return audio
+      .play()
+      .then(() => {
+        setIsPlaying(true);
+        setAudioStatus("playing");
+        return true;
+      })
+      .catch(() => {
+        setIsPlaying(false);
+        setAudioStatus("blocked");
+        return false;
+      });
+  }
+
   function togglePlay() {
     if (!currentSong) return;
 
@@ -100,22 +138,7 @@ export function MusicPlayerProvider({ children }) {
       return;
     }
 
-    if (!audio.src && currentSong.audioSrc) {
-      audio.src = currentSong.audioSrc;
-    }
-
-    audio.volume = 0.75;
-
-    audio
-      .play()
-      .then(() => {
-        setIsPlaying(true);
-        setAudioStatus("playing");
-      })
-      .catch(() => {
-        setIsPlaying(false);
-        setAudioStatus("missing");
-      });
+    void resumeSong();
   }
 
   function pauseSong() {
@@ -201,6 +224,20 @@ export function MusicPlayerProvider({ children }) {
     startSong(playlist[previousIndex], playlist, previousIndex);
   }
 
+  useEffect(() => {
+    return () => {
+      cancelAudioFade();
+
+      const audio = audioRef.current;
+
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+      }
+    };
+  }, []);
+
   const value = {
     currentSong,
     currentPlaylist,
@@ -210,6 +247,7 @@ export function MusicPlayerProvider({ children }) {
     audioStatus,
     playSong,
     togglePlay,
+    resumeSong,
     pauseSong,
     stopSong,
     fadeOutSong,

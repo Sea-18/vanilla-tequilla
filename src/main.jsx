@@ -35,15 +35,12 @@ import "./styles/finalLetter.css";
 import "./styles/birthday.css";
 import "./styles/birthdayHome.css";
 
-import { WeatherProvider } from "./context/WeatherContext";
 import App from "./App";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <WeatherProvider>
-        <App />
-      </WeatherProvider>
+      <App />
     </BrowserRouter>
   </StrictMode>
 );

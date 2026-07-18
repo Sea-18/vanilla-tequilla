@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { beautifulThingsExperience } from "../data/birthdayPersonalization";
 import { useMusicPlayer } from "../context/MusicPlayerContext";
 import SecretPhraseWhisper from "./SecretPhraseWhisper";
@@ -7,6 +7,7 @@ import {
   announceSecretPhraseMatch,
   normalizeSecretPhrase,
 } from "../utils/secretPhraseEvents";
+import { acquireBodyScrollLock } from "../utils/bodyScrollLock";
 import "../styles/easterEggs.css";
 import "../styles/beautifulThings.css";
 
@@ -93,7 +94,7 @@ export default function SecretEasterEggs() {
     currentSong,
     isPlaying,
     pauseSong,
-    togglePlay,
+    resumeSong,
   } = useMusicPlayer();
 
   const [activeSecret, setActiveSecret] = useState(null);
@@ -107,7 +108,7 @@ export default function SecretEasterEggs() {
   const beautifulVideoRef = useRef(null);
   const resumeMusicRef = useRef(false);
 
-  function showFloatingText(text, event) {
+  const showFloatingText = useCallback((text, event) => {
     const x = event?.clientX ?? window.innerWidth / 2;
     const y = event?.clientY ?? window.innerHeight / 2;
 
@@ -125,20 +126,23 @@ export default function SecretEasterEggs() {
         current.filter((item) => item.id !== floater.id)
       );
     }, 1800);
-  }
+  }, []);
 
-  function revealSecret(secret, event) {
-    setActiveSecret(secret);
-    showFloatingText(secret.floatingText, event);
+  const revealSecret = useCallback(
+    (secret, event) => {
+      setActiveSecret(secret);
+      showFloatingText(secret.floatingText, event);
 
-    window.clearTimeout(toastTimerRef.current);
+      window.clearTimeout(toastTimerRef.current);
 
-    toastTimerRef.current = window.setTimeout(() => {
-      setActiveSecret(null);
-    }, 4200);
-  }
+      toastTimerRef.current = window.setTimeout(() => {
+        setActiveSecret(null);
+      }, 4200);
+    },
+    [showFloatingText]
+  );
 
-  function openBeautifulThings() {
+  const openBeautifulThings = useCallback(() => {
     window.clearTimeout(toastTimerRef.current);
     setActiveSecret(null);
     setSelectedScene(null);
@@ -150,62 +154,62 @@ export default function SecretEasterEggs() {
     }
 
     setBeautifulThingsOpen(true);
-  }
+  }, [currentSong, isPlaying, pauseSong]);
 
-  function closeBeautifulThings() {
+  const closeBeautifulThings = useCallback(() => {
     setBeautifulThingsOpen(false);
     setSelectedScene(null);
 
     if (resumeMusicRef.current && currentSong) {
       window.setTimeout(() => {
-        togglePlay();
+        void resumeSong();
       }, 180);
     }
 
     resumeMusicRef.current = false;
-  }
+  }, [currentSong, resumeSong]);
 
-  function matchExactPhrase(rawPhrase) {
-    const phrase = normalizeSecretPhrase(rawPhrase);
+  const matchExactPhrase = useCallback(
+    (rawPhrase) => {
+      const phrase = normalizeSecretPhrase(rawPhrase);
 
-    if (!phrase) return false;
+      if (!phrase) return false;
 
-    const beautifulTrigger = normalizeSecretPhrase(
-      beautifulThingsExperience.trigger
-    );
+      const beautifulTrigger = normalizeSecretPhrase(
+        beautifulThingsExperience.trigger
+      );
 
-    if (phrase === beautifulTrigger) {
-      openBeautifulThings();
+      if (phrase === beautifulTrigger) {
+        openBeautifulThings();
+
+        announceSecretPhraseMatch({
+          id: "beautiful-things",
+          phrase,
+        });
+
+        return true;
+      }
+
+      const matchedSecret = typedSecrets.find(
+        (secret) => normalizeSecretPhrase(secret.code) === phrase
+      );
+
+      if (!matchedSecret) return false;
+
+      revealSecret(matchedSecret);
 
       announceSecretPhraseMatch({
-        id: "beautiful-things",
+        id: `typed-${phrase}`,
         phrase,
       });
 
       return true;
-    }
+    },
+    [openBeautifulThings, revealSecret]
+  );
 
-    const matchedSecret = typedSecrets.find(
-      (secret) =>
-        normalizeSecretPhrase(secret.code) === phrase
-    );
-
-    if (!matchedSecret) return false;
-
-    revealSecret(matchedSecret);
-
-    announceSecretPhraseMatch({
-      id: `typed-${phrase}`,
-      phrase,
-    });
-
-    return true;
-  }
-
-  function matchTypedBuffer() {
-    const buffer = normalizeSecretPhrase(
-      typedBufferRef.current
-    );
+  const matchTypedBuffer = useCallback(() => {
+    const buffer = normalizeSecretPhrase(typedBufferRef.current);
 
     const beautifulTrigger = normalizeSecretPhrase(
       beautifulThingsExperience.trigger
@@ -240,7 +244,7 @@ export default function SecretEasterEggs() {
 
     typedBufferRef.current = "";
     return true;
-  }
+  }, [openBeautifulThings, revealSecret]);
 
   useEffect(() => {
     function handleTypedSecret(event) {
@@ -294,21 +298,15 @@ export default function SecretEasterEggs() {
     };
   }, [
     beautifulThingsOpen,
-    currentSong,
-    isPlaying,
-    pauseSong,
-    togglePlay,
+    closeBeautifulThings,
+    matchExactPhrase,
+    matchTypedBuffer,
   ]);
 
   useEffect(() => {
     if (!beautifulThingsOpen) return undefined;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
+    return acquireBodyScrollLock();
   }, [beautifulThingsOpen]);
 
   useEffect(() => {

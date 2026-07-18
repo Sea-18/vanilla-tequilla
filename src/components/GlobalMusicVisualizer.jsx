@@ -15,6 +15,15 @@ export default function GlobalMusicVisualizer() {
 
   if (!isVisible || !currentSong) return null;
 
+  const statusText = {
+    loading: "loading audio",
+    playing: "playing softly",
+    paused: "paused",
+    blocked: "press play",
+    missing: "audio pending",
+    ready: "ready",
+  }[audioStatus] || "ready";
+
   return (
     <aside className="global-visualizer birthday-player--compact">
       <div className="gv-song-info">
@@ -34,9 +43,7 @@ export default function GlobalMusicVisualizer() {
         <span></span>
       </div>
 
-      <div className="gv-status">
-        {audioStatus === "missing" ? "audio pending" : "playing softly"}
-      </div>
+      <div className="gv-status">{statusText}</div>
 
       <div className="gv-controls">
         <button onClick={previousSong} aria-label="Previous song">

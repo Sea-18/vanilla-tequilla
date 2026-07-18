@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { getBirthdayAccess } from "../birthdayConfig";
 import { finalLetterContent } from "../data/birthdayPersonalization";
 import { useMusicPlayer } from "../context/MusicPlayerContext";
 import useBirthdayJourney from "../hooks/useBirthdayJourney";
@@ -12,7 +13,6 @@ function wait(milliseconds) {
 }
 
 export default function FinalLetter() {
-  const location = useLocation();
   const navigate = useNavigate();
   const { fadeOutSong } = useMusicPlayer();
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -26,8 +26,7 @@ export default function FinalLetter() {
     progressPercent,
   } = useBirthdayJourney();
 
-  const previewMode =
-    new URLSearchParams(location.search).get("preview") === "1";
+  const { previewMode } = getBirthdayAccess();
 
   async function enterMemeMirror() {
     if (isTransitioning) return;

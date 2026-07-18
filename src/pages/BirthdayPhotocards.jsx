@@ -593,12 +593,6 @@ const photocards = [
   },
 ];
 
-const albumStats = [
-  { label: "Unlocked", value: "12" },
-  { label: "Locked", value: "01" },
-  { label: "Theme", value: "Emerald" },
-  { label: "Flower", value: "White Rose" },
-];
 
 function CardCoverArtwork({ card }) {
   const [imageFailed, setImageFailed] = useState(false);

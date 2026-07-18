@@ -1,36 +1,36 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import BirthdayCountdown from "../components/BirthdayCountdown";
 import useBirthdayCountdown from "../hooks/useBirthdayCountdown";
 import {
   BIRTHDAY_PREVIEW_VALUE,
-  enableBirthdayPreviewSession,
   getBirthdayAccess,
 } from "../birthdayConfig";
 import "../styles/birthdayLaunch.css";
 
 export default function BirthdayLaunch() {
-  const location = useLocation();
   const { isUnlocked } = useBirthdayCountdown();
-  const params = new URLSearchParams(location.search);
-  const previewFromUrl =
-    params.get("preview") === BIRTHDAY_PREVIEW_VALUE ||
-    params.get("token") === BIRTHDAY_PREVIEW_VALUE;
-
-  if (previewFromUrl) {
-    enableBirthdayPreviewSession();
-  }
-
-  const { previewMode } = getBirthdayAccess();
-  const canOpen = isUnlocked || previewMode;
+  const { previewMode, canEnterBirthdayWorld } = getBirthdayAccess();
+  const canOpen = isUnlocked || canEnterBirthdayWorld;
 
   const openingLink = previewMode
     ? `/birthday-preview?opening=1&preview=${BIRTHDAY_PREVIEW_VALUE}`
     : "/birthday-preview?opening=1";
 
   return (
-    <main className={`birthday-launch-page ${canOpen ? "is-ready" : "is-waiting"}`}>
+    <main
+      className={`birthday-launch-page ${
+        canOpen ? "is-ready" : "is-waiting"
+      }`}
+    >
       <div className="birthday-launch-confetti" aria-hidden="true">
-        <i /><i /><i /><i /><i /><i /><i /><i />
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
       </div>
 
       <section className="birthday-launch-card">

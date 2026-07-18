@@ -5,6 +5,7 @@ import {
   normalizeSecretPhrase,
   submitSecretPhrase,
 } from "../utils/secretPhraseEvents";
+import { acquireBodyScrollLock } from "../utils/bodyScrollLock";
 import "../styles/secretPhraseWhisper.css";
 
 export default function SecretPhraseWhisper() {
@@ -122,12 +123,11 @@ export default function SecretPhraseWhisper() {
       inputRef.current?.focus();
     }, 90);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = acquireBodyScrollLock();
 
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
     };
   }, [isOpen]);
 

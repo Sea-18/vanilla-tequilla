@@ -1,26 +1,15 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import BirthdayCountdown from "./BirthdayCountdown";
 import useBirthdayCountdown from "../hooks/useBirthdayCountdown";
 import {
   BIRTHDAY_PREVIEW_VALUE,
-  enableBirthdayPreviewSession,
   getBirthdayAccess,
 } from "../birthdayConfig";
 
 export default function BirthdayTeaser() {
-  const location = useLocation();
   const { isUnlocked } = useBirthdayCountdown();
-  const params = new URLSearchParams(location.search);
-  const previewFromUrl =
-    params.get("preview") === BIRTHDAY_PREVIEW_VALUE ||
-    params.get("token") === BIRTHDAY_PREVIEW_VALUE;
-
-  if (previewFromUrl) {
-    enableBirthdayPreviewSession();
-  }
-
-  const { previewMode } = getBirthdayAccess();
-  const canOpen = isUnlocked || previewMode;
+  const { previewMode, canEnterBirthdayWorld } = getBirthdayAccess();
+  const canOpen = isUnlocked || canEnterBirthdayWorld;
   const destination = previewMode
     ? `/birthday-launch?preview=${BIRTHDAY_PREVIEW_VALUE}`
     : "/birthday-launch";
@@ -52,7 +41,9 @@ export default function BirthdayTeaser() {
       </div>
 
       <BirthdayCountdown compact />
-      <span className="birthday-teaser-arrow" aria-hidden="true">→</span>
+      <span className="birthday-teaser-arrow" aria-hidden="true">
+        →
+      </span>
     </Link>
   );
 }

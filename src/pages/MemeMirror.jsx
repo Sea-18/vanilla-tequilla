@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, Navigate, useLocation } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import {
   FaceLandmarker,
   FilesetResolver,
@@ -9,7 +9,9 @@ import {
   memeMirrorReactionMap,
   memeMirrorReactions,
 } from "../data/memeMirrorReactions";
+import { getBirthdayAccess } from "../birthdayConfig";
 import useBirthdayJourney from "../hooks/useBirthdayJourney";
+import { acquireBodyScrollLock } from "../utils/bodyScrollLock";
 import "../styles/memeMirror.css";
 import "../styles/memeMirrorAccuracy.css";
 
@@ -421,7 +423,6 @@ function inferFacialReaction(faceResult, smoothedScores, baseline = {}) {
   const smileLeftRise = rise("mouthSmileLeft");
   const smileRightRise = rise("mouthSmileRight");
   const smileScore = (smileLeftRise + smileRightRise) / 2;
-  const jawOpen = raw("jawOpen");
   const jawOpenRise = rise("jawOpen");
   const browInnerRise = rise("browInnerUp");
   const browOuterRise = Math.max(
@@ -1046,12 +1047,8 @@ async function createVisionTasks() {
 }
 
 export default function MemeMirror() {
-  const location = useLocation();
   const { isComplete: birthdayJourneyComplete } = useBirthdayJourney();
-
-  const previewAccess = ["vanilla-16", "1"].includes(
-    new URLSearchParams(location.search).get("preview")
-  );
+  const { previewMode: previewAccess } = getBirthdayAccess();
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const animationFrameRef = useRef(null);
@@ -1607,8 +1604,7 @@ export default function MemeMirror() {
     detectionPausedRef.current = true;
     setBonusNeedsTap(true);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = acquireBodyScrollLock();
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -1620,7 +1616,7 @@ export default function MemeMirror() {
 
     return () => {
       detectionPausedRef.current = false;
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedBonusClip]);

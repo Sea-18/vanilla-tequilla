@@ -1,0 +1,31 @@
+VANILLA TEQUILA — TECHNICAL STABILITY FIX
+
+1. Make one backup copy of the current project folder.
+2. Open this extracted patch folder.
+3. Select every file and folder inside it.
+4. Copy them into the INNER vanilla-tequilla project folder — the folder that
+   directly contains src, public, package.json and vite.config.js.
+5. Choose “Replace the files in the destination” when Windows asks.
+6. Do not delete or replace the public/music, story-assets or meme media folders.
+7. In VS Code, run:
+
+   Ctrl + C
+   npm install
+   npm run check
+   npm run dev
+
+8. Test with:
+   http://localhost:5173/?preview=vanilla-16
+
+EXPECTED CHECK RESULT
+- npm run lint: 0 warnings and 0 errors
+- npm run build: successful production build
+
+WHAT THIS PATCH DOES NOT CHANGE
+- Your existing wording and personal messages
+- Birthday date
+- Music files
+- Photocard images
+- Meme images and videos
+- Meme detection thresholds
+- Existing routes and birthday journey design
