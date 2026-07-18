@@ -11,6 +11,7 @@ import {
 } from "../data/memeMirrorReactions";
 import useBirthdayJourney from "../hooks/useBirthdayJourney";
 import "../styles/memeMirror.css";
+import "../styles/memeMirrorAccuracy.css";
 
 const MEDIAPIPE_VERSION = "0.10.35";
 const WASM_PATH = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`;
@@ -20,17 +21,22 @@ const FACE_MODEL =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 
 // Faster response without committing one-frame mistakes.
-const HAND_HOLD_MS = 180;
-const FACE_HOLD_MS = 240;
-const COMBO_HOLD_MS = 210;
-const CUSTOM_POSE_HOLD_MS = 220;
-const TONGUE_HOLD_MS = 140;
-const HAND_INTERVAL_MS = 55;
-const FACE_INTERVAL_MS = 70;
-const REACTION_COOLDOWN_MS = 420;
-const CANDIDATE_GRACE_MS = 150;
-const HIGH_CONFIDENCE_SCORE = 0.82;
-const MEDIUM_CONFIDENCE_SCORE = 0.68;
+const HAND_HOLD_MS = 240;
+const FACE_HOLD_MS = 390;
+const COMBO_HOLD_MS = 300;
+const CUSTOM_POSE_HOLD_MS = 310;
+const TONGUE_HOLD_MS = 330;
+const KISS_HOLD_MS = 560;
+const POUT_HOLD_MS = 560;
+const HAND_INTERVAL_MS = 62;
+const FACE_INTERVAL_MS = 78;
+const REACTION_COOLDOWN_MS = 680;
+const REACTION_SWITCH_LOCK_MS = 1250;
+const CANDIDATE_GRACE_MS = 190;
+const HIGH_CONFIDENCE_SCORE = 0.86;
+const MEDIUM_CONFIDENCE_SCORE = 0.72;
+const CALIBRATION_SAMPLE_TARGET = 24;
+const CALIBRATION_MAX_MS = 2300;
 
 const BONUS_UNLOCK_COUNT = 16;
 
@@ -40,14 +46,14 @@ const BONUS_CLIPS = [
     emoji: "💃",
     title: "U dancing at your birthday party",
     description: "Exclusive birthday footage obtained from questionable sources.",
-    src: "/meme-mirror/bonus-clips/birthday-party-dance.mp4",
+    src: "/meme-mirror/bonus-clips/birthday-party-dance.mp4?v=2",
   },
   {
     key: "last-30-mins-mood",
     emoji: "😭",
     title: "Your mood for the last 30 mins",
     description: "A completely accurate emotional reconstruction.",
-    src: "/meme-mirror/bonus-clips/last-30-mins-mood.mp4",
+    src: "/meme-mirror/bonus-clips/last-30-mins-mood.mp4?v=2",
   },
 ];
 
@@ -167,70 +173,208 @@ function detectRockOnHand(hand) {
   return indexExtended && middleFolded && ringFolded && pinkyExtended;
 }
 
-function inferFacialReaction(faceResult) {
-  const scores = blendshapeMap(faceResult);
+function smoothBlendshapeScores(scores, previousScores) {
+  const nextScores = { ...previousScores };
+  const alpha = 0.38;
+
+  Object.entries(scores).forEach(([key, value]) => {
+    const previous = previousScores[key] ?? value;
+    nextScores[key] = previous + (value - previous) * alpha;
+  });
+
+  return nextScores;
+}
+
+function createFaceBaselineState() {
+  return {
+    ready: false,
+    startedAt: 0,
+    count: 0,
+    sums: {},
+    values: {},
+  };
+}
+
+function addFaceBaselineSample(state, scores, now) {
+  if (!state.startedAt) state.startedAt = now;
+
+  const trackedKeys = [
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthPucker",
+    "mouthFunnel",
+    "mouthShrugLower",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "jawOpen",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "tongueOut",
+  ];
+
+  trackedKeys.forEach((key) => {
+    state.sums[key] = (state.sums[key] ?? 0) + (scores[key] ?? 0);
+  });
+
+  state.count += 1;
+
+  if (
+    state.count >= CALIBRATION_SAMPLE_TARGET ||
+    now - state.startedAt >= CALIBRATION_MAX_MS
+  ) {
+    state.values = Object.fromEntries(
+      trackedKeys.map((key) => [
+        key,
+        (state.sums[key] ?? 0) / Math.max(1, state.count),
+      ])
+    );
+    state.ready = true;
+  }
+
+  return state;
+}
+
+function inferFacialReaction(faceResult, smoothedScores, baseline = {}) {
+  const scores = smoothedScores ?? blendshapeMap(faceResult);
 
   if (!Object.keys(scores).length) return null;
 
-  const blinkLeft = scores.eyeBlinkLeft ?? 0;
-  const blinkRight = scores.eyeBlinkRight ?? 0;
-  const smileLeft = scores.mouthSmileLeft ?? 0;
-  const smileRight = scores.mouthSmileRight ?? 0;
-  const jawOpen = scores.jawOpen ?? 0;
-  const browInnerUp = scores.browInnerUp ?? 0;
-  const browOuterUp = Math.max(
-    scores.browOuterUpLeft ?? 0,
-    scores.browOuterUpRight ?? 0
-  );
-  const eyeWide = Math.max(
-    scores.eyeWideLeft ?? 0,
-    scores.eyeWideRight ?? 0
-  );
-  const mouthPucker = scores.mouthPucker ?? 0;
-  const tongueOut = scores.tongueOut ?? 0;
-  const frownScore =
-    ((scores.mouthFrownLeft ?? 0) + (scores.mouthFrownRight ?? 0)) / 2;
+  const raw = (key) => scores[key] ?? 0;
+  const base = (key) => baseline[key] ?? 0;
+  const rise = (key) => Math.max(0, raw(key) - base(key));
 
-  const leftWink = blinkLeft > 0.54 && blinkRight < 0.34;
-  const rightWink = blinkRight > 0.54 && blinkLeft < 0.34;
+  const blinkLeft = raw("eyeBlinkLeft");
+  const blinkRight = raw("eyeBlinkRight");
+  const blinkLeftRise = rise("eyeBlinkLeft");
+  const blinkRightRise = rise("eyeBlinkRight");
+  const smileLeftRise = rise("mouthSmileLeft");
+  const smileRightRise = rise("mouthSmileRight");
+  const smileScore = (smileLeftRise + smileRightRise) / 2;
+  const jawOpen = raw("jawOpen");
+  const jawOpenRise = rise("jawOpen");
+  const browInnerRise = rise("browInnerUp");
+  const browOuterRise = Math.max(
+    rise("browOuterUpLeft"),
+    rise("browOuterUpRight")
+  );
+  const raisedBrowScore = Math.max(browInnerRise, browOuterRise);
+  const eyeWideRise = Math.max(
+    rise("eyeWideLeft"),
+    rise("eyeWideRight")
+  );
+  const mouthPucker = raw("mouthPucker");
+  const mouthPuckerRise = rise("mouthPucker");
+  const mouthFunnelRise = rise("mouthFunnel");
+  const tongueOut = raw("tongueOut");
+  const tongueRise = rise("tongueOut");
+  const frownScore =
+    (rise("mouthFrownLeft") + rise("mouthFrownRight")) / 2;
+  const mouthPressScore =
+    (rise("mouthPressLeft") + rise("mouthPressRight")) / 2;
+  const lowerLipScore = Math.max(
+    rise("mouthShrugLower"),
+    (rise("mouthLowerDownLeft") + rise("mouthLowerDownRight")) / 2
+  );
+
+  const leftWink =
+    blinkLeftRise > 0.43 &&
+    blinkLeft > 0.58 &&
+    blinkRightRise < 0.22;
+  const rightWink =
+    blinkRightRise > 0.43 &&
+    blinkRight > 0.58 &&
+    blinkLeftRise < 0.22;
 
   if (leftWink || rightWink) {
-    return { key: "Wink", score: Math.max(blinkLeft, blinkRight) };
-  }
-
-  const eyesClosedScore = (blinkLeft + blinkRight) / 2;
-  if (blinkLeft > 0.61 && blinkRight > 0.61) {
-    return { key: "EyesClosed", score: eyesClosedScore };
-  }
-
-  // Kept deliberately lenient because tongueOut is often a low score.
-  if (tongueOut > 0.1 && jawOpen > 0.08 && mouthPucker < 0.7) {
     return {
-      key: "TongueOut",
-      score: Math.min(1, tongueOut * 2.1 + jawOpen * 0.22),
+      key: "Wink",
+      score: Math.max(blinkLeftRise, blinkRightRise),
     };
   }
 
-  if (mouthPucker > 0.46 && jawOpen < 0.34) {
-    return { key: "Kiss", score: mouthPucker };
+  const eyesClosedRise = (blinkLeftRise + blinkRightRise) / 2;
+  if (
+    blinkLeft > Math.max(0.62, base("eyeBlinkLeft") + 0.43) &&
+    blinkRight > Math.max(0.62, base("eyeBlinkRight") + 0.43)
+  ) {
+    return { key: "EyesClosed", score: eyesClosedRise };
   }
 
-  const smileScore = (smileLeft + smileRight) / 2;
-  if (smileScore > 0.46 && jawOpen < 0.74) {
+  // Tongue blendshapes can be small on webcams, so the threshold is low,
+  // but the mouth must also be clearly open and not puckered.
+  const tongueSignal = Math.max(tongueRise, tongueOut * 0.72);
+  if (
+    tongueSignal > 0.024 &&
+    jawOpenRise > 0.09 &&
+    jawOpen > 0.12 &&
+    mouthPuckerRise < 0.2 &&
+    mouthFunnelRise < 0.24 &&
+    raisedBrowScore < 0.34
+  ) {
+    return {
+      key: "TongueOut",
+      score: Math.min(1, tongueSignal * 4.4 + jawOpenRise * 0.7),
+    };
+  }
+
+  // Kiss must be a deliberate change from the user's calibrated neutral face.
+  // This prevents a relaxed mouth from being treated as a kiss all the time.
+  if (
+    mouthPucker > 0.56 &&
+    mouthPuckerRise > 0.24 &&
+    mouthFunnelRise < 0.24 &&
+    jawOpenRise < 0.17 &&
+    smileScore < 0.14
+  ) {
+    return {
+      key: "Kiss",
+      score: Math.min(1, mouthPuckerRise * 1.9 + mouthPucker * 0.25),
+    };
+  }
+
+  if (smileScore > 0.29 && jawOpenRise < 0.66) {
     return { key: "Smile", score: smileScore };
   }
 
-  const raisedBrowScore = Math.max(browInnerUp, browOuterUp);
-  const surpriseScore = jawOpen * 0.72 + raisedBrowScore * 0.28;
-  if (jawOpen > 0.43 && raisedBrowScore > 0.13) {
+  const surpriseScore = jawOpenRise * 0.7 + raisedBrowScore * 0.3;
+  if (
+    jawOpenRise > 0.31 &&
+    raisedBrowScore > 0.12 &&
+    eyeWideRise > 0.06
+  ) {
     return { key: "Shocked", score: surpriseScore };
   }
 
-  if (frownScore > 0.24 && smileScore < 0.22 && jawOpen < 0.4) {
-    return { key: "Pout", score: frownScore };
+  const sadScore =
+    frownScore * 0.52 +
+    browInnerRise * 0.25 +
+    lowerLipScore * 0.15 +
+    mouthPressScore * 0.08;
+
+  if (
+    ((frownScore > 0.16 && browInnerRise > 0.1) ||
+      frownScore > 0.29) &&
+    smileScore < 0.14 &&
+    mouthPuckerRise < 0.22 &&
+    jawOpenRise < 0.25
+  ) {
+    return { key: "Pout", score: Math.min(1, sadScore * 1.55) };
   }
 
-  if (raisedBrowScore > 0.33 && eyeWide > 0.1 && jawOpen < 0.38) {
+  if (
+    raisedBrowScore > 0.23 &&
+    eyeWideRise > 0.07 &&
+    jawOpenRise < 0.22
+  ) {
     return { key: "RaisedBrows", score: raisedBrowScore };
   }
 
@@ -320,7 +464,14 @@ function inferCustomPose(handResult, faceResult) {
   return null;
 }
 
-function combineDetections(handDetection, faceDetection) {
+function resolveDetection(
+  customPose,
+  handDetection,
+  faceDetection,
+  handResult
+) {
+  if (customPose) return customPose;
+
   if (handDetection && faceDetection) {
     const comboKey =
       COMBO_REACTION_MAP[`${handDetection.key}+${faceDetection.key}`];
@@ -328,12 +479,134 @@ function combineDetections(handDetection, faceDetection) {
     if (comboKey) {
       return {
         key: comboKey,
-        score: Math.min(handDetection.score ?? 1, faceDetection.score ?? 1),
+        score: Math.min(
+          handDetection.score ?? 1,
+          faceDetection.score ?? 1
+        ),
       };
     }
   }
 
-  return handDetection ?? faceDetection ?? null;
+  if (handDetection) return handDetection;
+
+  const handsVisible = (handResult?.landmarks?.length ?? 0) > 0;
+
+  // While the user is moving a hand into position, do not let a weak face
+  // guess steal the result. This is what previously caused Kiss to appear
+  // while trying Rock On or another hand pose.
+  if (handsVisible && faceDetection) {
+    return faceDetection.score >= 0.9 ? faceDetection : null;
+  }
+
+  return faceDetection ?? null;
+}
+
+const HAND_CONNECTIONS = [
+  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 5], [5, 6], [6, 7], [7, 8],
+  [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16],
+  [13, 17], [17, 18], [18, 19], [19, 20],
+  [0, 17],
+];
+
+const FACE_FEATURE_GROUPS = [
+  [10, 109, 67, 103, 54, 21, 162, 127, 234, 93, 132, 58, 172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379, 365, 397, 288, 361, 323, 454, 356, 389, 251, 284, 332, 297, 338],
+  [33, 160, 158, 133, 153, 144, 33],
+  [362, 385, 387, 263, 373, 380, 362],
+  [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95, 78, 61],
+];
+
+function drawTrackingOverlay(canvas, video, handResult, faceResult) {
+  if (!canvas || !video?.videoWidth || !video?.videoHeight) return;
+
+  const width = Math.max(1, Math.round(canvas.clientWidth));
+  const height = Math.max(1, Math.round(canvas.clientHeight));
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const renderWidth = Math.round(width * pixelRatio);
+  const renderHeight = Math.round(height * pixelRatio);
+
+  if (canvas.width !== renderWidth || canvas.height !== renderHeight) {
+    canvas.width = renderWidth;
+    canvas.height = renderHeight;
+  }
+
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  context.clearRect(0, 0, renderWidth, renderHeight);
+  context.save();
+  context.scale(pixelRatio, pixelRatio);
+
+  const coverScale = Math.max(
+    width / video.videoWidth,
+    height / video.videoHeight
+  );
+  const renderedVideoWidth = video.videoWidth * coverScale;
+  const renderedVideoHeight = video.videoHeight * coverScale;
+  const offsetX = (width - renderedVideoWidth) / 2;
+  const offsetY = (height - renderedVideoHeight) / 2;
+
+  const pointToCanvas = (point) => ({
+    x: offsetX + point.x * renderedVideoWidth,
+    y: offsetY + point.y * renderedVideoHeight,
+  });
+
+  const hands = handResult?.landmarks ?? [];
+  context.lineWidth = 1.45;
+  context.strokeStyle = "rgba(132, 255, 198, 0.68)";
+  context.fillStyle = "rgba(207, 255, 230, 0.94)";
+
+  hands.forEach((hand) => {
+    HAND_CONNECTIONS.forEach(([fromIndex, toIndex]) => {
+      const from = hand[fromIndex];
+      const to = hand[toIndex];
+      if (!from || !to) return;
+
+      const first = pointToCanvas(from);
+      const second = pointToCanvas(to);
+      context.beginPath();
+      context.moveTo(first.x, first.y);
+      context.lineTo(second.x, second.y);
+      context.stroke();
+    });
+
+    hand.forEach((point, index) => {
+      const converted = pointToCanvas(point);
+      context.beginPath();
+      context.arc(converted.x, converted.y, index % 4 === 0 ? 3.1 : 2.2, 0, Math.PI * 2);
+      context.fill();
+    });
+  });
+
+  const face = faceResult?.faceLandmarks?.[0];
+  if (face) {
+    context.lineWidth = 1.1;
+    context.strokeStyle = "rgba(183, 151, 255, 0.5)";
+    context.fillStyle = "rgba(225, 211, 255, 0.62)";
+
+    FACE_FEATURE_GROUPS.forEach((group) => {
+      context.beginPath();
+      group.forEach((index, groupIndex) => {
+        const point = face[index];
+        if (!point) return;
+        const converted = pointToCanvas(point);
+        if (groupIndex === 0) context.moveTo(converted.x, converted.y);
+        else context.lineTo(converted.x, converted.y);
+      });
+      context.stroke();
+    });
+
+    face.forEach((point, index) => {
+      if (index % 7 !== 0) return;
+      const converted = pointToCanvas(point);
+      context.beginPath();
+      context.arc(converted.x, converted.y, 1.15, 0, Math.PI * 2);
+      context.fill();
+    });
+  }
+
+  context.restore();
 }
 
 async function createVisionTasks() {
@@ -417,6 +690,12 @@ export default function MemeMirror() {
   const latestHandResultRef = useRef(null);
   const latestFaceResultRef = useRef(null);
   const activeMemeVideoRef = useRef(null);
+  const bonusVideoRef = useRef(null);
+  const trackingCanvasRef = useRef(null);
+  const faceScoreSmoothingRef = useRef({});
+  const faceBaselineRef = useRef(createFaceBaselineState());
+  const detectionPausedRef = useRef(false);
+  const mediaPreloadRef = useRef([]);
 
   const [phase, setPhase] = useState("intro");
   const [status, setStatus] = useState("Camera is waiting politely.");
@@ -425,7 +704,9 @@ export default function MemeMirror() {
   const [candidateKey, setCandidateKey] = useState(null);
   const [unlockedKeys, setUnlockedKeys] = useState([]);
   const [memeSoundEnabled, setMemeSoundEnabled] = useState(false);
+  const [memePlaybackBlocked, setMemePlaybackBlocked] = useState(false);
   const [selectedBonusClip, setSelectedBonusClip] = useState(null);
+  const [bonusNeedsTap, setBonusNeedsTap] = useState(false);
 
   const activeReaction = activeReactionKey
     ? memeMirrorReactionMap[activeReactionKey]
@@ -452,23 +733,59 @@ export default function MemeMirror() {
     setStatus(nextStatus);
   }, []);
 
-  const toggleMemeSound = useCallback(() => {
+  const playMemeWithSound = useCallback(async () => {
+    const video = activeMemeVideoRef.current;
+    if (!video) return;
+
+    setMemeSoundEnabled(true);
+    video.muted = false;
+    video.volume = 1;
+
+    try {
+      await video.play();
+      setMemePlaybackBlocked(false);
+    } catch {
+      setMemePlaybackBlocked(true);
+    }
+  }, []);
+
+  const toggleMemeSound = useCallback(async () => {
     const nextSoundState = !memeSoundEnabled;
     setMemeSoundEnabled(nextSoundState);
 
     const video = activeMemeVideoRef.current;
+    if (!video) return;
 
-    if (video) {
-      video.muted = !nextSoundState;
-      video.volume = 1;
+    video.muted = !nextSoundState;
+    video.volume = 1;
 
-      if (nextSoundState) {
-        video.play().catch(() => {
-          // Controls remain visible if the browser still requires a play click.
-        });
-      }
+    if (!nextSoundState) {
+      setMemePlaybackBlocked(false);
+      return;
+    }
+
+    try {
+      await video.play();
+      setMemePlaybackBlocked(false);
+    } catch {
+      setMemePlaybackBlocked(true);
     }
   }, [memeSoundEnabled]);
+
+  const playBonusWithSound = useCallback(async () => {
+    const video = bonusVideoRef.current;
+    if (!video) return;
+
+    video.muted = false;
+    video.volume = 1;
+
+    try {
+      await video.play();
+      setBonusNeedsTap(false);
+    } catch {
+      setBonusNeedsTap(true);
+    }
+  }, []);
 
   const commitReaction = useCallback((key) => {
     const now = performance.now();
@@ -478,7 +795,16 @@ export default function MemeMirror() {
       return;
     }
 
+    if (
+      previous.key &&
+      previous.key !== key &&
+      now - previous.at < REACTION_SWITCH_LOCK_MS
+    ) {
+      return;
+    }
+
     lastCommittedRef.current = { key, at: now };
+    setMemePlaybackBlocked(false);
     setActiveReactionKey(key);
     setUnlockedKeys((current) =>
       current.includes(key) ? current : [...current, key]
@@ -528,13 +854,17 @@ export default function MemeMirror() {
       const baseHoldMs =
         key === "TongueOut"
           ? TONGUE_HOLD_MS
-          : CUSTOM_POSE_KEYS.has(key)
-            ? CUSTOM_POSE_HOLD_MS
-            : COMBO_REACTION_KEYS.has(key)
-              ? COMBO_HOLD_MS
-              : FACIAL_REACTION_KEYS.has(key)
-                ? FACE_HOLD_MS
-                : HAND_HOLD_MS;
+          : key === "Kiss"
+            ? KISS_HOLD_MS
+            : key === "Pout"
+              ? POUT_HOLD_MS
+              : CUSTOM_POSE_KEYS.has(key)
+                ? CUSTOM_POSE_HOLD_MS
+                : COMBO_REACTION_KEYS.has(key)
+                  ? COMBO_HOLD_MS
+                  : FACIAL_REACTION_KEYS.has(key)
+                    ? FACE_HOLD_MS
+                    : HAND_HOLD_MS;
 
       const confidenceMultiplier =
         currentCandidate.bestScore >= HIGH_CONFIDENCE_SCORE
@@ -584,6 +914,13 @@ export default function MemeMirror() {
       bestScore: 0,
     };
     setCandidateKey(null);
+    faceScoreSmoothingRef.current = {};
+    faceBaselineRef.current = createFaceBaselineState();
+    detectionPausedRef.current = false;
+
+    const canvas = trackingCanvasRef.current;
+    canvas?.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+
     setPhase("intro");
     updateStatus("Camera stopped. Nothing was recorded.");
   }, [updateStatus]);
@@ -593,6 +930,11 @@ export default function MemeMirror() {
 
     const video = videoRef.current;
     const now = performance.now();
+
+    if (detectionPausedRef.current) {
+      animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
+      return;
+    }
 
     // Only run inference when the camera has produced a genuinely new frame.
     // This avoids wasting CPU/GPU time on the same frame and makes results feel
@@ -637,7 +979,26 @@ export default function MemeMirror() {
             ? { result: faceResult, at: now }
             : null;
 
-          const facialReaction = inferFacialReaction(faceResult);
+          const rawFaceScores = blendshapeMap(faceResult);
+          const smoothedFaceScores = smoothBlendshapeScores(
+            rawFaceScores,
+            faceScoreSmoothingRef.current
+          );
+          faceScoreSmoothingRef.current = smoothedFaceScores;
+
+          const baselineState = faceBaselineRef.current;
+          if (!baselineState.ready && Object.keys(rawFaceScores).length) {
+            addFaceBaselineSample(baselineState, smoothedFaceScores, now);
+          }
+
+          const facialReaction = baselineState.ready
+            ? inferFacialReaction(
+                faceResult,
+                smoothedFaceScores,
+                baselineState.values
+              )
+            : null;
+
           latestFaceRef.current = facialReaction
             ? { ...facialReaction, at: now }
             : null;
@@ -667,17 +1028,46 @@ export default function MemeMirror() {
             ? latestFaceResultRef.current.result
             : null;
 
-        const customPose = inferCustomPose(freshHandResult, freshFaceResult);
-        const detection =
-          customPose ?? combineDetections(freshHand, freshFace);
+        drawTrackingOverlay(
+          trackingCanvasRef.current,
+          video,
+          freshHandResult,
+          freshFaceResult
+        );
 
-        considerReaction(detection, now);
+        const baselineState = faceBaselineRef.current;
 
-        if (detection) {
-          const reaction = memeMirrorReactionMap[detection.key];
-          updateStatus(`${reaction?.label ?? detection.key} detected`);
+        if (!baselineState.ready) {
+          considerReaction(null, now);
+          const progress = Math.min(
+            100,
+            Math.round(
+              (baselineState.count / CALIBRATION_SAMPLE_TARGET) * 100
+            )
+          );
+          updateStatus(
+            `Calibrating to your neutral face… ${progress}% · look straight for a moment.`
+          );
         } else {
-          updateStatus("Try one of the twenty reactions below.");
+          const customPose = inferCustomPose(
+            freshHandResult,
+            freshFaceResult
+          );
+          const detection = resolveDetection(
+            customPose,
+            freshHand,
+            freshFace,
+            freshHandResult
+          );
+
+          considerReaction(detection, now);
+
+          if (detection) {
+            const reaction = memeMirrorReactionMap[detection.key];
+            updateStatus(`${reaction?.label ?? detection.key} detected`);
+          } else {
+            updateStatus("Try one of the twenty reactions below.");
+          }
         }
       } catch (error) {
         console.error("Meme Mirror detection error", error);
@@ -729,6 +1119,8 @@ export default function MemeMirror() {
       await videoRef.current.play();
 
       runningRef.current = true;
+      setMemeSoundEnabled(true);
+      setMemePlaybackBlocked(false);
       lastHandInferenceRef.current = 0;
       lastFaceInferenceRef.current = 0;
       lastVideoTimeRef.current = -1;
@@ -736,6 +1128,9 @@ export default function MemeMirror() {
       latestFaceRef.current = null;
       latestHandResultRef.current = null;
       latestFaceResultRef.current = null;
+      faceScoreSmoothingRef.current = {};
+      faceBaselineRef.current = createFaceBaselineState();
+      faceBaselineRef.current.startedAt = performance.now();
       candidateRef.current = {
         key: null,
         startedAt: 0,
@@ -744,7 +1139,9 @@ export default function MemeMirror() {
       };
       setCandidateKey(null);
       setPhase("live");
-      updateStatus("Try one of the twenty reactions below.");
+      updateStatus(
+        "Calibrating to your neutral face… look straight for a moment."
+      );
       animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
     } catch (error) {
       console.error("Could not start Meme Mirror", error);
@@ -766,10 +1163,20 @@ export default function MemeMirror() {
   }, [runDetectionLoop, updateStatus]);
 
   useEffect(() => {
-    if (!selectedBonusClip) return undefined;
+    if (!selectedBonusClip) {
+      detectionPausedRef.current = false;
+      return undefined;
+    }
+
+    detectionPausedRef.current = true;
+    setBonusNeedsTap(true);
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const playbackTimer = window.setTimeout(() => {
+      playBonusWithSound();
+    }, 90);
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -780,10 +1187,43 @@ export default function MemeMirror() {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      window.clearTimeout(playbackTimer);
+      detectionPausedRef.current = false;
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedBonusClip]);
+  }, [playBonusWithSound, selectedBonusClip]);
+
+  useEffect(() => {
+    const sources = [
+      ...memeMirrorReactions
+        .filter(
+          (reaction) =>
+            reaction.mediaType === "video" ||
+            /\.mp4(?:$|\?)/i.test(reaction.image ?? "")
+        )
+        .map((reaction) => reaction.image),
+      ...BONUS_CLIPS.map((clip) => clip.src),
+    ];
+
+    mediaPreloadRef.current = sources.map((source) => {
+      const media = document.createElement("video");
+      media.preload = "auto";
+      media.muted = true;
+      media.playsInline = true;
+      media.src = source;
+      media.load();
+      return media;
+    });
+
+    return () => {
+      mediaPreloadRef.current.forEach((media) => {
+        media.removeAttribute("src");
+        media.load();
+      });
+      mediaPreloadRef.current = [];
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -793,6 +1233,7 @@ export default function MemeMirror() {
         cancelAnimationFrame(animationFrameRef.current);
       }
 
+      detectionPausedRef.current = false;
       streamRef.current?.getTracks().forEach((track) => track.stop());
       gestureRecognizerRef.current?.close?.();
       faceLandmarkerRef.current?.close?.();
@@ -832,7 +1273,10 @@ export default function MemeMirror() {
               <button className="meme-primary-btn" onClick={startCamera}>
                 Start the diagnosis
               </button>
-              <span>Best used with your face and both hands clearly visible.</span>
+              <span>
+                Best used with your face and both hands clearly visible. Look
+                straight for one second when calibration begins.
+              </span>
             </section>
           )}
 
@@ -887,20 +1331,38 @@ export default function MemeMirror() {
                     }}
                   >
                     {activeReactionIsVideo ? (
-                      <video
-                        ref={activeMemeVideoRef}
-                        key={activeReaction.image}
-                        src={activeReaction.image}
-                        aria-label={`Meme for ${activeReaction.label}`}
-                        autoPlay
-                        loop
-                        muted={!memeSoundEnabled}
-                        controls
-                        playsInline
-                        onLoadedMetadata={(event) => {
-                          event.currentTarget.volume = 1;
-                        }}
-                      />
+                      <div className="meme-reaction-media-frame">
+                        <video
+                          ref={activeMemeVideoRef}
+                          key={activeReaction.image}
+                          src={activeReaction.image}
+                          aria-label={`Meme for ${activeReaction.label}`}
+                          autoPlay
+                          loop
+                          muted={!memeSoundEnabled}
+                          controls
+                          playsInline
+                          preload="auto"
+                          onCanPlay={(event) => {
+                            event.currentTarget.volume = 1;
+                            event.currentTarget.muted = !memeSoundEnabled;
+                            event.currentTarget.play().then(
+                              () => setMemePlaybackBlocked(false),
+                              () => setMemePlaybackBlocked(true)
+                            );
+                          }}
+                        />
+
+                        {memePlaybackBlocked && (
+                          <button
+                            type="button"
+                            className="meme-video-play-overlay"
+                            onClick={playMemeWithSound}
+                          >
+                            ▶ Play this meme with sound
+                          </button>
+                        )}
+                      </div>
                     ) : (
                       <img
                         src={activeReaction.image}
@@ -956,6 +1418,11 @@ export default function MemeMirror() {
               <article className="meme-camera-panel">
                 <div className="meme-camera-frame">
                   <video ref={videoRef} muted playsInline />
+                  <canvas
+                    ref={trackingCanvasRef}
+                    className="meme-tracking-canvas"
+                    aria-hidden="true"
+                  />
                   <div className="meme-camera-glow" aria-hidden="true" />
                   <div className="meme-live-pill">
                     <i /> LIVE · NOTHING RECORDED
@@ -1126,21 +1593,36 @@ export default function MemeMirror() {
                   </h2>
                 </div>
 
-                <video
-                  key={selectedBonusClip.src}
-                  src={selectedBonusClip.src}
-                  autoPlay
-                  controls
-                  playsInline
-                  onLoadedMetadata={(event) => {
-                    event.currentTarget.muted = false;
-                    event.currentTarget.volume = 1;
-                  }}
-                />
+                <div className="meme-bonus-video-frame">
+                  <video
+                    ref={bonusVideoRef}
+                    key={selectedBonusClip.src}
+                    src={selectedBonusClip.src}
+                    autoPlay
+                    controls
+                    playsInline
+                    preload="auto"
+                    onCanPlay={(event) => {
+                      event.currentTarget.muted = false;
+                      event.currentTarget.volume = 1;
+                    }}
+                  />
+
+                  {bonusNeedsTap && (
+                    <button
+                      type="button"
+                      className="meme-video-play-overlay"
+                      onClick={playBonusWithSound}
+                    >
+                      ▶ Play with sound
+                    </button>
+                  )}
+                </div>
 
                 <p>
-                  Sound is enabled. Press play if the browser pauses automatic
-                  playback.
+                  This clip is optimized for browsers and opens with its
+                  original audio. Tap the play-with-sound button if autoplay is
+                  blocked.
                 </p>
               </article>
             </div>

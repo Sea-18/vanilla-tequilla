@@ -1,0 +1,85 @@
+.meme-tracking-canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+  opacity: 0.9;
+}
+
+.meme-camera-glow,
+.meme-live-pill,
+.meme-hold-pill {
+  z-index: 3;
+}
+
+.meme-reaction-media-frame,
+.meme-bonus-video-frame {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.meme-reaction-media-frame > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: #000;
+}
+
+.meme-bonus-video-frame > video {
+  display: block;
+  width: 100%;
+  max-height: min(67vh, 720px);
+  object-fit: contain;
+  background: #000;
+}
+
+.meme-video-play-overlay {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: 11px 17px;
+  border: 1px solid rgba(202, 255, 225, 0.34);
+  border-radius: 999px;
+  color: #052219;
+  background: linear-gradient(135deg, #d0ffe4, #6bf1ae);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.38);
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.meme-video-play-overlay:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 620px) {
+  .meme-tracking-canvas {
+    opacity: 0.78;
+  }
+
+  .meme-video-play-overlay {
+    bottom: 12px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meme-video-play-overlay {
+    transition: none !important;
+  }
+}
