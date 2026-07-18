@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home";
+import BirthdayLaunch from "./pages/BirthdayLaunch";
 import BirthdayPreview from "./pages/BirthdayPreview";
 import BirthdayMusic from "./pages/BirthdayMusic";
 import BirthdayPhotocards from "./pages/BirthdayPhotocards";
@@ -34,6 +35,7 @@ import Snow from "./components/Snow";
 import GlobalMusicVisualizer from "./components/GlobalMusicVisualizer";
 import SecretEasterEggs from "./components/SecretEasterEggs";
 import MovieSceneEasterEggs from "./components/MovieSceneEasterEggs";
+import BirthdayAccessGate from "./components/BirthdayAccessGate";
 
 import { WeatherProvider } from "./context/WeatherContext";
 import { MusicPlayerProvider } from "./context/MusicPlayerContext";
@@ -94,6 +96,10 @@ function PageLayer({ children }) {
   );
 }
 
+function BirthdayOnly({ children }) {
+  return <BirthdayAccessGate>{children}</BirthdayAccessGate>;
+}
+
 function getRouteClass(pathname) {
   if (pathname === "/") return "home";
 
@@ -135,33 +141,85 @@ function App() {
               <Routes location={location}>
                 <Route path="/" element={<Home />} />
                 <Route path="/classic" element={<Home />} />
+                <Route path="/birthday-launch" element={<BirthdayLaunch />} />
 
-                <Route path="/birthday-preview" element={<BirthdayPreview />} />
-                <Route path="/birthday-music" element={<BirthdayMusic />} />
+                <Route
+                  path="/birthday-preview"
+                  element={
+                    <BirthdayOnly>
+                      <BirthdayPreview />
+                    </BirthdayOnly>
+                  }
+                />
+                <Route
+                  path="/birthday-music"
+                  element={
+                    <BirthdayOnly>
+                      <BirthdayMusic />
+                    </BirthdayOnly>
+                  }
+                />
                 <Route
                   path="/birthday-photocards"
-                  element={<BirthdayPhotocards />}
+                  element={
+                    <BirthdayOnly>
+                      <BirthdayPhotocards />
+                    </BirthdayOnly>
+                  }
                 />
-                <Route path="/choose-mood" element={<ChooseMood />} />
-                <Route path="/white-roses" element={<WhiteRoses />} />
+                <Route
+                  path="/choose-mood"
+                  element={
+                    <BirthdayOnly>
+                      <ChooseMood />
+                    </BirthdayOnly>
+                  }
+                />
+                <Route
+                  path="/white-roses"
+                  element={
+                    <BirthdayOnly>
+                      <WhiteRoses />
+                    </BirthdayOnly>
+                  }
+                />
 
                 <Route path="/open-when" element={<OpenWhen />} />
                 <Route path="/open-when/:mood" element={<OpenWhen />} />
-
                 <Route path="/wheel" element={<Wheel />} />
                 <Route path="/tulips" element={<Tulips />} />
-
                 <Route path="/memories" element={<MemoryWall />} />
                 <Route path="/memory-wall" element={<MemoryWall />} />
-
                 <Route path="/voicemails" element={<Voicemails />} />
                 <Route path="/cat" element={<Cat />} />
                 <Route path="/breathing" element={<Breathing />} />
                 <Route path="/affirmations" element={<Affirmations />} />
                 <Route path="/secret" element={<SecretMessage />} />
-                <Route path="/final-letter" element={<FinalLetter />} />
-                <Route path="/surprise-room" element={<SurpriseRoom />} />
-                <Route path="/meme-mirror" element={<MemeMirror />} />
+
+                <Route
+                  path="/final-letter"
+                  element={
+                    <BirthdayOnly>
+                      <FinalLetter />
+                    </BirthdayOnly>
+                  }
+                />
+                <Route
+                  path="/surprise-room"
+                  element={
+                    <BirthdayOnly>
+                      <SurpriseRoom />
+                    </BirthdayOnly>
+                  }
+                />
+                <Route
+                  path="/meme-mirror"
+                  element={
+                    <BirthdayOnly>
+                      <MemeMirror />
+                    </BirthdayOnly>
+                  }
+                />
               </Routes>
             </div>
 
