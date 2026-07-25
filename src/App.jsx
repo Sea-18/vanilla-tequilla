@@ -27,7 +27,6 @@ import WeatherToggle from "./components/WeatherToggle";
 import Snow from "./components/Snow";
 import GlobalMusicVisualizer from "./components/GlobalMusicVisualizer";
 import SecretEasterEggs from "./components/SecretEasterEggs";
-import MovieSceneEasterEggs from "./components/MovieSceneEasterEggs";
 import BirthdayAccessGate from "./components/BirthdayAccessGate";
 
 import { WeatherProvider } from "./context/WeatherContext";
@@ -253,7 +252,7 @@ function App() {
           <PageLayer>
             <WeatherToggle />
             <SecretEasterEggs />
-            <MovieSceneEasterEggs />
+            
 
             <div className="page-transition-shell" key={location.pathname}>
               <AppRoutes location={location} />
