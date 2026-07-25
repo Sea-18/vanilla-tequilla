@@ -540,3 +540,783 @@
     text-align: left;
   }
 }
+
+/* =========================================================
+   REAL FINAL LETTER — READABILITY AND EMOTIONAL PACING
+   ========================================================= */
+
+.final-letter-page:not(.final-letter-page--locked) {
+  align-items: flex-start;
+  padding:
+    clamp(88px, 9vw, 118px)
+    18px
+    clamp(80px, 10vw, 130px);
+}
+
+.final-letter-card {
+  width: min(850px, calc(100% - 12px));
+  max-width: 850px;
+  padding:
+    clamp(38px, 6vw, 62px)
+    clamp(25px, 7vw, 70px);
+  border-radius: clamp(28px, 5vw, 42px);
+  text-align: center;
+}
+
+.final-letter-card:focus {
+  outline: none;
+}
+
+.final-letter-preview-badge {
+  margin-left: 0;
+}
+
+.final-letter-emoji {
+  margin-top: 3px;
+  font-size: clamp(3.2rem, 7vw, 4.3rem);
+}
+
+.final-letter-card h1 {
+  margin:
+    0
+    0
+    20px;
+  font-size: clamp(2.45rem, 7vw, 4.2rem);
+  line-height: 0.96;
+}
+
+.final-letter-divider {
+  display: grid;
+  grid-template-columns: minmax(25px, 1fr) auto minmax(25px, 1fr);
+  align-items: center;
+  gap: 13px;
+  width: min(410px, 80%);
+  margin: 0 auto 34px;
+  color: rgba(194, 255, 223, 0.72);
+}
+
+.final-letter-divider i {
+  display: block;
+  height: 1px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(187, 255, 219, 0.28)
+    );
+}
+
+.final-letter-divider i:last-child {
+  transform: scaleX(-1);
+}
+
+.final-letter-divider span {
+  font-size: 0.8rem;
+  text-shadow: 0 0 15px rgba(123, 255, 189, 0.5);
+}
+
+.final-letter-text {
+  max-width: 685px;
+}
+
+.final-letter-text p {
+  margin: 0 0 clamp(20px, 3.4vw, 29px);
+  color: rgba(248, 255, 251, 0.85);
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: clamp(1rem, 1.8vw, 1.14rem);
+  line-height: 1.86;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: finalLetterParagraphReveal 620ms ease forwards;
+  animation-delay: calc(0.15s + var(--final-paragraph) * 0.12s);
+}
+
+.final-letter-text p.final-letter-greeting {
+  margin-bottom: 27px;
+  color: #fff1ff;
+  font-size: clamp(1.3rem, 3.3vw, 1.75rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.final-letter-emphasis {
+  position: relative;
+  max-width: 690px;
+  margin:
+    clamp(34px, 5vw, 47px)
+    auto
+    0;
+  padding:
+    clamp(25px, 4vw, 35px)
+    clamp(22px, 5vw, 43px);
+  border: 1px solid rgba(180, 255, 216, 0.19);
+  border-radius: 28px;
+  color: #dcffed;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(111, 255, 184, 0.11),
+      transparent 49%
+    ),
+    rgba(255, 255, 255, 0.045);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.07),
+    0 20px 52px rgba(0, 0, 0, 0.18);
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.62;
+  letter-spacing: 0.055em;
+  text-align: center;
+}
+
+.final-letter-emphasis::before {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  content: "✦";
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(178, 255, 215, 0.2);
+  border-radius: 50%;
+  color: #acffd4;
+  background: rgba(8, 28, 20, 0.96);
+  box-shadow: 0 0 18px rgba(100, 255, 181, 0.22);
+  font-size: 0.7rem;
+  transform: translateX(-50%);
+}
+
+.final-letter-signature {
+  max-width: 690px;
+  margin: 34px auto 0;
+}
+
+.final-letter-smile-transition {
+  width: min(570px, 100%);
+  margin-top: 35px;
+}
+
+@keyframes finalLetterParagraphReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .final-letter-page:not(.final-letter-page--locked) {
+    padding:
+      78px
+      8px
+      calc(104px + env(safe-area-inset-bottom));
+  }
+
+  .final-letter-card {
+    width: 100%;
+    padding:
+      35px
+      20px
+      29px;
+    border-radius: 25px;
+  }
+
+  .final-letter-card h1 {
+    font-size: 2.65rem;
+  }
+
+  .final-letter-divider {
+    margin-bottom: 27px;
+  }
+
+  .final-letter-text p {
+    margin-bottom: 22px;
+    font-size: 0.97rem;
+    line-height: 1.72;
+  }
+
+  .final-letter-text p.final-letter-greeting {
+    font-size: 1.3rem;
+  }
+
+  .final-letter-emphasis {
+    margin-top: 33px;
+    padding: 27px 18px 22px;
+    border-radius: 22px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    letter-spacing: 0.035em;
+  }
+
+  .final-letter-smile-transition {
+    padding: 14px 15px 14px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .final-letter-card {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .final-letter-card h1 {
+    font-size: 2.25rem;
+  }
+
+  .final-letter-text p {
+    font-size: 0.93rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-letter-text p {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+
+/* =========================================================
+   FINAL LETTER — PAPER CARD LAYOUT
+   Inspired by the opening letter without copying it exactly.
+   ========================================================= */
+
+.final-letter-page:not(.final-letter-page--locked) {
+  align-items: flex-start !important;
+  justify-content: center;
+  padding:
+    clamp(86px, 9vw, 118px)
+    18px
+    clamp(90px, 10vw, 135px) !important;
+}
+
+.final-letter-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(880px, calc(100vw - 42px)) !important;
+  max-width: 880px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(201, 255, 227, 0.2) !important;
+  border-radius: clamp(25px, 4vw, 36px) !important;
+  color: #23392f !important;
+  text-align: left !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(49, 80, 62, 0.032) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      145deg,
+      rgba(249, 249, 241, 0.99),
+      rgba(226, 236, 220, 0.99)
+    ) !important;
+  background-size: 28px 100%, auto !important;
+  box-shadow:
+    0 42px 120px rgba(0, 0, 0, 0.54),
+    0 0 52px rgba(105, 255, 180, 0.08),
+    inset 0 1px rgba(255, 255, 255, 0.9),
+    inset 24px 0 48px rgba(62, 88, 70, 0.035),
+    inset -24px 0 48px rgba(62, 88, 70, 0.035) !important;
+  backdrop-filter: none !important;
+}
+
+.final-letter-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.34;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(43, 75, 56, 0.072) 32px
+    );
+  mix-blend-mode: multiply;
+}
+
+.final-letter-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 7% 5%,
+      rgba(112, 92, 53, 0.065),
+      transparent 22%
+    ),
+    radial-gradient(
+      circle at 93% 94%,
+      rgba(58, 91, 70, 0.06),
+      transparent 24%
+    );
+}
+
+.final-letter-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.final-letter-paper-corner {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.final-letter-paper-corner--left {
+  left: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(52, 80, 62, 0.15),
+      transparent 54%
+    );
+}
+
+.final-letter-paper-corner--right {
+  right: 0;
+  background:
+    linear-gradient(
+      225deg,
+      rgba(52, 80, 62, 0.13),
+      transparent 54%
+    );
+}
+
+.final-letter-preview-badge {
+  display: table !important;
+  margin:
+    18px
+    auto
+    -5px !important;
+  color: #86611f !important;
+  border-color: rgba(116, 77, 14, 0.18) !important;
+  background: rgba(160, 108, 23, 0.07) !important;
+}
+
+.final-letter-heading {
+  padding:
+    clamp(34px, 5.5vw, 52px)
+    clamp(28px, 7vw, 68px)
+    clamp(28px, 4.5vw, 39px);
+  border-bottom: 1px solid rgba(20, 75, 55, 0.11);
+  background: rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+.final-letter-heading-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.final-letter-label {
+  margin: 0 !important;
+  color: #276b51 !important;
+  font-family:
+    "American Typewriter",
+    "Courier New",
+    monospace;
+  font-size: 0.68rem !important;
+  font-weight: 800;
+  letter-spacing: 0.18em !important;
+  opacity: 1 !important;
+}
+
+.final-letter-heading-meta > span {
+  color: rgba(27, 66, 50, 0.5);
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+.final-letter-card h1 {
+  max-width: 680px;
+  margin: 0 auto !important;
+  color: #1d4937 !important;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    "Baskerville Old Face",
+    Georgia,
+    serif;
+  font-size: clamp(2.35rem, 5.4vw, 3.75rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  text-shadow: none !important;
+}
+
+.final-letter-divider {
+  width: min(350px, 76%) !important;
+  margin: 24px auto 0 !important;
+  color: #398061 !important;
+}
+
+.final-letter-divider i {
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(41, 103, 77, 0.25)
+    ) !important;
+}
+
+.final-letter-divider span {
+  color: #398061;
+  text-shadow: 0 0 13px rgba(54, 139, 98, 0.18) !important;
+}
+
+.final-letter-text {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding:
+    clamp(34px, 5vw, 50px)
+    clamp(27px, 7vw, 70px)
+    5px;
+}
+
+.final-letter-text p {
+  max-width: 700px;
+  margin:
+    0
+    auto
+    clamp(20px, 3.2vw, 28px) !important;
+  color: #293f35 !important;
+  font-size: clamp(1rem, 1.75vw, 1.13rem) !important;
+  font-weight: 400;
+  line-height: 1.82 !important;
+  letter-spacing: 0.006em;
+  opacity: 0;
+  text-wrap: pretty;
+}
+
+.final-letter-text p.final-letter-greeting {
+  margin-bottom: 27px !important;
+  color: #15523b !important;
+  font-size: clamp(1.34rem, 3vw, 1.72rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.48 !important;
+  text-align: center;
+}
+
+.final-letter-emphasis {
+  max-width: 700px !important;
+  margin:
+    clamp(31px, 5vw, 43px)
+    clamp(27px, 7vw, 70px)
+    0 !important;
+  padding:
+    clamp(25px, 4vw, 34px)
+    clamp(22px, 5vw, 40px) !important;
+  border: 1px solid rgba(37, 111, 77, 0.16) !important;
+  border-radius: 25px !important;
+  color: #174735 !important;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(73, 174, 122, 0.1),
+      transparent 50%
+    ),
+    rgba(53, 124, 86, 0.055) !important;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.6),
+    0 18px 45px rgba(48, 73, 57, 0.08) !important;
+}
+
+.final-letter-emphasis::before {
+  color: #267552 !important;
+  border-color: rgba(37, 111, 77, 0.17) !important;
+  background: #edf3e9 !important;
+  box-shadow: 0 0 16px rgba(42, 119, 82, 0.14) !important;
+}
+
+.final-letter-signature {
+  max-width: 700px !important;
+  margin:
+    34px
+    clamp(27px, 7vw, 70px)
+    0 !important;
+  padding-top: 23px !important;
+  border-top: 1px solid rgba(20, 75, 55, 0.12) !important;
+  color: #174735 !important;
+  text-align: left;
+}
+
+.final-letter-signature span {
+  color: rgba(22, 57, 45, 0.62) !important;
+  opacity: 1 !important;
+}
+
+.final-letter-signature strong {
+  color: #174735 !important;
+}
+
+.final-letter-smile-transition {
+  width: calc(100% - clamp(54px, 14vw, 140px)) !important;
+  max-width: 570px;
+  margin:
+    35px
+    auto
+    clamp(31px, 5vw, 48px) !important;
+  border-color: rgba(42, 125, 84, 0.25) !important;
+  color: #f4fff8 !important;
+  background:
+    linear-gradient(
+      135deg,
+      #267a56,
+      #135038
+    ) !important;
+  box-shadow:
+    0 16px 38px rgba(33, 75, 54, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.13) !important;
+}
+
+.final-letter-smile-transition:hover {
+  border-color: rgba(42, 125, 84, 0.46) !important;
+  background:
+    linear-gradient(
+      135deg,
+      #2d8b63,
+      #174f3a
+    ) !important;
+}
+
+.final-letter-smile-transition i {
+  color: #d7ffea !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (max-width: 650px) {
+  .final-letter-page:not(.final-letter-page--locked) {
+    padding:
+      78px
+      7px
+      calc(100px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .final-letter-card {
+    width: calc(100vw - 14px) !important;
+    border-radius: 23px !important;
+  }
+
+  .final-letter-heading {
+    padding:
+      31px
+      20px
+      25px;
+  }
+
+  .final-letter-heading-meta {
+    flex-wrap: wrap;
+    gap: 7px 10px;
+    margin-bottom: 13px;
+  }
+
+  .final-letter-card h1 {
+    font-size: clamp(2.25rem, 12vw, 2.85rem) !important;
+    line-height: 1.02 !important;
+  }
+
+  .final-letter-divider {
+    margin-top: 19px !important;
+  }
+
+  .final-letter-text {
+    padding:
+      29px
+      20px
+      2px;
+  }
+
+  .final-letter-text p {
+    margin-bottom: 21px !important;
+    font-size: 0.97rem !important;
+    line-height: 1.72 !important;
+  }
+
+  .final-letter-text p.final-letter-greeting {
+    margin-bottom: 24px !important;
+    font-size: 1.28rem !important;
+    line-height: 1.46 !important;
+  }
+
+  .final-letter-emphasis {
+    margin:
+      30px
+      20px
+      0 !important;
+    padding:
+      27px
+      18px
+      22px !important;
+    border-radius: 21px !important;
+    font-size: 0.92rem !important;
+  }
+
+  .final-letter-signature {
+    margin:
+      29px
+      20px
+      0 !important;
+  }
+
+  .final-letter-smile-transition {
+    width: calc(100% - 40px) !important;
+    margin:
+      29px
+      20px
+      31px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .final-letter-heading {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .final-letter-card h1 {
+    font-size: 2.15rem !important;
+  }
+
+  .final-letter-text {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .final-letter-text p {
+    font-size: 0.93rem !important;
+  }
+
+  .final-letter-emphasis,
+  .final-letter-signature {
+    margin-left: 17px !important;
+    margin-right: 17px !important;
+  }
+
+  .final-letter-smile-transition {
+    width: calc(100% - 34px) !important;
+    margin-left: 17px !important;
+    margin-right: 17px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL LETTER — FULL DOCUMENT SCROLL FIX
+   Prevents the paper card from being compressed to 100vh.
+   ========================================================= */
+
+html:has(.final-letter-page),
+body:has(.final-letter-page),
+#root:has(.final-letter-page) {
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body:has(.final-letter-page) {
+  position: static !important;
+}
+
+.final-letter-page {
+  position: relative !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.final-letter-page:not(.final-letter-page--locked) {
+  display: block !important;
+}
+
+.final-letter-card {
+  display: block !important;
+  flex: none !important;
+  width: min(880px, calc(100vw - 42px)) !important;
+  height: max-content !important;
+  min-height: max-content !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  contain: none !important;
+}
+
+.final-letter-heading,
+.final-letter-text,
+.final-letter-emphasis,
+.final-letter-signature,
+.final-letter-smile-transition {
+  flex-shrink: 0 !important;
+}
+
+.final-letter-text {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.final-letter-text p {
+  break-inside: avoid;
+}
+
+.final-letter-page.is-transitioning {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  overflow: hidden !important;
+}
+
+body:has(.final-letter-page.is-transitioning),
+#root:has(.final-letter-page.is-transitioning) {
+  height: 100vh !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 650px) {
+  .final-letter-card {
+    width: calc(100vw - 14px) !important;
+  }
+}

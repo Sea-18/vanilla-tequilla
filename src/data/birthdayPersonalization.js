@@ -29,12 +29,19 @@ export const finalLetterContent = {
   title: "A letter from me to you",
 
   paragraphs: [
-    "Hey Vanilla Tequila…",
-    "[FINAL LETTER — your main personal emotional writing begins here.]",
-    "[FINAL LETTER — add the next paragraph here.]",
-    "[FINAL LETTER — continue your writing here.]",
-    "[FINAL LETTER — this entire placeholder will later be replaced by your own words.]",
+    "Yooooooiiiii, it’s me again… (this guy, not again, lol).",
+
+    "So, by now, u’ve explored all the pages and messages I made for u. I truly hope u liked them—and, even more, I hope they made u smile. Yeah, that cutest smile. I just want u to know that during all the conversations we had, I was genuinely the happiest man alive. Every time we watched a movie together, those were some of the best and most fun hours. I don’t know what it is with my luck, but I’ve rarely met people who are truly consistent, and u are one of them. I’m genuinely so glad I met u. U made my hardest days feel easier, and for all of that, I thank u.",
+
+    "Almost everything about u is admirable to me: your consistency in communication, your understanding, your patience, your hardworking nature, your never-give-up attitude, your little silly moments, your hair—and, more than anything, JUST U. U’ve come a long way and have been through so much. So please thank yourself for how far u’ve come, because it hasn’t been easy.",
+
+    "We’ve talked a lot, watched movies together, and shared our days and our pain—and that means a lot to me. So, thank u. I’ll always look forward to knowing more about u: about your day, your silly little hobbies, your childhood stories, your favourite movie gossip or scenes, and all the funny stories. I’ll always listen whenever u have something to say. I’ll always pray to God and wish for nothing but happiness for ya. U deserve all of it—every bit of it.",
+
+    "In the end, I just want u to know that I will always be here for you. I’ll look past your flaws, imperfections and insecurities, and accept u exactly as u are. No matter what happens now or in the future, I hope we get to spend many more birthdays together. And I promise I’m sticking with u for the next one.",
   ],
+
+  closingEmphasis:
+    "YOU’RE A GEM. NEVER FORGET HOW VALUABLE U TRULY ARE. I HOPE I NEVER LOSE U.",
 
   signature: {
     softLine: "with care,",

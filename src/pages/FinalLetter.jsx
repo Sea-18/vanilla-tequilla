@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getBirthdayAccess } from "../birthdayConfig";
 import { finalLetterContent } from "../data/birthdayPersonalization";
@@ -16,6 +16,7 @@ export default function FinalLetter() {
   const navigate = useNavigate();
   const { fadeOutSong } = useMusicPlayer();
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const letterRef = useRef(null);
 
   const {
     stops,
@@ -27,6 +28,19 @@ export default function FinalLetter() {
   } = useBirthdayJourney();
 
   const { previewMode } = getBirthdayAccess();
+
+  useEffect(() => {
+    if (!isComplete && !previewMode) return;
+
+    const focusTimer = window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      letterRef.current?.focus({ preventScroll: true });
+    }, 90);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+    };
+  }, [isComplete, previewMode]);
 
   async function enterMemeMirror() {
     if (isTransitioning) return;
@@ -55,7 +69,9 @@ export default function FinalLetter() {
         <section className="final-letter-lock-card">
           <div className="final-letter-lock-icon">🔒</div>
 
-          <p className="final-letter-label">the last page is still sealed</p>
+          <p className="final-letter-label">
+            the last page is still sealed
+          </p>
 
           <h1>A few corners are still waiting</h1>
 
@@ -118,28 +134,59 @@ export default function FinalLetter() {
         ← Back
       </Link>
 
-      <section className="final-letter-card">
+      <section
+        ref={letterRef}
+        className="final-letter-card"
+        tabIndex={-1}
+        aria-label="Final birthday letter"
+      >
         {previewMode && !isComplete && (
           <div className="final-letter-preview-badge">
             Private preview mode
           </div>
         )}
 
-        <div className="final-letter-placeholder-badge">
-          Personal letter placeholder
-        </div>
+        <div
+          className="final-letter-paper-corner final-letter-paper-corner--left"
+          aria-hidden="true"
+        />
+        <div
+          className="final-letter-paper-corner final-letter-paper-corner--right"
+          aria-hidden="true"
+        />
 
-        <div className="final-letter-emoji">🕯️</div>
+        <header className="final-letter-heading">
+          <div className="final-letter-heading-meta">
+            <p className="final-letter-label">{finalLetterContent.label}</p>
+            <span>16 August</span>
+          </div>
 
-        <p className="final-letter-label">{finalLetterContent.label}</p>
+          <h1>{finalLetterContent.title}</h1>
 
-        <h1>{finalLetterContent.title}</h1>
+          <div className="final-letter-divider" aria-hidden="true">
+            <i />
+            <span>✦</span>
+            <i />
+          </div>
+        </header>
 
         <div className="final-letter-text">
           {finalLetterContent.paragraphs.map((paragraph, index) => (
-            <p key={`${paragraph}-${index}`}>{paragraph}</p>
+            <p
+              key={`${paragraph}-${index}`}
+              className={
+                index === 0 ? "final-letter-greeting" : undefined
+              }
+              style={{ "--final-paragraph": index }}
+            >
+              {paragraph}
+            </p>
           ))}
         </div>
+
+        <blockquote className="final-letter-emphasis">
+          {finalLetterContent.closingEmphasis}
+        </blockquote>
 
         <div className="final-letter-signature">
           <span>{finalLetterContent.signature.softLine}</span>
