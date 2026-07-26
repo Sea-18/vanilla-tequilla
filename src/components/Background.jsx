@@ -5,14 +5,27 @@ export default function Background() {
 
   return (
     <>
-      <div className={`background-gradient ${weather}`}></div>
+      <div
+        className={`vt-background-gradient vt-weather-${weather}`}
+        aria-hidden="true"
+      />
 
-      <div className="stars"></div>
-      <div className="stars2"></div>
+      <div
+        className="vt-static-stars vt-static-stars--near"
+        aria-hidden="true"
+      />
 
-      <div className="glow"></div>
+      <div
+        className="vt-static-stars vt-static-stars--far"
+        aria-hidden="true"
+      />
 
-      <div className={`moon ${weather}`}></div>
+      <div className="vt-background-glow" aria-hidden="true" />
+
+      <div
+        className={`vt-full-moon vt-weather-${weather}`}
+        aria-hidden="true"
+      />
     </>
   );
 }

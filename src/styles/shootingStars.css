@@ -1,78 +1,112 @@
-/* =========================================
-   SHOOTING STARS
-========================================= */
+/* =========================================================
+   ABSOLUTE SHOOTING-STAR REMOVAL
 
-.shooting-star{
-  position:fixed;
+   This is deliberately a kill switch. Every known legacy
+   meteor/streak selector is disabled so no horizontal line,
+   V shape, duplicate star, or frozen trail can appear.
+   ========================================================= */
 
-  width:160px;
-  height:2px;
-
-  background:linear-gradient(
-    to left,
-    rgba(255,255,255,0),
-    rgba(255,255,255,.9)
-  );
-
-  border-radius:999px;
-
-  pointer-events:none;
-
-  z-index:-1;
-
-  opacity:0;
-
-  box-shadow:
-    0 0 8px white,
-    0 0 20px rgba(255,255,255,.6);
-
-  animation:shootingStar 8s linear infinite;
+.shooting-stars,
+.shooting-star,
+.vt-meteor-field,
+.vt-meteor,
+.vt-meteor-trail,
+.star1,
+.star2,
+.star3,
+[class*="shooting-star"],
+[class*="shooting_star"],
+[class*="shootingStar"],
+[class*="meteor"],
+[class*="star-streak"],
+[class*="star_streak"],
+[class*="starStreak"],
+[class*="sky-streak"],
+[class*="sky_streak"],
+[class*="skyStreak"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  transform: none !important;
+  content: none !important;
 }
 
-.star1{
-  top:15%;
-  left:85%;
-  animation-delay:0s;
+/* Stop old pseudo-element trails as well. */
+.shooting-stars::before,
+.shooting-stars::after,
+.shooting-star::before,
+.shooting-star::after,
+.vt-meteor-field::before,
+.vt-meteor-field::after,
+.vt-meteor::before,
+.vt-meteor::after,
+.vt-meteor-trail::before,
+.vt-meteor-trail::after,
+[class*="shooting-star"]::before,
+[class*="shooting-star"]::after,
+[class*="meteor"]::before,
+[class*="meteor"]::after,
+[class*="streak"]::before,
+[class*="streak"]::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  animation: none !important;
 }
 
-.star2{
-  top:35%;
-  left:90%;
-  animation-delay:3s;
+/* =========================================================
+   DECORATIVE CRESCENT REMOVAL
+
+   The full circular moon remains. Only crescent children and
+   crescent pseudo-elements are suppressed.
+   ========================================================= */
+
+.moon::before,
+.moon::after,
+.vt-full-moon::before,
+.vt-full-moon::after,
+[class*="full-moon"]::before,
+[class*="full-moon"]::after,
+[class*="fullMoon"]::before,
+[class*="fullMoon"]::after,
+[class*="background-moon"]::before,
+[class*="background-moon"]::after,
+[class*="hero-moon"]::before,
+[class*="hero-moon"]::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  animation: none !important;
 }
 
-.star3{
-  top:10%;
-  left:70%;
-  animation-delay:6s;
+.moon > span,
+.moon > i,
+.moon > em,
+.moon > b,
+.vt-full-moon > span,
+.vt-full-moon > i,
+.vt-full-moon > em,
+.vt-full-moon > b,
+[class*="full-moon"] > span,
+[class*="fullMoon"] > span {
+  display: none !important;
 }
 
-@keyframes shootingStar{
-
-0%{
-
-transform:
-translate(0,0)
-rotate(-35deg);
-
-opacity:0;
-
-}
-
-5%{
-
-opacity:1;
-
-}
-
-100%{
-
-transform:
-translate(-700px,350px)
-rotate(-35deg);
-
-opacity:0;
-
-}
-
+/*
+  Explicit decorative crescent classes are hidden.
+  Buttons and links are excluded so weather/charm controls survive.
+*/
+.crescent-moon:not(button):not(a),
+.moon-crescent:not(button):not(a),
+.decorative-crescent:not(button):not(a),
+.background-crescent:not(button):not(a),
+[class*="crescent"]:not(button):not(a):not([role="button"]) {
+  display: none !important;
 }

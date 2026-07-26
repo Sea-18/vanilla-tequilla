@@ -1,326 +1,229 @@
-/* ==========================
-   BACKGROUND
-========================== */
+/* =========================================================
+   CLEAN BACKGROUND — NO SHOOTING STARS, NO CRESCENT OVERLAY
+   ========================================================= */
 
-.background-gradient {
+.vt-background-gradient {
   position: fixed;
+  z-index: -10;
   inset: 0;
+  transition: background 1.2s ease, filter 1.2s ease;
 
   background:
-    radial-gradient(circle at top,
-      rgba(120,90,255,.18),
-      transparent 45%),
-
-    radial-gradient(circle at bottom,
-      rgba(255,170,230,.08),
-      transparent 45%),
-
+    radial-gradient(
+      circle at top,
+      rgba(120, 90, 255, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at bottom,
+      rgba(255, 170, 230, 0.08),
+      transparent 45%
+    ),
     linear-gradient(
       180deg,
       #0f1024 0%,
       #17172f 40%,
       #111120 100%
     );
-
-  z-index: -10;
 }
 
-/* Stars */
-
-/* ==========================
-   STARS
-========================== */
-
-.stars{
-
-position:fixed;
-
-inset:0;
-
-background-image:
-
-radial-gradient(white 1px,transparent 1px);
-
-background-size:80px 80px;
-
-animation:
-
-starsMove 90s linear infinite,
-
-twinkle 5s ease-in-out infinite;
-
-opacity:.4;
-
-}
-.stars2{
-
-position:fixed;
-inset:0;
-
-pointer-events:none;
-
-background-image:
-radial-gradient(white 1px,transparent 1px);
-
-animation:
-starsMove linear infinite,
-starTwinkle 5s ease-in-out infinite;
-
+.vt-background-gradient.vt-weather-rain {
+  background:
+    linear-gradient(
+      180deg,
+      #0a1225,
+      #121d33,
+      #09111f
+    );
+  filter: brightness(0.85);
 }
 
-.stars{
-
-background-size:80px 80px;
-
-opacity:.35;
-
-animation-duration:
-100s,
-5s;
-
-z-index:-9;
-
+.vt-background-gradient.vt-weather-snow {
+  background:
+    linear-gradient(
+      180deg,
+      #22344d,
+      #304766,
+      #1d2d46
+    );
+  filter: brightness(1.08);
 }
 
-.stars2{
+.vt-static-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
 
-background-size:140px 140px;
-
-opacity:.18;
-
-animation-duration:
-160s,
-8s;
-
-z-index:-8;
-
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.92) 0 1px,
+      transparent 1.4px
+    );
 }
 
-@keyframes starTwinkle{
-
-0%,100%{
-
-opacity:.18;
-
+.vt-static-stars--near {
+  z-index: -9;
+  opacity: 0.34;
+  background-size: 80px 80px;
+  animation:
+    vtStaticStarDriftNear 110s linear infinite,
+    vtStaticStarTwinkleNear 6s ease-in-out infinite;
 }
 
-50%{
-
-opacity:.45;
-
+.vt-static-stars--far {
+  z-index: -8;
+  opacity: 0.17;
+  background-size: 140px 140px;
+  animation:
+    vtStaticStarDriftFar 175s linear infinite,
+    vtStaticStarTwinkleFar 9s ease-in-out infinite;
 }
 
+.vt-background-glow {
+  position: fixed;
+  z-index: -3;
+  top: 35%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      rgba(156, 113, 255, 0.18),
+      transparent 70%
+    );
+
+  filter: blur(70px);
+  transform: translate3d(-50%, -50%, 0);
+  animation: vtBackgroundGlowPulse 8s ease-in-out infinite;
 }
 
-/* Purple glow */
+.vt-full-moon {
+  position: fixed;
+  z-index: -2;
+  top: 70px;
+  right: 80px;
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
 
-.glow{
-    position:fixed;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #fffef5 0%,
+      #f7f5e8 58%,
+      #e7e2ce 100%
+    );
 
-    left:50%;
-    top:35%;
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.92),
+    0 0 80px rgba(255, 255, 255, 0.48),
+    0 0 160px rgba(255, 255, 255, 0.2);
 
-    width:600px;
-    height:600px;
-
-    border-radius:50%;
-
-    background:
-      radial-gradient(
-        rgba(156,113,255,.18),
-        transparent 70%
-      );
-
-    filter:blur(70px);
-
-    transform:
-      translate(
-        calc(-50% + var(--mouse-x,0px)),
-        calc(-50% + var(--mouse-y,0px))
-      );
-
-    animation:glowPulse 8s ease-in-out infinite;
-
-    transition:transform .25s ease;
-
-    z-index:-3;
+  animation: vtFullMoonFloat 10s ease-in-out infinite;
+  transition: opacity 1s ease, filter 1s ease;
 }
 
-@keyframes starsMove {
+.vt-full-moon::before,
+.vt-full-moon::after {
+  display: none !important;
+  content: none !important;
+}
 
+.vt-full-moon.vt-weather-rain {
+  opacity: 0.55;
+  filter: blur(0.5px);
+}
+
+@keyframes vtStaticStarDriftNear {
   from {
-
-    transform: translateY(0);
-
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-
-    transform: translateY(-80px);
-
+    transform: translate3d(0, -80px, 0);
   }
-
 }
 
-@keyframes glowPulse {
+@keyframes vtStaticStarDriftFar {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
 
-  0% {
+  to {
+    transform: translate3d(0, -80px, 0);
+  }
+}
 
-    transform: translate(-50%,-50%) scale(1);
-
+@keyframes vtStaticStarTwinkleNear {
+  0%,
+  100% {
+    opacity: 0.24;
   }
 
   50% {
-
-    transform: translate(-50%,-50%) scale(1.15);
-
+    opacity: 0.52;
   }
+}
 
+@keyframes vtStaticStarTwinkleFar {
+  0%,
   100% {
-
-    transform: translate(-50%,-50%) scale(1);
-
+    opacity: 0.13;
   }
 
-}
-/* ==========================
-   MOON
-========================== */
-
-/* ==========================
-   MOON
-========================== */
-
-.moon{
-
-position:fixed;
-
-right:80px;
-
-top:70px;
-
-width:120px;
-
-height:120px;
-
-border-radius:50%;
-
-background:#f7f5e8;
-
-box-shadow:
-
-0 0 40px white,
-
-0 0 80px rgba(255,255,255,.5),
-
-0 0 160px rgba(255,255,255,.2);
-
-z-index:-2;
-
-animation:moonFloat 10s ease-in-out infinite;
-
+  50% {
+    opacity: 0.3;
+  }
 }
 
-@keyframes moonFloat{
+@keyframes vtBackgroundGlowPulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
 
-0%{
-
-transform:translateY(0);
-
+  50% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1.12);
+  }
 }
 
-50%{
+@keyframes vtFullMoonFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 
-transform:translateY(-10px);
-
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
 }
 
-100%{
+@media (max-width: 700px) {
+  .vt-full-moon {
+    top: 54px;
+    right: 28px;
+    width: 94px;
+    height: 94px;
+  }
 
-transform:translateY(0);
-
+  .vt-background-glow {
+    width: 430px;
+    height: 430px;
+  }
 }
 
-}
-@keyframes twinkle{
-
-0%,100%{
-
-opacity:.25;
-
-}
-
-50%{
-
-opacity:.6;
-
-}
-
-}
-/* ==========================
-   WEATHER BACKGROUNDS
-========================== */
-
-.background-gradient{
-  transition:1.2s ease;
-}
-
-.background-gradient.clear{
-
-background:
-radial-gradient(circle at top,
-rgba(120,90,255,.18),
-transparent 45%),
-
-radial-gradient(circle at bottom,
-rgba(255,170,230,.08),
-transparent 45%),
-
-linear-gradient(
-180deg,
-#0f1024 0%,
-#17172f 40%,
-#111120 100%
-);
-
-}
-
-.background-gradient.rain{
-
-background:
-linear-gradient(
-180deg,
-#0a1225,
-#121d33,
-#09111f
-);
-
-filter:brightness(.85);
-
-}
-
-.background-gradient.snow{
-
-background:
-linear-gradient(
-180deg,
-#22344d,
-#304766,
-#1d2d46
-);
-
-filter:brightness(1.08);
-
-}
-.moon{
-transition:1s ease;
-}
-
-.moon.rain{
-opacity:.55;
-filter:blur(.5px);
-}
-
-.moon.clear{
-opacity:1;
+@media (prefers-reduced-motion: reduce) {
+  .vt-static-stars,
+  .vt-background-glow,
+  .vt-full-moon {
+    animation: none;
+  }
 }
