@@ -311,7 +311,6 @@ export default function PhotocardStoryModal({
                   />
                 )}
 
-                <span aria-hidden="true">{card.emoji}</span>
               </div>
 
               <div className="pc-story-copy pc-story-copy-centered">
@@ -381,11 +380,10 @@ export default function PhotocardStoryModal({
           )}
 
           {currentStep.type === "audio" && (
-            <div className="pc-story-split pc-story-audio-layout">
-              <div className="pc-story-record" aria-hidden="true">
-                <span>{card.emoji}</span>
-              </div>
-
+            <div
+              className="pc-story-split pc-story-audio-layout"
+              style={{ gridTemplateColumns: "minmax(0, 1fr)" }}
+            >
               <div className="pc-story-copy">
                 <p>{currentStep.kicker}</p>
                 <h3>{currentStep.title}</h3>

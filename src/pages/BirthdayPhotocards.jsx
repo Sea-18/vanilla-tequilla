@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PhotocardStoryModal from "../components/PhotocardStoryModal";
 import "../styles/birthdayPhotocards.css";
@@ -6,13 +6,12 @@ import "../styles/photocardAlbumExperience.css";
 
 const photocards = [
   {
-    id: "emerald-girl",
-    emoji: "💚",
-    title: "Emerald Girl",
+    id: "Birthdayyy-girl",
+    title: "Birthdayyy Girl",
     type: "Profile Card",
     frontText: "Vanilla Tequila",
     backTitle: "Favorite Color",
-    backText: "Emerald green — because soft things can still glow like royalty.",
+    backText: "Hope u smile a lot today like a lot, and hoping that 19 treats u better than 18.",
     tag: "emerald",
     rarity: "signature",
     storyTheme: "emerald",
@@ -23,32 +22,30 @@ const photocards = [
         type: "intro",
         kicker: "profile card",
         title: "Emerald Girl",
-        text: "This card starts the album with her color — emerald green, soft but powerful.",
+        text: "This card starts the album with your fav  color — emerald green.",
       },
       {
         type: "gallery",
         kicker: "placeholder visuals",
         title: "Emerald glow board",
-        text: "Later, this can show emerald aesthetic pictures, outfit references, or anything that feels like her.",
-        frames: ["emerald light", "soft glow", "green aura"],
+        text: "Hmmm some absolutely fantastic looking pics.",
+        frames
       },
       {
         type: "note",
         kicker: "final note",
-        title: "Favorite Color",
-        text: "Emerald green — because soft things can still glow like royalty.",
+        title: "Favorite Day",
+        text: "Hope u smile a lot today like a lot, and hoping that 19 treats u better than 18.",
       },
     ],
   },
   {
     id: "no-way-back",
-    emoji: "🎧",
     title: "No Way Back",
     type: "Song Card",
-    frontText: "ENHYPEN Mode",
     backTitle: "Favorite Song",
     backText:
-      "For comeback energy, stage lights, and the feeling of choosing yourself again.",
+      "Had to add this song, cuz u just love it that much.",
     tag: "k-pop",
     rarity: "rare",
     storyTheme: "emerald",
@@ -59,87 +56,50 @@ const photocards = [
         type: "intro",
         kicker: "song card",
         title: "No Way Back",
-        text: "A comeback-energy card for stage lights, confidence, and main character energy.",
+        text: "Hmmm your favourite song and group- ENHYPEN.",
       },
       {
         type: "video",
         kicker: "enhypen clip 01",
-        title: "Performance Clip Slot",
-        text: "Later, your first ENHYPEN performance clip for No Way Back will appear here.",
+        title: "Performance Clip ",
+        text: "Enjoyyyy.",
         assetLabel: "ENHYPEN clip 01 goes here",
       },
       {
         type: "video",
         kicker: "enhypen clip 02",
-        title: "Second Performance Slot",
-        text: "Later, your second ENHYPEN performance clip will appear here.",
+        title: "Performance Clip",
+        text: "Enjoooyy 2x",
         assetLabel: "ENHYPEN clip 02 goes here",
       },
       {
         type: "gallery",
         kicker: "enhypen gallery",
         title: "ENHYPEN Picture Wall",
-        text: "Later, this slide will show ENHYPEN pictures before the final note.",
+        text: "",
         frames: ["ENHYPEN pic 01", "ENHYPEN pic 02", "ENHYPEN pic 03"],
       },
       {
         type: "audio",
         kicker: "audio placeholder",
-        title: "No Way Back Audio Slot",
-        text: "When you provide the audio file, this step will become a real playable song moment.",
+        title: "No Way Back ",
+        text: "Hereee iss the song, ain't no way. I'm gonna miss the song",
       },
       {
         type: "note",
         kicker: "final note",
         title: "Favorite Song",
-        text: "For comeback energy, stage lights, and the feeling of choosing yourself again.",
-      },
-    ],
-  },
-  {
-    id: "moonstruck",
-    emoji: "🌙",
-    title: "Moonstruck",
-    type: "Song Card",
-    frontText: "Moonlight Track",
-    backTitle: "Soft Night Song",
-    backText: "For quiet nights, late thoughts, and moonlight comfort.",
-    tag: "night",
-    rarity: "rare",
-    storyTheme: "violet",
-    coverImage: "/story-assets/enhypen/moonstruck-cover.jpg",
-    unlocked: true,
-    story: [
-      {
-        type: "intro",
-        kicker: "moonlight card",
-        title: "Moonstruck",
-        text: "Soft night romance, late thoughts, moonlight comfort, and ENHYPEN mood.",
-      },
-      {
-        type: "gallery",
-        kicker: "placeholder visuals",
-        title: "Moonlight scene",
-        text: "Later, this can hold moon photos, night-sky clips, or soft visuals.",
-        frames: ["moon", "stars", "soft night"],
-      },
-      {
-        type: "note",
-        kicker: "final note",
-        title: "Soft Night Song",
-        text: "For quiet nights, late thoughts, and moonlight comfort.",
+        text: "It truly is a banger song. I Don't listen to K-pop songs but damn U made me lol.",
       },
     ],
   },
   {
     id: "britney-card",
-    emoji: "⭐",
     title: "Britney Mode",
     type: "Artist Card",
-    frontText: "Pop Princess Energy",
     backTitle: "Favorite Artist",
     backText:
-      "For dramatic entrances, sparkle confidence, and walking like the chorus just started.",
+      "Hmm guess what? Britney spears is one of my fav artist as well hehehe.",
     tag: "britney",
     rarity: "glow",
     storyTheme: "pink",
@@ -150,52 +110,51 @@ const photocards = [
         type: "intro",
         kicker: "artist card",
         title: "Britney Mode",
-        text: "Pop-star confidence, stage sparkle, and dramatic entrance energy.",
+        text: "Oooppss. I did it again...",
       },
       {
         type: "video",
         kicker: "britney clip 01",
-        title: "Performance Clip Slot",
-        text: "Later, your first Britney performance clip can appear here.",
+        title: "Performance Clip ",
+        text: "I wanna go..",
         assetLabel: "Britney clip 01 goes here",
       },
       {
         type: "video",
         kicker: "britney clip 02",
-        title: "Second Performance Slot",
-        text: "Later, your second Britney performance clip can appear here.",
+        title: "Performance Clip",
+        text: "Britney mata ki jai 🥀🥀",
         assetLabel: "Britney clip 02 goes here",
       },
       {
         type: "gallery",
         kicker: "britney gallery",
         title: "Britney Picture Wall",
-        text: "Later, this slide will show Britney pictures before the song and final note.",
+        text: "😁😁",
         frames: ["Britney pic 01", "Britney pic 02", "Britney pic 03"],
       },
       {
         type: "audio",
         kicker: "audio placeholder",
         title: "Britney Song Slot",
-        text: "When you provide the audio, this step becomes the actual clickable song moment.",
+        text: "My fav britney song ngl",
       },
       {
         type: "note",
         kicker: "final note",
         title: "Favorite Artist",
-        text: "For dramatic entrances, sparkle confidence, and walking like the chorus just started.",
+        text: "Hmm guess what? Britney spears is one of my fav artist as well hehehe.",
       },
     ],
   },
   {
     id: "katseye-card",
-    emoji: "💎",
+    
     title: "KATSEYE",
     type: "K-pop Group Card",
-    frontText: "Girl Group Energy",
     backTitle: "KATSEYE Mode",
     backText:
-      "For sharp stage presence, cool girl energy, and a photocard that feels like it belongs in a real album.",
+      "hmmm your fav group.. I love there fashion sense ngl. ",
     tag: "katseye",
     rarity: "glow",
     storyTheme: "emerald",
@@ -206,43 +165,42 @@ const photocards = [
         type: "intro",
         kicker: "k-pop group card",
         title: "KATSEYE",
-        text: "A stylish K-pop group card with performance clips, picture-wall energy, and a final note.",
+        text: "Fortunatley, I've heard of this K-pop Group before😭😭",
       },
       {
         type: "video",
         kicker: "katseye clip 01",
-        title: "Performance Clip Slot",
-        text: "Later, your first KATSEYE performance clip can appear here.",
+        title: "Performance Clip",
+        text: "enjoooyyy.",
         assetLabel: "KATSEYE clip 01 goes here",
       },
       {
         type: "video",
         kicker: "katseye clip 02",
-        title: "Second Performance Slot",
-        text: "Later, your second KATSEYE performance clip can appear here.",
+        title: "Performance Clip",
+        text: "Idk many katseye references so i can't add any text here 💔😭",
         assetLabel: "KATSEYE clip 02 goes here",
       },
       {
         type: "gallery",
         kicker: "katseye gallery",
         title: "KATSEYE Picture Wall",
-        text: "Later, this slide will show KATSEYE pictures before the final note.",
+        text: "Well Well Well",
         frames: ["KATSEYE pic 01", "KATSEYE pic 02", "KATSEYE pic 03"],
       },
       {
         type: "note",
         kicker: "final note",
         title: "KATSEYE Mode",
-        text: "For sharp stage presence, cool girl energy, and a photocard that feels like it belongs in a real album.",
+        text: "hmmm your fav group.. I love there fashion sense ngl.",
       },
     ],
   },
   {
     id: "white-rose",
-    emoji: "🤍",
+    
     title: "White Rose",
     type: "Flower Card",
-    frontText: "Soft Bloom",
     backTitle: "Favorite Flower",
     backText: "White roses — gentle, elegant, and dramatic in the prettiest way.",
     tag: "white rose",
@@ -255,13 +213,13 @@ const photocards = [
         type: "intro",
         kicker: "flower card",
         title: "White Rose",
-        text: "A soft garden-card for her favorite flower: white roses.",
+        text: "yourrr favorite flower: white roses.",
       },
       {
         type: "gallery",
         kicker: "image placeholders",
         title: "White Rose Garden",
-        text: "Later, this will show real white rose garden pictures before the final note appears.",
+        text: "It's really a shame that I can't give u one of these in person 💔💔",
         frames: ["white rose 01", "white rose 02", "garden"],
       },
       {
@@ -274,13 +232,11 @@ const photocards = [
   },
   {
     id: "harry-potter",
-    emoji: "⚡",
     title: "Magic Rewatcher",
     type: "Series Card",
-    frontText: "5x Rewatch Club",
     backTitle: "Harry Potter Girl",
     backText:
-      "Some worlds feel like home, so obviously she had to visit them five times.",
+      "It's crazy that u have watched harry pottaaa five times, I haven't watched it once😭😭😭.",
     tag: "magic",
     rarity: "legendary",
     storyTheme: "violet",
@@ -291,189 +247,46 @@ const photocards = [
         type: "intro",
         kicker: "magic card",
         title: "Magic Rewatcher",
-        text: "A small magical corner for the girl who rewatched Harry Potter five times.",
+        text: "A small corner for the diva who rewatched Harry Pottttaaaaaaaaa five times.",
       },
       {
         type: "video",
         kicker: "harry potter clip 01",
-        title: "Magic Clip Slot",
-        text: "Later, your first Harry Potter clip can appear here.",
+        title: "Magic Clip",
+        text: "Wingardium leviosa (I literally dk what this means😁).",
         assetLabel: "Harry Potter clip 01 goes here",
       },
       {
         type: "video",
         kicker: "harry potter clip 02",
-        title: "Second Magic Clip Slot",
-        text: "Later, your second Harry Potter clip can appear here.",
+        title: "Magic Clip",
+        text: "Nitwit! Blubber! Oddment! Tweak! (don't ask how ik this lol😂)",
         assetLabel: "Harry Potter clip 02 goes here",
       },
       {
         type: "gallery",
         kicker: "magic placeholders",
         title: "Comfort World",
-        text: "Later, this can show magical-school visuals, stars, letters, or castle-style scenes.",
+        text: "hmmm well some pics, what else?",
         frames: ["spell", "castle", "stars"],
       },
       {
         type: "note",
         kicker: "final note",
         title: "Harry Potter Girl",
-        text: "Some worlds feel like home, so obviously she had to visit them five times.",
-      },
-    ],
-  },
-  {
-    id: "jaguar-tiger",
-    emoji: "🐆",
-    title: "Wild Heart",
-    type: "Animal Card",
-    frontText: "Jaguar / Tiger",
-    backTitle: "Favorite Animals",
-    backText:
-      "Soft-hearted, but the favorite animals are literally jaguars and tigers. Iconic.",
-    tag: "wild",
-    rarity: "rare",
-    storyTheme: "emerald",
-    coverImage: "/story-assets/wild-heart/cover.jpg",
-    unlocked: true,
-    story: [
-      {
-        type: "intro",
-        kicker: "animal card",
-        title: "Wild Heart",
-        text: "For the soft-hearted girl whose favorite animals are jaguars and tigers.",
-      },
-      {
-        type: "gallery",
-        kicker: "wild visuals",
-        title: "Jaguars and Tigers",
-        text: "Later, this can show her favorite animal visuals in a cinematic way.",
-        frames: ["jaguar", "tiger", "wild heart"],
-      },
-      {
-        type: "note",
-        kicker: "final note",
-        title: "Favorite Animals",
-        text: "Soft-hearted, but the favorite animals are literally jaguars and tigers. Iconic.",
-      },
-    ],
-  },
-  {
-    id: "bike-scene",
-    emoji: "🏍️",
-    title: "Bike Scene",
-    type: "Drama Card",
-    frontText: "Night Ride",
-    backTitle: "Main Character Escape",
-    backText: "No destination. Just wind, music, and a scene that looks like freedom.",
-    tag: "bike",
-    rarity: "cinematic",
-    storyTheme: "blue",
-    coverImage: "/story-assets/bike/cover.jpg",
-    unlocked: true,
-    story: [
-      {
-        type: "intro",
-        kicker: "bike card",
-        title: "Bike Scene",
-        text: "Because she likes bikes, she deserves a cinematic night ride scene.",
-      },
-      {
-        type: "video",
-        kicker: "clip placeholder",
-        title: "Night Ride Clip Slot",
-        text: "Later, your bike or night-road clip can appear here.",
-        assetLabel: "bike/night road clip goes here",
-      },
-      {
-        type: "note",
-        kicker: "final note",
-        title: "Main Character Escape",
-        text: "No destination. Just wind, music, and a scene that looks like freedom.",
-      },
-    ],
-  },
-  {
-    id: "dinner-card",
-    emoji: "🍜",
-    title: "Dinner Reminder",
-    type: "Inside Joke",
-    frontText: "Never Eats Dinner",
-    backTitle: "Official Warning",
-    backText:
-      "This photocard is legally allowed to appear whenever she skips dinner.",
-    tag: "joke",
-    rarity: "chaos",
-    storyTheme: "emerald",
-    coverImage: "/story-assets/inside-jokes/dinner-cover.jpg",
-    unlocked: true,
-    story: [
-      {
-        type: "intro",
-        kicker: "inside joke",
-        title: "Never Eats Dinner",
-        text: "A very serious, very official dinner reminder card.",
-      },
-      {
-        type: "gallery",
-        kicker: "food scene placeholders",
-        title: "Emergency Dinner Department",
-        text: "Later, this can show ramen/food images or a funny custom graphic.",
-        frames: ["ramen", "dinner", "warning"],
-      },
-      {
-        type: "note",
-        kicker: "final note",
-        title: "Official Warning",
-        text: "This photocard is legally allowed to appear whenever she skips dinner.",
-      },
-    ],
-  },
-  {
-    id: "tcs-card",
-    emoji: "💼",
-    title: "T.C.C.",
-    type: "Inside Joke",
-    frontText: "Tata Consultancy Cervices",
-    backTitle: "Corporate Chaos",
-    backText:
-      "A highly professional department for emotional damage, eye contact, and unserious drama.",
-    tag: "joke",
-    rarity: "chaos",
-    storyTheme: "blue",
-    coverImage: "/story-assets/inside-jokes/tcs-cover.jpg",
-    unlocked: true,
-    story: [
-      {
-        type: "intro",
-        kicker: "inside joke",
-        title: "Tata Consultancy Cervices",
-        text: "A corporate department for emotional damage, unserious drama, and eye contact.",
-      },
-      {
-        type: "video",
-        kicker: "office chaos placeholder",
-        title: "Corporate Drama Slot",
-        text: "Later, this can become a fake office-romcom clip or funny graphic.",
-        assetLabel: "T.C.C. office chaos clip goes here",
-      },
-      {
-        type: "note",
-        kicker: "final note",
-        title: "Corporate Chaos",
-        text: "A highly professional department for emotional damage, eye contact, and unserious drama.",
+        text: "It's crazy that u have watched harry pottaaa five times, I haven't watched it once😭😭😭.",
       },
     ],
   },
 {
   id: "top-ten-songs",
-  emoji: "🎼",
+
   title: "Top 10 Songs",
   type: "Playlist Card",
   frontText: "Her Playlist",
   backTitle: "Random Song Picker",
   backText:
-    "A tiny playlist roulette that picks one song from her actual top 10.",
+    "A tiny playlist roulette that picks one song from your top 10.",
   tag: "playlist",
   rarity: "glow",
   storyTheme: "emerald",
@@ -484,13 +297,13 @@ const photocards = [
       type: "intro",
       kicker: "playlist card",
       title: "Her Top 10 Songs",
-      text: "This card holds her actual top 10 songs. Tap through and let fate pick one.",
+      text: "This card holds your top 10 songs. Tap through and let fate pick one.",
     },
     {
       type: "randomizer",
       kicker: "playlist roulette",
-      title: "Pick Her Song",
-      text: "Press the button and one song from her top 10 will be chosen randomly. Later, when you add the audio files, the selected song will start playing too.",
+      title: "Pick Your Song",
+      text: "Press the button and one song from your top 10 will be chosen randomly.",
       songs: [
         {
           title: "No Way Back",
@@ -557,8 +370,8 @@ const photocards = [
     {
       type: "note",
       kicker: "final note",
-      title: "Her Playlist",
-      text: "Ten songs, one random mood, and a tiny private concert button made just for her.",
+      title: "Your Playlist",
+      text: "GOODDDDD, these songs are so peak btw, especially STEREO LOVE. Man that is truly a vibe of all time🤩😁.",
     },
   ],
 },
@@ -587,7 +400,7 @@ const photocards = [
         type: "note",
         kicker: "locked until birthday",
         title: "16 Aug 2026",
-        text: "This card opens only when the birthday letter is ready. The seal is still sleeping.",
+        text: "This card opens only when the birthday letter is ready...",
       },
     ],
   },
@@ -613,7 +426,6 @@ function CardCoverArtwork({ card }) {
       )}
 
       <div className="card-cover-placeholder" aria-hidden="true">
-        <span>{card.emoji}</span>
         <small>photo placeholder</small>
       </div>
     </div>
@@ -621,9 +433,7 @@ function CardCoverArtwork({ card }) {
 }
 
 export default function BirthdayPhotocards() {
-  const [activeCard, setActiveCard] = useState(photocards[0]);
   const [storyCard, setStoryCard] = useState(null);
-  const albumGridRef = useRef(null);
 
   const displayStats = useMemo(() => {
     const unlockedCount = photocards.filter((card) => card.unlocked).length;
@@ -638,15 +448,7 @@ export default function BirthdayPhotocards() {
   }, []);
 
   function openCard(card) {
-    setActiveCard(card);
     setStoryCard(card);
-  }
-
-  function scrollToAlbum() {
-    albumGridRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
   }
 
   return (
@@ -670,9 +472,7 @@ export default function BirthdayPhotocards() {
         <div className="white-rose-mark">♡</div>
 
         <p className="photocard-hero-text">
-          A collectible album of her favorite things, tiny inside jokes,
-          K-pop-style cards, white rose details, emerald foil shine, and locked
-          birthday surprises.
+          A silly little collection of photocards.. just some personal touch.
         </p>
 
         <div className="album-stats">
@@ -685,76 +485,10 @@ export default function BirthdayPhotocards() {
         </div>
       </section>
 
-      <section className="album-showcase" aria-label="Selected photocard">
-        <article
-          className="album-preview-card album-cover-card"
-          aria-live="polite"
-        >
-          <div className="preview-card-shine"></div>
 
-          <div className="preview-card-header">
-            <span>{activeCard.type}</span>
-            <span>{activeCard.rarity}</span>
-          </div>
-
-          <div className="album-preview-art">
-            <CardCoverArtwork key={activeCard.id} card={activeCard} />
-          </div>
-
-          <div className="album-preview-copy">
-            <div className="preview-emoji">{activeCard.emoji}</div>
-
-            <h2>{activeCard.title}</h2>
-
-            <p>
-              {activeCard.unlocked
-                ? activeCard.backText
-                : "Locked collectible. This one is waiting for the birthday update."}
-            </p>
-
-            <div className="album-preview-meta">
-              <small>#{activeCard.tag}</small>
-
-              <button type="button" onClick={() => openCard(activeCard)}>
-                Open this card →
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <div className="album-note">
-          <span className="album-note-kicker">collector console</span>
-          <h2>Tap. Reveal. Collect.</h2>
-
-          <p>
-            Every card keeps its current story, jokes, music moments and
-            surprises. The album now simply feels more like a physical
-            collection and is easier to explore on both laptops and phones.
-          </p>
-
-          <div className="album-note-actions">
-            <button type="button" onClick={scrollToAlbum}>
-              Open the album
-            </button>
-
-            <span>{photocards.length} cards inside</span>
-          </div>
-
-          <div className="collection-progress">
-            <div>
-              <span>Story mode base</span>
-              <strong>Ready</strong>
-            </div>
-            <div className="progress-track">
-              <span></span>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section
         className="photocard-grid-section"
-        ref={albumGridRef}
         aria-labelledby="photocard-grid-title"
       >
         <header className="photocard-grid-heading">
@@ -763,16 +497,12 @@ export default function BirthdayPhotocards() {
             <h2 id="photocard-grid-title">Choose a card to open</h2>
           </div>
 
-          <p>
-            Hover or focus to preview it above. Tap any card to enter its
-            existing mini story.
-          </p>
+          <p>Tap any card to enter its existing mini story.</p>
         </header>
 
         <div className="photocard-grid">
           {photocards.map((card, index) => {
             const tiltPattern = [-2.2, 1.4, -0.8, 2, -1.4];
-            const isActive = activeCard.id === card.id;
 
             return (
               <button
@@ -780,14 +510,11 @@ export default function BirthdayPhotocards() {
                 type="button"
                 className={`photocard card-${card.id} ${
                   card.unlocked ? "" : "locked"
-                } ${isActive ? "is-selected" : ""}`}
+                }`}
                 style={{
                   "--card-tilt": `${tiltPattern[index % tiltPattern.length]}deg`,
                 }}
                 aria-label={`Open ${card.title}`}
-                aria-pressed={isActive}
-                onMouseEnter={() => setActiveCard(card)}
-                onFocus={() => setActiveCard(card)}
                 onClick={() => openCard(card)}
               >
                 <div className="photocard-inner">
@@ -805,7 +532,6 @@ export default function BirthdayPhotocards() {
                     </div>
 
                     <div className="front-image-content">
-                      <div className="tiny-card-icon">{card.emoji}</div>
                       <h2>{card.title}</h2>
                       <p>{card.frontText}</p>
                     </div>
@@ -823,7 +549,6 @@ export default function BirthdayPhotocards() {
         card={storyCard}
         cards={photocards}
         onCardChange={(nextCard) => {
-          setActiveCard(nextCard);
           setStoryCard(nextCard);
         }}
         onClose={() => setStoryCard(null)}

@@ -1129,3 +1129,27 @@
     font-size: 0.78rem;
   }
 }
+
+/* =========================================================
+   PHOTOCARD CLEANUP
+   The large selected-card showcase was removed from JSX.
+   These guards prevent any old emoji wrappers from appearing.
+   ========================================================= */
+
+.album-showcase,
+.preview-emoji,
+.tiny-card-icon {
+  display: none !important;
+}
+
+.photocard-grid-section {
+  margin-top: 48px;
+}
+
+.card-cover-placeholder {
+  gap: 0;
+}
+
+.card-cover-placeholder > span {
+  display: none !important;
+}
