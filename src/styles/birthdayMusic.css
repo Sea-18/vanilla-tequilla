@@ -1924,3 +1924,155 @@
     display: none;
   }
 }
+
+/* =========================================================
+   FINAL MUSIC COVER THUMBNAILS
+   Four-column card layout: rank, artwork, text, play button.
+   ========================================================= */
+
+.top-song-card {
+  min-height: 108px;
+  grid-template-columns: 48px 72px minmax(0, 1fr) 42px !important;
+  gap: 15px !important;
+  color: #f5fff9;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.song-cover {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  overflow: hidden;
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(110, 255, 190, 0.22), transparent 55%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(206, 255, 233, 0.22);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+.song-cover img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 260ms ease, filter 260ms ease;
+}
+
+.song-cover::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "♪";
+  display: grid;
+  place-items: center;
+  color: rgba(228, 255, 242, 0.74);
+  font-size: 1.3rem;
+}
+
+.song-cover:not(.is-missing) img + * {
+  display: none;
+}
+
+.top-song-card:hover .song-cover img {
+  transform: scale(1.055);
+  filter: brightness(1.06) saturate(1.05);
+}
+
+.song-card-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  align-self: center;
+}
+
+.song-card-copy h3 {
+  color: #f8fffb;
+  font-size: clamp(1.08rem, 1.7vw, 1.34rem);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
+}
+
+.song-card-copy p {
+  margin-top: 5px;
+  color: rgba(235, 255, 246, 0.68);
+  font-size: 0.86rem;
+}
+
+.song-card-mood {
+  display: block;
+  margin-top: 5px;
+  overflow: hidden;
+  color: rgba(181, 255, 218, 0.58);
+  font-size: 0.69rem;
+  font-style: italic;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-play-symbol {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  font-size: 0.9rem !important;
+}
+
+@media (max-width: 760px) {
+  .top-song-card {
+    min-height: 94px;
+    grid-template-columns: 44px 58px minmax(0, 1fr) 34px !important;
+    gap: 11px !important;
+    padding: 13px 14px;
+  }
+
+  .song-cover {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+    border-radius: 16px;
+  }
+
+  .song-play-symbol {
+    grid-column: auto !important;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 430px) {
+  .top-song-card {
+    grid-template-columns: 40px 52px minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .song-cover {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .song-play-symbol {
+    display: none;
+  }
+
+  .song-card-copy h3 {
+    font-size: 1rem;
+  }
+
+  .song-card-mood {
+    display: none;
+  }
+}

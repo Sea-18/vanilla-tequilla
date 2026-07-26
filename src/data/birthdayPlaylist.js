@@ -4,125 +4,189 @@ export const birthdayPlaylist = [
     artist: "ENHYPEN",
     mood: "the song that u successfully made me remember",
     audioSrc: "/music/no-way-back.mp3",
+    coverSrc: "/music-covers/no-way-back.jpg",
   },
   {
     title: "Moonstruck",
     artist: "ENHYPEN",
-   
     audioSrc: "/music/moonstruck.mp3",
+    coverSrc: "/music-covers/moonstruck.jpg",
   },
   {
     title: "Stereo Love",
     artist: "Edward Maya & Vika Jigulina",
     mood: "absolute vibe",
     audioSrc: "/music/stereo-love.mp3",
+    coverSrc: "/music-covers/stereo-love.jpg",
   },
   {
     title: "Chaconne",
     artist: "ENHYPEN",
-   
     audioSrc: "/music/chaconne.mp3",
+    coverSrc: "/music-covers/chaconne.jpg",
   },
   {
     title: "All The Stars",
     artist: "Kendrick Lamar & SZA",
     mood: "GOAT",
     audioSrc: "/music/all-the-stars.mp3",
+    coverSrc: "/music-covers/all-the-stars.jpg",
   },
   {
     title: "Lose My Mind",
     artist: "Don Toliver & Doja Cat",
-    
     audioSrc: "/music/lose-my-mind.mp3",
+    coverSrc: "/music-covers/lose-my-mind.jpg",
   },
   {
     title: "Blind",
     artist: "ATEEZ",
-    
     audioSrc: "/music/blind.mp3",
+    coverSrc: "/music-covers/ateez.jpg",
   },
   {
     title: "Halazia",
     artist: "ATEEZ",
-    
     audioSrc: "/music/halazia.mp3",
+    coverSrc: "/music-covers/halazia.jpg",
   },
   {
     title: "Bad Girls Like You",
     artist: "Tobii",
-    
     audioSrc: "/music/bad-girls-like-you.mp3",
+    coverSrc: "/music-covers/bad-girl-likes-you.jpg",
   },
   {
     title: "Fire",
     artist: "SEVENTEEN",
-   
     audioSrc: "/music/fire.mp3",
+    coverSrc: "/music-covers/fire.jpg",
   },
   {
     title: "See You Again",
     artist: "Tyler, The Creator & Kali Uchis",
-    
     audioSrc: "/music/see-you-again.mp3",
+    coverSrc: "/music-covers/see-you-again.jpg",
   },
   {
     title: "Phone Numbers",
     artist: "Dominic Fike & Kenny Beats",
-    
     audioSrc: "/music/phone-numbers.mp3",
+    coverSrc: "/music-covers/phone-numbers.jpg",
   },
   {
     title: "Moonlight",
     artist: "Chase Atlantic",
-  
     audioSrc: "/music/moonlight.mp3",
+    coverSrc: "/music-covers/moonlight.jpg",
   },
   {
     title: "Float 2.0",
     artist: "Kairo Keyz & Thiago Sub",
-   
     audioSrc: "/music/float-2.mp3",
+    coverSrc: "/music-covers/float-2.jpg",
   },
   {
     title: "Yellow",
     artist: "Coldplay",
-    
     audioSrc: "/music/yellow.mp3",
+    coverSrc: "/music-covers/yellow.jpg",
   },
   {
     title: "I Wanna Be Yours",
     artist: "Arctic Monkeys",
-   
     audioSrc: "/music/i-wanna-be-yours.mp3",
+    coverSrc: "/music-covers/i-wanna-be-yours.jpg",
   },
   {
     title: "Oops!... I Did It Again",
     artist: "Britney Spears",
-  
     audioSrc: "/music/oops-i-did-it-again.mp3",
+    coverSrc: "/music-covers/oops-i-did-it-again.jpg",
   },
   {
     title: "All The Things She Said",
     artist: "t.A.T.u.",
-    
     audioSrc: "/music/all-the-things-she-said.mp3",
+    coverSrc: "/music-covers/all-the-things-she-said.jpg",
   },
   {
     title: "The Sweet Escape",
     artist: "Gwen Stefani & Akon",
-   
     audioSrc: "/music/the-sweet-escape.mp3",
+    coverSrc: "/music-covers/the-sweet-escape.jpg",
   },
   {
     title: "...Baby One More Time",
     artist: "Britney Spears",
     mood: "classic Britney",
     audioSrc: "/music/baby-one-more-time.mp3",
+    coverSrc: "/music-covers/baby-one-more-time.jpg",
   },
   {
     title: "Gimme More",
     artist: "Britney Spears",
-    
     audioSrc: "/music/gimme-more.mp3",
+    coverSrc: "/music-covers/gimme-more.jpg",
+  },
+  {
+    title: "Cooler Than Me",
+    artist: "Mike Posner",
+    audioSrc: "/music/cooler-than-me.mp3",
+    coverSrc: "/music-covers/cooler-than-me.jpg",
+  },
+  {
+    title: "Unwritten",
+    artist: "Natasha Bedingfield",
+    audioSrc: "/music/unwritten.mp3",
+    coverSrc: "/music-covers/unwritten.jpg",
+  },
+  {
+    title: "Just the Way You Are",
+    artist: "Milky",
+    audioSrc: "/music/just-the-way-you-are.mp3",
+    coverSrc: "/music-covers/just-the-way-you-are.jpg",
+  },
+  {
+    title: "Promiscuous",
+    artist: "Nelly Furtado & Timbaland",
+    audioSrc: "/music/promiscuous.mp3",
+    coverSrc: "/music-covers/promiscuous.jpg",
+  },
+  {
+    title: "Dracula",
+    artist: "Tame Impala",
+    audioSrc: "/music/dracula.mp3",
+    coverSrc: "/music-covers/dracula.jpg",
+  },
+  {
+    title: "Imposter Syndrome",
+    artist: "Sydney Gish",
+    audioSrc: "/music/imposter-syndrome.mp3",
+    coverSrc: "/music-covers/imposter-syndrome.jpg",
+  },
+  {
+    title: "Every Breath You Take",
+    artist: "The Police",
+    audioSrc: "/music/every-breath-you-take.mp3",
+    coverSrc: "/music-covers/every-breath-you-take.jpg",
+  },
+  {
+    title: "Meet Me Halfway",
+    artist: "Black Eyed Peas",
+    audioSrc: "/music/meet-me-halfway.mp3",
+    coverSrc: "/music-covers/meet-me-halfway.jpg",
+  },
+  {
+    title: "Young and Beautiful",
+    artist: "Lana Del Rey",
+    audioSrc: "/music/young-and-beautiful.mp3",
+    coverSrc: "/music-covers/young-and-beautiful.jpg",
+  },
+  {
+    title: "Something About You",
+    artist: "Eyedress",
+    audioSrc: "/music/something-about-you.mp3",
+    coverSrc: "/music-covers/something-about-you.jpg",
   },
 ];

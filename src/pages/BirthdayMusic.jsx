@@ -262,9 +262,17 @@ export default function BirthdayMusic() {
   {String(index + 1).padStart(2, "0")}
 </span>
 
-<div className="song-cover">
+<div className="song-cover" aria-hidden="true">
   {song.coverSrc ? (
-    <img src={song.coverSrc} alt="" loading="lazy" />
+    <img
+      src={song.coverSrc}
+      alt=""
+      loading="lazy"
+      onError={(event) => {
+        event.currentTarget.style.display = "none";
+        event.currentTarget.parentElement?.classList.add("is-missing");
+      }}
+    />
   ) : (
     <span>♪</span>
   )}
@@ -273,7 +281,9 @@ export default function BirthdayMusic() {
 <div className="song-card-copy">
   <h3>{song.title}</h3>
   <p>{song.artist}</p>
-  <span className="song-card-mood">{song.mood}</span>
+  {song.mood && (
+    <span className="song-card-mood">{song.mood}</span>
+  )}
 </div>
 
 <small className="song-play-symbol">♪</small>
