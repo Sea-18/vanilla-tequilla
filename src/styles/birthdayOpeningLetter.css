@@ -1148,3 +1148,302 @@
     font-size: 0.94rem;
   }
 }
+
+
+/* =========================================================
+   OPENING LETTER — FLORAL PAPER EDITION
+   Envelope/opening animation remains unchanged.
+   ========================================================= */
+
+.birthday-opening-page--open {
+  place-items: start center !important;
+  padding:
+    clamp(54px, 7vw, 90px)
+    clamp(10px, 3vw, 28px)
+    clamp(100px, 10vw, 145px) !important;
+}
+
+.birthday-opening-letter-shell {
+  width: min(860px, 100%) !important;
+  perspective: 1400px;
+}
+
+.birthday-opening-letter {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 941 / 1672;
+  overflow: hidden;
+  border: 1px solid rgba(87, 103, 73, 0.18) !important;
+  border-radius: clamp(25px, 4vw, 40px) !important;
+  color: #283f34 !important;
+  background-color: #fffdf8 !important;
+  background-image:
+    url("/story-assets/opening-letter/floral-paper.webp") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  box-shadow:
+    0 42px 125px rgba(0, 0, 0, 0.54),
+    0 0 42px rgba(120, 255, 185, 0.08),
+    inset 0 1px rgba(255, 255, 255, 0.92) !important;
+  transform-origin: center top;
+}
+
+.birthday-opening-letter::before,
+.birthday-opening-letter::after,
+.birthday-opening-paper-corner {
+  display: none !important;
+}
+
+.birthday-opening-letter header {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding:
+    clamp(100px, 14vw, 138px)
+    clamp(68px, 11vw, 100px)
+    18px !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: center;
+}
+
+.birthday-opening-letter header > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.birthday-opening-letter header p {
+  color: #337050 !important;
+  font-size: 0.69rem !important;
+  letter-spacing: 0.2em !important;
+}
+
+.birthday-opening-letter header small {
+  color: rgba(48, 86, 65, 0.52) !important;
+  font-size: 0.78rem !important;
+}
+
+.birthday-opening-letter header > span {
+  color: rgba(45, 75, 59, 0.62) !important;
+  font-size: 0.97rem !important;
+}
+
+.birthday-opening-letter-copy {
+  position: relative;
+  z-index: 2;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding:
+    22px
+    clamp(72px, 12vw, 108px)
+    12px !important;
+}
+
+.birthday-opening-letter-copy p {
+  max-width: 670px;
+  margin:
+    0
+    auto
+    clamp(18px, 2.7vw, 25px) !important;
+  color: #2d4338 !important;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    "Baskerville Old Face",
+    Georgia,
+    serif;
+  font-size: clamp(0.98rem, 1.75vw, 1.12rem) !important;
+  font-weight: 400;
+  line-height: 1.78 !important;
+  letter-spacing: 0.006em;
+  text-wrap: pretty;
+}
+
+.birthday-opening-letter-copy p:first-child {
+  margin-bottom: 21px !important;
+  color: #205b42 !important;
+  font-size: clamp(1.45rem, 3.5vw, 1.95rem) !important;
+  font-style: italic;
+  line-height: 1.35 !important;
+  text-align: center;
+}
+
+.birthday-opening-letter footer {
+  position: relative !important;
+  z-index: 2;
+  bottom: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 22px !important;
+  margin-top: auto;
+  padding:
+    24px
+    clamp(72px, 12vw, 108px)
+    clamp(145px, 20vw, 190px) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-align: center;
+}
+
+.birthday-opening-signature {
+  width: 100%;
+  text-align: center;
+}
+
+.birthday-opening-signature span {
+  color: rgba(49, 80, 63, 0.62) !important;
+  font-size: 0.88rem !important;
+}
+
+.birthday-opening-signature strong {
+  color: #25523e !important;
+  font-size: 0.82rem !important;
+}
+
+.birthday-opening-enter {
+  width: min(430px, 100%);
+  min-height: 52px;
+  justify-content: center;
+  padding: 14px 24px !important;
+  border-color: rgba(47, 132, 87, 0.28) !important;
+  color: #f7fff9 !important;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(42, 132, 87, 0.96),
+      rgba(20, 79, 53, 0.98)
+    ) !important;
+  box-shadow:
+    0 15px 34px rgba(31, 83, 56, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+.birthday-opening-enter:hover {
+  border-color: rgba(47, 132, 87, 0.5) !important;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(48, 148, 97, 0.98),
+      rgba(23, 88, 60, 0.99)
+    ) !important;
+}
+
+@media (max-width: 660px) {
+  .birthday-opening-page--open {
+    padding:
+      70px
+      5px
+      calc(94px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .birthday-opening-letter-shell {
+    width: min(100%, 470px) !important;
+  }
+
+  .birthday-opening-letter {
+    aspect-ratio: auto;
+    min-height: 0;
+    border-radius: 23px !important;
+    background-image:
+      url("/story-assets/opening-letter/floral-paper-top.webp"),
+      url("/story-assets/opening-letter/floral-paper-bottom.webp") !important;
+    background-position:
+      top center,
+      bottom center !important;
+    background-repeat:
+      no-repeat,
+      no-repeat !important;
+    background-size:
+      100% auto,
+      100% auto !important;
+  }
+
+  .birthday-opening-letter header {
+    padding:
+      86px
+      42px
+      15px !important;
+  }
+
+  .birthday-opening-letter header > span {
+    font-size: 0.9rem !important;
+  }
+
+  .birthday-opening-letter-copy {
+    padding:
+      17px
+      43px
+      8px !important;
+  }
+
+  .birthday-opening-letter-copy p {
+    margin-bottom: 19px !important;
+    font-size: 0.96rem !important;
+    line-height: 1.7 !important;
+  }
+
+  .birthday-opening-letter-copy p:first-child {
+    font-size: 1.52rem !important;
+  }
+
+  .birthday-opening-letter footer {
+    gap: 18px !important;
+    padding:
+      22px
+      43px
+      128px !important;
+  }
+
+  .birthday-opening-enter {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 17px !important;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .birthday-opening-letter header {
+    padding-left: 35px !important;
+    padding-right: 35px !important;
+  }
+
+  .birthday-opening-letter-copy {
+    padding-left: 36px !important;
+    padding-right: 36px !important;
+  }
+
+  .birthday-opening-letter-copy p {
+    font-size: 0.92rem !important;
+    line-height: 1.66 !important;
+  }
+
+  .birthday-opening-letter footer {
+    padding-left: 36px !important;
+    padding-right: 36px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-opening-letter {
+    animation: none !important;
+  }
+}

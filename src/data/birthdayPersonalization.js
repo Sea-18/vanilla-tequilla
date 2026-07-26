@@ -57,15 +57,15 @@ export const beautifulThingsExperience = {
   eyebrow: "A HIDDEN SCENE WAS FOUND",
   title: "Beautiful Things",
   intro:
-    "Two little scenes are waiting here. Pick whichever one feels right first.",
+    "The way u talked about this scene made it impossible for me not to add it here. So es, this one is completely your fault, hehehe.",
 
   scenes: [
     {
       id: "beautiful-things-one",
       number: "01",
       emoji: "🎞️",
-      title: "[CLIP ONE TITLE]",
-      caption: "[Add the personal caption for the first clip here.]",
+      title: "LEGENDARYYYY🗣🗣😁",
+      caption: "welll I Still remember how u freaked out over this sceneee lol.. that was such a moment lol.Watch it properly because I went through an unreasonable amount of trouble making the sound work 😭.",
 
       src:
         "/story-assets/beautiful-things/scene-one-browser-audio.mp4",
@@ -76,8 +76,8 @@ export const beautifulThingsExperience = {
       id: "beautiful-things-two",
       number: "02",
       emoji: "🌙",
-      title: "[CLIP TWO TITLE]",
-      caption: "[Add the personal caption for the second clip here.]",
+      title: "Beaaautiful thingsss like you",
+      caption: "This was such a goosebumps scene and this was our favourite scene from this movie and the way we freaked out when our fav scene turned out to be the same on the count of 3.. that was jusstts some intense chemistryy..😂❤❤.",
 
       src:
         "/story-assets/beautiful-things/scene-two-browser-audio.mp4",

@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@500;600;700&display=swap");
 .final-letter-page {
   min-height: 100vh;
   padding: 75px 20px 55px;
@@ -1318,5 +1319,647 @@ body:has(.final-letter-page.is-transitioning),
 @media (max-width: 650px) {
   .final-letter-card {
     width: calc(100vw - 14px) !important;
+  }
+}
+
+/* =========================================================
+   FINAL LETTER — WHITE BOUQUET TRIAL
+   Uses the selected photographed stationery while preserving
+   the lock system, wording, scroll fix and Meme Mirror transition.
+   ========================================================= */
+
+.final-letter-card.final-letter-card--bouquet {
+  isolation: isolate;
+  width: min(940px, calc(100vw - 42px)) !important;
+  max-width: 940px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(244, 235, 220, 0.28) !important;
+  border-radius: clamp(25px, 4vw, 40px) !important;
+  color: #463a31 !important;
+  background:
+    url("/story-assets/final-letter-paper/cream-card-texture.webp")
+      center / 520px 520px repeat !important;
+  box-shadow:
+    0 46px 130px rgba(0, 0, 0, 0.56),
+    0 0 54px rgba(255, 244, 222, 0.08),
+    inset 0 1px rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: none !important;
+}
+
+.final-letter-card--bouquet::before,
+.final-letter-card--bouquet::after,
+.final-letter-card--bouquet .final-letter-paper-corner {
+  display: none !important;
+}
+
+.final-letter-card--bouquet .final-letter-preview-badge {
+  position: absolute;
+  z-index: 8;
+  top: 20px;
+  left: 50%;
+  margin: 0 !important;
+  transform: translateX(-50%);
+}
+
+.final-letter-photo-scene {
+  position: relative;
+  min-height: 1325px;
+  overflow: hidden;
+  background:
+    url("/story-assets/final-letter-paper/white-bouquet-scene.webp")
+      top center / 100% auto no-repeat;
+}
+
+.final-letter-photo-scene::after {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 190px;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(251, 246, 237, 0),
+      rgba(249, 242, 231, 0.92) 74%,
+      rgba(248, 240, 228, 1)
+    );
+}
+
+.final-letter-card-paper-copy {
+  position: absolute;
+  z-index: 2;
+  top: 348px;
+  right: 8.8%;
+  width: 52.5%;
+  min-height: 760px;
+  padding: 0 29px 28px;
+  color: #473a31;
+}
+
+.final-letter-card--bouquet .final-letter-heading {
+  padding: 23px 0 20px !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: center;
+}
+
+.final-letter-card--bouquet .final-letter-heading-meta {
+  margin-bottom: 13px;
+}
+
+.final-letter-card--bouquet .final-letter-label {
+  color: #8a735d !important;
+}
+
+.final-letter-card--bouquet .final-letter-heading-meta > span {
+  color: rgba(91, 72, 57, 0.56) !important;
+}
+
+.final-letter-card--bouquet .final-letter-heading h1,
+.final-letter-card--bouquet h1 {
+  max-width: 100%;
+  color: #5a4738 !important;
+  font-size: clamp(2.15rem, 4.5vw, 3.35rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.04em;
+  text-shadow: none !important;
+}
+
+.final-letter-card--bouquet .final-letter-divider {
+  width: min(290px, 78%) !important;
+  margin-top: 19px !important;
+  color: #a48b71 !important;
+}
+
+.final-letter-card--bouquet .final-letter-divider i {
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(139, 111, 84, 0.28)
+    ) !important;
+}
+
+.final-letter-card--bouquet .final-letter-divider span {
+  color: #9d8064 !important;
+}
+
+.final-letter-card--bouquet .final-letter-text--scene {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 11px 0 0 !important;
+}
+
+.final-letter-card--bouquet .final-letter-text--scene p {
+  max-width: 100%;
+  margin: 0 0 18px !important;
+  color: #4a3c32 !important;
+  font-size: clamp(0.92rem, 1.55vw, 1.03rem) !important;
+  line-height: 1.64 !important;
+  text-align: left;
+}
+
+.final-letter-card--bouquet .final-letter-text--scene p.final-letter-greeting {
+  margin-bottom: 20px !important;
+  color: #765a45 !important;
+  font-size: clamp(1.17rem, 2.6vw, 1.52rem) !important;
+  line-height: 1.38 !important;
+  text-align: center;
+}
+
+.final-letter-continuation {
+  position: relative;
+  z-index: 3;
+  margin-top: -96px;
+  padding:
+    72px
+    clamp(34px, 8vw, 88px)
+    clamp(46px, 7vw, 72px);
+  border-top: 1px solid rgba(117, 91, 66, 0.12);
+  color: #463a31;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(250, 244, 234, 0.96),
+      rgba(246, 236, 222, 0.99)
+    ),
+    url("/story-assets/final-letter-paper/cream-card-texture.webp")
+      center / 520px 520px repeat;
+}
+
+.final-letter-continuation::before {
+  position: absolute;
+  inset: 20px;
+  content: "";
+  pointer-events: none;
+  border: 1px solid rgba(125, 96, 68, 0.1);
+  border-radius: 28px;
+}
+
+.final-letter-continuation-heading {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  max-width: 610px;
+  margin: 0 auto 34px;
+  color: rgba(99, 76, 57, 0.64);
+  text-align: center;
+}
+
+.final-letter-continuation-heading::before,
+.final-letter-continuation-heading::after {
+  height: 1px;
+  content: "";
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(130, 99, 71, 0.2)
+    );
+}
+
+.final-letter-continuation-heading::after {
+  transform: scaleX(-1);
+}
+
+.final-letter-continuation-heading > span {
+  display: none;
+}
+
+.final-letter-continuation-heading p {
+  margin: 0;
+  font-family:
+    "Palatino Linotype",
+    "Book Antiqua",
+    Palatino,
+    Georgia,
+    serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  letter-spacing: 0.035em;
+}
+
+.final-letter-card--bouquet .final-letter-text--continuation {
+  position: relative;
+  z-index: 2;
+  width: auto !important;
+  max-width: 700px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.final-letter-card--bouquet .final-letter-text--continuation p {
+  color: #473a31 !important;
+  font-size: clamp(1rem, 1.75vw, 1.13rem) !important;
+  line-height: 1.82 !important;
+}
+
+.final-letter-card--bouquet .final-letter-emphasis {
+  position: relative;
+  z-index: 2;
+  max-width: 700px !important;
+  margin: 42px auto 0 !important;
+  border-color: rgba(130, 95, 63, 0.16) !important;
+  color: #5a4433 !important;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 255, 255, 0.65),
+      transparent 54%
+    ),
+    rgba(137, 102, 68, 0.055) !important;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.7),
+    0 20px 48px rgba(81, 57, 36, 0.08) !important;
+}
+
+.final-letter-card--bouquet .final-letter-emphasis::before {
+  color: #8f6d4e !important;
+  border-color: rgba(130, 95, 63, 0.17) !important;
+  background: #f6ecde !important;
+}
+
+.final-letter-card--bouquet .final-letter-signature {
+  position: relative;
+  z-index: 2;
+  max-width: 700px !important;
+  margin: 36px auto 0 !important;
+  color: #5a4433 !important;
+  border-top-color: rgba(130, 95, 63, 0.14) !important;
+}
+
+.final-letter-card--bouquet .final-letter-signature span,
+.final-letter-card--bouquet .final-letter-signature strong {
+  color: #5a4433 !important;
+}
+
+.final-letter-card--bouquet .final-letter-smile-transition {
+  position: relative;
+  z-index: 2;
+  width: min(570px, 100%) !important;
+  margin: 36px auto 0 !important;
+  border-color: rgba(119, 86, 59, 0.26) !important;
+  background:
+    linear-gradient(
+      135deg,
+      #836247,
+      #55402f
+    ) !important;
+  box-shadow:
+    0 16px 38px rgba(74, 51, 33, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+.final-letter-card--bouquet .final-letter-smile-transition:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #947153,
+      #614936
+    ) !important;
+}
+
+@media (max-width: 760px) {
+  .final-letter-card.final-letter-card--bouquet {
+    width: calc(100vw - 14px) !important;
+    border-radius: 24px !important;
+  }
+
+  .final-letter-photo-scene {
+    min-height: 905px;
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.02),
+        rgba(250, 244, 234, 0.16) 48%,
+        rgba(250, 244, 234, 0.95) 88%,
+        rgba(250, 244, 234, 1)
+      ),
+      url("/story-assets/final-letter-paper/white-bouquet-mobile.webp");
+    background-position: top center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+  }
+
+  .final-letter-card-paper-copy {
+    top: 315px;
+    right: 6.5%;
+    width: 57%;
+    min-height: 500px;
+    padding: 0 12px 20px;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading {
+    padding: 11px 0 13px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading-meta {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .final-letter-card--bouquet .final-letter-label {
+    font-size: 0.53rem !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading-meta > span {
+    font-size: 0.62rem;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading h1,
+  .final-letter-card--bouquet h1 {
+    font-size: clamp(1.42rem, 6vw, 1.95rem) !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-divider {
+    margin-top: 10px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--scene {
+    padding-top: 3px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--scene p {
+    margin-bottom: 10px !important;
+    font-size: clamp(0.66rem, 2.65vw, 0.79rem) !important;
+    line-height: 1.42 !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--scene p.final-letter-greeting {
+    margin-bottom: 10px !important;
+    font-size: clamp(0.87rem, 4vw, 1.08rem) !important;
+  }
+
+  .final-letter-continuation {
+    margin-top: -58px;
+    padding:
+      58px
+      23px
+      calc(38px + env(safe-area-inset-bottom));
+  }
+
+  .final-letter-continuation::before {
+    inset: 12px;
+    border-radius: 20px;
+  }
+
+  .final-letter-continuation-heading {
+    margin-bottom: 27px;
+  }
+
+  .final-letter-continuation-heading p {
+    font-size: 0.82rem;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--continuation p {
+    font-size: 0.96rem !important;
+    line-height: 1.72 !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-emphasis {
+    margin-top: 34px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-signature {
+    margin-top: 30px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .final-letter-photo-scene {
+    min-height: 790px;
+  }
+
+  .final-letter-card-paper-copy {
+    top: 284px;
+    right: 5.5%;
+    width: 59%;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading h1,
+  .final-letter-card--bouquet h1 {
+    font-size: 1.35rem !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--scene p {
+    font-size: 0.64rem !important;
+    line-height: 1.38 !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--scene p.final-letter-greeting {
+    font-size: 0.82rem !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL LETTER — SHORT LANDSCAPE SCENE + HANDWRITTEN CARD
+   Uses the user's shorter bouquet image and removes the gap.
+   ========================================================= */
+
+.final-letter-photo-scene {
+  min-height: 627px !important;
+  background:
+    url("/story-assets/final-letter-paper/white-bouquet-landscape.webp")
+      top center / 100% auto no-repeat !important;
+}
+
+.final-letter-photo-scene::after {
+  height: 74px !important;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(250, 244, 234, 0),
+      rgba(249, 242, 231, 0.76) 68%,
+      rgba(248, 240, 228, 0.98)
+    ) !important;
+}
+
+.final-letter-card-paper-copy {
+  top: 137px !important;
+  right: 19.3% !important;
+  width: 36.8% !important;
+  min-height: 445px !important;
+  padding: 0 18px 16px !important;
+}
+
+.final-letter-card--bouquet .final-letter-heading {
+  padding: 17px 0 11px !important;
+}
+
+.final-letter-card--bouquet .final-letter-heading-meta {
+  gap: 7px !important;
+  margin-bottom: 7px !important;
+}
+
+.final-letter-card--bouquet .final-letter-label {
+  font-size: 0.51rem !important;
+  letter-spacing: 0.13em !important;
+}
+
+.final-letter-card--bouquet .final-letter-heading-meta > span {
+  font-size: 0.61rem !important;
+}
+
+.final-letter-card--bouquet .final-letter-heading h1,
+.final-letter-card--bouquet h1 {
+  font-family: "Allura", "Sacramento", cursive !important;
+  font-size: clamp(2rem, 3.5vw, 2.75rem) !important;
+  font-weight: 400 !important;
+  line-height: 0.9 !important;
+  letter-spacing: 0.01em !important;
+  color: #674d3b !important;
+}
+
+.final-letter-card--bouquet .final-letter-divider {
+  width: min(220px, 76%) !important;
+  margin-top: 11px !important;
+}
+
+.final-letter-card--bouquet .final-letter-text--scene {
+  padding-top: 3px !important;
+}
+
+.final-letter-card--bouquet .final-letter-text--scene p {
+  margin-bottom: 10px !important;
+  color: #4f3b2e !important;
+  font-family: "Caveat", "Kalam", cursive !important;
+  font-size: clamp(0.91rem, 1.65vw, 1.04rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.24 !important;
+  letter-spacing: 0.012em !important;
+  text-align: left !important;
+}
+
+.final-letter-card--bouquet
+  .final-letter-text--scene
+  p.final-letter-greeting {
+  margin-bottom: 10px !important;
+  color: #76543d !important;
+  font-family: "Allura", "Sacramento", cursive !important;
+  font-size: clamp(1.37rem, 2.65vw, 1.82rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+}
+
+.final-letter-continuation {
+  margin-top: -8px !important;
+  padding-top: 55px !important;
+}
+
+@media (max-width: 760px) {
+  .final-letter-photo-scene {
+    min-height: 720px !important;
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.01),
+        rgba(250, 244, 234, 0.08) 63%,
+        rgba(250, 244, 234, 0.92) 94%,
+        rgba(250, 244, 234, 1)
+      ),
+      url(
+        "/story-assets/final-letter-paper/white-bouquet-landscape-mobile.webp"
+      ) !important;
+    background-position: top center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .final-letter-photo-scene::after {
+    height: 70px !important;
+  }
+
+  .final-letter-card-paper-copy {
+    top: 146px !important;
+    right: auto !important;
+    left: 27% !important;
+    width: 65% !important;
+    min-height: 510px !important;
+    padding: 0 12px 14px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading {
+    padding: 10px 0 8px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading-meta {
+    margin-bottom: 4px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-label {
+    font-size: 0.44rem !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading-meta > span {
+    font-size: 0.52rem !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading h1,
+  .final-letter-card--bouquet h1 {
+    font-size: clamp(1.42rem, 6.7vw, 1.9rem) !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-divider {
+    margin-top: 7px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--scene p {
+    margin-bottom: 7px !important;
+    font-size: clamp(0.66rem, 3vw, 0.8rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  .final-letter-card--bouquet
+    .final-letter-text--scene
+    p.final-letter-greeting {
+    margin-bottom: 7px !important;
+    font-size: clamp(1rem, 5vw, 1.28rem) !important;
+  }
+
+  .final-letter-continuation {
+    margin-top: -5px !important;
+    padding-top: 48px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .final-letter-photo-scene {
+    min-height: 655px !important;
+  }
+
+  .final-letter-card-paper-copy {
+    top: 132px !important;
+    left: 25.5% !important;
+    width: 67.5% !important;
+    min-height: 470px !important;
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-heading h1,
+  .final-letter-card--bouquet h1 {
+    font-size: 1.35rem !important;
+  }
+
+  .final-letter-card--bouquet .final-letter-text--scene p {
+    font-size: 0.63rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .final-letter-card--bouquet
+    .final-letter-text--scene
+    p.final-letter-greeting {
+    font-size: 0.94rem !important;
   }
 }

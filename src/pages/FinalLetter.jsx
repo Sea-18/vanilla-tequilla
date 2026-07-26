@@ -136,7 +136,7 @@ export default function FinalLetter() {
 
       <section
         ref={letterRef}
-        className="final-letter-card"
+        className="final-letter-card final-letter-card--bouquet"
         tabIndex={-1}
         aria-label="Final birthday letter"
       >
@@ -146,62 +146,82 @@ export default function FinalLetter() {
           </div>
         )}
 
-        <div
-          className="final-letter-paper-corner final-letter-paper-corner--left"
-          aria-hidden="true"
-        />
-        <div
-          className="final-letter-paper-corner final-letter-paper-corner--right"
-          aria-hidden="true"
-        />
+        <div className="final-letter-photo-scene">
+          <div className="final-letter-card-paper-copy">
+            <header className="final-letter-heading">
+              <div className="final-letter-heading-meta">
+                <p className="final-letter-label">
+                  {finalLetterContent.label}
+                </p>
+                <span>16 August</span>
+              </div>
 
-        <header className="final-letter-heading">
-          <div className="final-letter-heading-meta">
-            <p className="final-letter-label">{finalLetterContent.label}</p>
-            <span>16 August</span>
+              <h1>{finalLetterContent.title}</h1>
+
+              <div className="final-letter-divider" aria-hidden="true">
+                <i />
+                <span>✦</span>
+                <i />
+              </div>
+            </header>
+
+            <div className="final-letter-text final-letter-text--scene">
+              {finalLetterContent.paragraphs.slice(0, 2).map(
+                (paragraph, index) => (
+                  <p
+                    key={`${paragraph}-${index}`}
+                    className={
+                      index === 0 ? "final-letter-greeting" : undefined
+                    }
+                    style={{ "--final-paragraph": index }}
+                  >
+                    {paragraph}
+                  </p>
+                )
+              )}
+            </div>
           </div>
-
-          <h1>{finalLetterContent.title}</h1>
-
-          <div className="final-letter-divider" aria-hidden="true">
-            <i />
-            <span>✦</span>
-            <i />
-          </div>
-        </header>
-
-        <div className="final-letter-text">
-          {finalLetterContent.paragraphs.map((paragraph, index) => (
-            <p
-              key={`${paragraph}-${index}`}
-              className={
-                index === 0 ? "final-letter-greeting" : undefined
-              }
-              style={{ "--final-paragraph": index }}
-            >
-              {paragraph}
-            </p>
-          ))}
         </div>
 
-        <blockquote className="final-letter-emphasis">
-          {finalLetterContent.closingEmphasis}
-        </blockquote>
+        <div className="final-letter-continuation">
+          <div className="final-letter-continuation-heading">
+            <span aria-hidden="true">✦</span>
+            <p>and the rest of what I wanted to tell u…</p>
+            <span aria-hidden="true">✦</span>
+          </div>
 
-        <div className="final-letter-signature">
-          <span>{finalLetterContent.signature.softLine}</span>
-          <strong>{finalLetterContent.signature.name}</strong>
+          <div className="final-letter-text final-letter-text--continuation">
+            {finalLetterContent.paragraphs.slice(2).map(
+              (paragraph, index) => (
+                <p
+                  key={`${paragraph}-${index + 2}`}
+                  style={{ "--final-paragraph": index + 2 }}
+                >
+                  {paragraph}
+                </p>
+              )
+            )}
+          </div>
+
+          <blockquote className="final-letter-emphasis">
+            {finalLetterContent.closingEmphasis}
+          </blockquote>
+
+          <div className="final-letter-signature">
+            <span>{finalLetterContent.signature.softLine}</span>
+            <strong>{finalLetterContent.signature.name}</strong>
+          </div>
+
+          <button
+            type="button"
+            className="final-letter-smile-transition"
+            onClick={enterMemeMirror}
+            disabled={isTransitioning}
+          >
+            <span>{finalLetterContent.transitionText}</span>
+            <i aria-hidden="true">→</i>
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="final-letter-smile-transition"
-          onClick={enterMemeMirror}
-          disabled={isTransitioning}
-        >
-          <span>{finalLetterContent.transitionText}</span>
-          <i aria-hidden="true">→</i>
-        </button>
       </section>
 
       {isTransitioning && (
