@@ -2,115 +2,115 @@ export const birthdayPlaylist = [
   {
     title: "No Way Back",
     artist: "ENHYPEN",
-    mood: "comeback energy",
+    mood: "the song that u successfully made me remember",
     audioSrc: "/music/no-way-back.mp3",
   },
   {
     title: "Moonstruck",
     artist: "ENHYPEN",
-    mood: "moonlight soft",
+   
     audioSrc: "/music/moonstruck.mp3",
   },
   {
     title: "Stereo Love",
     artist: "Edward Maya & Vika Jigulina",
-    mood: "nostalgic dance",
+    mood: "absolute vibe",
     audioSrc: "/music/stereo-love.mp3",
   },
   {
     title: "Chaconne",
     artist: "ENHYPEN",
-    mood: "dark elegant",
+   
     audioSrc: "/music/chaconne.mp3",
   },
   {
     title: "All The Stars",
     artist: "Kendrick Lamar & SZA",
-    mood: "cinematic sky",
+    mood: "GOAT",
     audioSrc: "/music/all-the-stars.mp3",
   },
   {
     title: "Lose My Mind",
     artist: "Don Toliver & Doja Cat",
-    mood: "late-night pop",
+    
     audioSrc: "/music/lose-my-mind.mp3",
   },
   {
     title: "Blind",
     artist: "ATEEZ",
-    mood: "dramatic stage",
+    
     audioSrc: "/music/blind.mp3",
   },
   {
     title: "Halazia",
     artist: "ATEEZ",
-    mood: "epic performance",
+    
     audioSrc: "/music/halazia.mp3",
   },
   {
     title: "Bad Girls Like You",
     artist: "Tobii",
-    mood: "cool girl energy",
+    
     audioSrc: "/music/bad-girls-like-you.mp3",
   },
   {
     title: "Fire",
     artist: "SEVENTEEN",
-    mood: "full concert mode",
+   
     audioSrc: "/music/fire.mp3",
   },
   {
     title: "See You Again",
     artist: "Tyler, The Creator & Kali Uchis",
-    mood: "dreamy sunset",
+    
     audioSrc: "/music/see-you-again.mp3",
   },
   {
     title: "Phone Numbers",
     artist: "Dominic Fike & Kenny Beats",
-    mood: "cool late-night",
+    
     audioSrc: "/music/phone-numbers.mp3",
   },
   {
     title: "Moonlight",
     artist: "Chase Atlantic",
-    mood: "dark romance",
+  
     audioSrc: "/music/moonlight.mp3",
   },
   {
     title: "Float 2.0",
     artist: "Kairo Keyz & Thiago Sub",
-    mood: "smooth drift",
+   
     audioSrc: "/music/float-2.mp3",
   },
   {
     title: "Yellow",
     artist: "Coldplay",
-    mood: "soft classic",
+    
     audioSrc: "/music/yellow.mp3",
   },
   {
     title: "I Wanna Be Yours",
     artist: "Arctic Monkeys",
-    mood: "romantic slow burn",
+   
     audioSrc: "/music/i-wanna-be-yours.mp3",
   },
   {
     title: "Oops!... I Did It Again",
     artist: "Britney Spears",
-    mood: "pop icon",
+  
     audioSrc: "/music/oops-i-did-it-again.mp3",
   },
   {
     title: "All The Things She Said",
     artist: "t.A.T.u.",
-    mood: "dramatic throwback",
+    
     audioSrc: "/music/all-the-things-she-said.mp3",
   },
   {
     title: "The Sweet Escape",
     artist: "Gwen Stefani & Akon",
-    mood: "bright escape",
+   
     audioSrc: "/music/the-sweet-escape.mp3",
   },
   {
@@ -122,7 +122,7 @@ export const birthdayPlaylist = [
   {
     title: "Gimme More",
     artist: "Britney Spears",
-    mood: "nightclub confidence",
+    
     audioSrc: "/music/gimme-more.mp3",
   },
 ];

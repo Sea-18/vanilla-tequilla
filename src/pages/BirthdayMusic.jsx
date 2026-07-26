@@ -177,16 +177,16 @@ export default function BirthdayMusic() {
 
       <section className="music-hero-premium music-hero-clean">
         <div className="music-hero-copy">
-          <p className="music-eyebrow">VANILLA TEQUILA RADIO</p>
+          <p className="music-eyebrow">VANILLA TEQUILA RADIO 67.7 FM</p>
 
           <h1>
-            Music for your little universe.
+            Music for ya.
             <span>One song, one mood, one tiny scene.</span>
           </h1>
 
           <p className="music-hero-description">
-            A private music corner for the songs that make you feel confident,
-            soft, dramatic, comforted, or a little more like yourself again.
+            A private music corner for the songs that u loves,that makes u happy,
+           dramatic, comforted, or a little more like yourself again.
           </p>
         </div>
       </section>
@@ -195,10 +195,10 @@ export default function BirthdayMusic() {
         <div className="section-heading premium-heading">
           <span>🎼</span>
           <div>
-            <h2>Your midnight playlist</h2>
+            <h2>Songs that somehow became part of this website</h2>
             <p>
-              A small song universe for late nights, comfort, confidence, and
-              soft little scenes.
+              Some are your favourites, some are mine, and some u successfully forced
+              into my brain, hehehe😂😂.
             </p>
           </div>
         </div>
@@ -217,35 +217,35 @@ export default function BirthdayMusic() {
           </div>
 
           <div className="shuffle-copy">
-            <p>midnight shuffle</p>
-            <h2>Let the lounge pick a song.</h2>
+            <p>Music roulette</p>
+            <h2>Can’t choose? Let fate do it.</h2>
             <span>
-              Tap once and the lounge will pick one song from her playlist for
-              right now.
+                Tap once and this suspiciously intelligent website will choose
+                a soundtrack for u.
             </span>
 
             <button
               className="midnight-shuffle-btn"
               onClick={pickRandomLoungeSong}
             >
-              ✨ Pick a random song
+              ✨ Surprise me...
             </button>
           </div>
 
           <div className="shuffle-result-card">
             {randomLoungeSong ? (
               <>
-                <small>now playing</small>
+                <small>the website has decided</small>
                 <h3>{randomLoungeSong.title}</h3>
                 <p>{randomLoungeSong.artist}</p>
-                <span>picked for this moment</span>
+                <span>alr no changes now, this is the song now</span>
               </>
             ) : (
               <>
                 <small>waiting</small>
-                <h3>Nothing chosen yet</h3>
-                <p>Click shuffle and let the lounge pick something for you.</p>
-                <span>playlist ready</span>
+                <h3>No song chosen yet</h3>
+                <p>Press the button, birthday girl. The silence is becoming awkward 🙂‍↕️.</p>
+                <span>songs are waiting</span>
               </>
             )}
           </div>
@@ -258,16 +258,25 @@ export default function BirthdayMusic() {
               key={`${song.title}-${index}`}
               onClick={() => playPlaylistSong(song)}
             >
-              <span className="song-rank">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+             <span className="song-rank">
+  {String(index + 1).padStart(2, "0")}
+</span>
 
-              <div>
-                <h3>{song.title}</h3>
-                <p>{song.artist}</p>
-              </div>
+<div className="song-cover">
+  {song.coverSrc ? (
+    <img src={song.coverSrc} alt="" loading="lazy" />
+  ) : (
+    <span>♪</span>
+  )}
+</div>
 
-              <small>♪</small>
+<div className="song-card-copy">
+  <h3>{song.title}</h3>
+  <p>{song.artist}</p>
+  <span className="song-card-mood">{song.mood}</span>
+</div>
+
+<small className="song-play-symbol">♪</small>
             </button>
           ))}
         </div>
@@ -279,7 +288,8 @@ export default function BirthdayMusic() {
           <div>
             <h2>Little scene deck</h2>
             <p>
-              Pick a scene and open a tiny dialogue moment. Each scene has a few dialogues, and you can flip through them to read the whole moment.
+               Pick one scene and flip through the dialogues for that scene. Some are soft, some are dramatic,
+               ,some are ahem ahem ahem some prove that I clearly had too much time and too many ideas, hehehe😭😭.
             </p>
           </div>
         </div>
@@ -289,8 +299,8 @@ export default function BirthdayMusic() {
             <div className="drama-card-glow"></div>
 
             <div className="drama-meta-row">
-              <span>tiny scene</span>
-              <span>for you</span>
+              <span>scene written by this lame guy</span>
+              <span>especially for you❤</span>
             </div>
 
             <div className="drama-title-row">
@@ -299,7 +309,7 @@ export default function BirthdayMusic() {
               <div>
                 <h2>{selectedScene.title}</h2>
                 <p className="drama-source">
-                  A small scene written for this birthday corner.
+                  A completely original and definitely oscard award-winning scene written for ya..give me my oscarrrrrr😭.. By oscar, I mean that smile😁.
                 </p>
               </div>
             </div>

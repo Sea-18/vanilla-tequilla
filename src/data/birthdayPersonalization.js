@@ -20,7 +20,7 @@ export const openingLetterParagraphs = [
 ];
 
 export const openingLetterSignature = {
-  softLine: "made with a lot of care,",
+  softLine: "made with a lot of patience,",
   name: "just someone who cares for ya",
 };
 
@@ -44,8 +44,8 @@ export const finalLetterContent = {
     "YOU’RE A GEM. NEVER FORGET HOW VALUABLE U TRULY ARE. I HOPE I NEVER LOSE U.",
 
   signature: {
-    softLine: "with care,",
-    name: "just a hehehehehe guy",
+    softLine: "with care❤❤,",
+    name: "Sagar",
   },
 
   transitionText: "Alright, enough crying. Now let’s smile.",

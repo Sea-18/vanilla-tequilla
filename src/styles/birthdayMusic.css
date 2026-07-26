@@ -1851,3 +1851,76 @@
 .music-hero-clean .music-hero-copy h1 {
   max-width: 900px;
 }
+.song-cover {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(190, 255, 225, 0.18);
+  border-radius: 17px;
+  color: rgba(235, 255, 245, 0.72);
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(110, 255, 190, 0.2),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.09),
+    0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.song-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.song-cover span {
+  font-size: 1.25rem;
+}
+
+.song-card-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.song-card-copy h3,
+.song-card-copy p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-card-mood {
+  display: block;
+  margin-top: 5px;
+  overflow: hidden;
+  color: rgba(220, 255, 238, 0.52);
+  font-size: 0.7rem;
+  font-style: italic;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-play-symbol {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 620px) {
+  .song-cover {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    border-radius: 14px;
+  }
+
+  .song-card-mood {
+    display: none;
+  }
+}
