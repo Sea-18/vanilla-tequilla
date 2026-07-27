@@ -13,12 +13,10 @@ import {
 import Home from "./pages/Home";
 import BirthdayLaunch from "./pages/BirthdayLaunch";
 import BirthdayPreview from "./pages/BirthdayPreview";
-import NightOverlay from "./components/NightOverlay";
 
 import Background from "./components/Background";
 import Clouds from "./components/Clouds";
 import Fireflies from "./components/Fireflies";
-import ShootingStars from "./components/ShootingStars";
 import Petals from "./components/Petals";
 import HeartCursor from "./components/HeartCursor";
 import Rain from "./components/Rain";
@@ -242,7 +240,6 @@ function App() {
         <div className={`app-weather-route app-weather-route--${routeClass}`}>
           <VisualLayer>
             <Background />
-            <ShootingStars />
             <Clouds />
             <Fireflies />
             <Petals />
@@ -259,7 +256,6 @@ function App() {
             </div>
 
             <WeatherOverlayLayer>
-              <NightOverlay />
               <Rain />
               <Snow />
               <Fog />

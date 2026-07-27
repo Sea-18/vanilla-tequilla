@@ -28,6 +28,7 @@ Let it out.
 
 After the storm comes the calm.
 
+
 I'm here with you. 💛`,
       musicUrl: noWayBackUrl,
     },
@@ -217,7 +218,7 @@ Don't forget that. 💛`,
 
       {!opened && (
         <div className="home-content">
-          <h1 className="title">🌙 Vanilla Tequila</h1>
+          <h1 className="title">Vanilla Tequila</h1>
 
           <p className="subtitle">
             A tiny corner of the internet made just for you.

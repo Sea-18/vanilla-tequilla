@@ -1,70 +1,121 @@
-.fireflies {
+/* =========================================================
+   GENTLE GLOWING FIREFLIES
+
+   Unique vt-* classes prevent the old generic .firefly
+   animation in App.css from combining with this animation.
+========================================================= */
+
+.vt-fireflies {
   position: fixed;
+  z-index: 6;
   inset: 0;
-  pointer-events: none;
   overflow: hidden;
-  z-index: -1;
+  pointer-events: none;
 }
 
-.firefly {
+.vt-firefly {
   position: absolute;
+  top: var(--vt-firefly-top);
+  left: var(--vt-firefly-left);
+
+  width: var(--vt-firefly-size);
+  height: var(--vt-firefly-size);
+
   border-radius: 50%;
   opacity: 0;
+
+  background: rgba(255, 236, 135, 0.98);
+
+  box-shadow:
+    0 0 7px rgba(255, 245, 190, 0.92),
+    0 0 16px rgba(255, 221, 98, 0.58),
+    0 0 28px rgba(255, 211, 74, 0.24);
+
+  transform: translate3d(0, 0, 0) scale(0.76);
+  will-change: transform, opacity;
+
   animation:
-    fireflyDrift linear infinite,
-    fireflyGlow 2.8s ease-in-out infinite;
+    vtFireflyJourney
+    var(--vt-firefly-duration)
+    ease-in-out
+    infinite;
+
+  animation-delay: var(--vt-firefly-delay);
 }
 
-.firefly.big {
-  width: 8px;
-  height: 8px;
-  background: #ffe98a;
-  box-shadow:
-    0 0 10px #fff4b8,
-    0 0 22px #ffe16a,
-    0 0 38px rgba(255, 220, 90, 0.55);
+.vt-firefly::after {
+  position: absolute;
+  inset: -5px;
+  content: "";
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 231, 120, 0.2),
+      transparent 68%
+    );
 }
 
-.firefly.small {
-  width: 4px;
-  height: 4px;
-  background: #fff0a8;
-  box-shadow:
-    0 0 8px #fff6c9,
-    0 0 18px rgba(255, 225, 105, 0.6);
-}
-
-@keyframes fireflyDrift {
+@keyframes vtFireflyJourney {
   0% {
-    transform: translate(0, 0);
     opacity: 0;
+    transform:
+      translate3d(0, 8px, 0)
+      scale(0.68);
   }
 
-  12% {
-    opacity: 0.95;
+  14% {
+    opacity: 0.76;
   }
 
-  35% {
-    transform: translate(26px, -38px);
+  38% {
+    opacity: 0.98;
+    transform:
+      translate3d(
+        calc(var(--vt-firefly-x) * 0.55),
+        calc(var(--vt-firefly-y) * 0.38),
+        0
+      )
+      scale(1.08);
   }
 
-  65% {
-    transform: translate(-22px, -95px);
+  67% {
+    opacity: 0.55;
+    transform:
+      translate3d(
+        calc(var(--vt-firefly-x) * -0.32),
+        calc(var(--vt-firefly-y) * 0.72),
+        0
+      )
+      scale(0.82);
+  }
+
+  88% {
+    opacity: 0.82;
   }
 
   100% {
-    transform: translate(18px, -155px);
     opacity: 0;
+    transform:
+      translate3d(
+        var(--vt-firefly-x),
+        var(--vt-firefly-y),
+        0
+      )
+      scale(0.7);
   }
 }
 
-@keyframes fireflyGlow {
-  0%,
-  100% {
-    filter: brightness(0.75);
+@media (max-width: 700px) {
+  .vt-firefly:nth-child(n + 12) {
+    display: none;
   }
+}
 
-  50% {
-    filter: brightness(1.8);
+@media (prefers-reduced-motion: reduce) {
+  .vt-fireflies {
+    display: none;
   }
 }

@@ -1,112 +1,17 @@
-/* =========================================================
-   ABSOLUTE SHOOTING-STAR REMOVAL
-
-   This is deliberately a kill switch. Every known legacy
-   meteor/streak selector is disabled so no horizontal line,
-   V shape, duplicate star, or frozen trail can appear.
-   ========================================================= */
+/* Shooting stars remain intentionally and permanently disabled. */
 
 .shooting-stars,
 .shooting-star,
+.night-shooting-star,
 .vt-meteor-field,
 .vt-meteor,
 .vt-meteor-trail,
-.star1,
-.star2,
-.star3,
-[class*="shooting-star"],
-[class*="shooting_star"],
-[class*="shootingStar"],
-[class*="meteor"],
-[class*="star-streak"],
-[class*="star_streak"],
-[class*="starStreak"],
-[class*="sky-streak"],
-[class*="sky_streak"],
-[class*="skyStreak"] {
+.vt-shooting-star-canvas,
+.vt-natural-meteor-canvas,
+canvas[class*="shooting"] {
   display: none !important;
   visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
+  animation: none !important;
   opacity: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  filter: none !important;
-  animation: none !important;
-  transform: none !important;
-  content: none !important;
-}
-
-/* Stop old pseudo-element trails as well. */
-.shooting-stars::before,
-.shooting-stars::after,
-.shooting-star::before,
-.shooting-star::after,
-.vt-meteor-field::before,
-.vt-meteor-field::after,
-.vt-meteor::before,
-.vt-meteor::after,
-.vt-meteor-trail::before,
-.vt-meteor-trail::after,
-[class*="shooting-star"]::before,
-[class*="shooting-star"]::after,
-[class*="meteor"]::before,
-[class*="meteor"]::after,
-[class*="streak"]::before,
-[class*="streak"]::after {
-  display: none !important;
-  content: none !important;
-  background: none !important;
-  box-shadow: none !important;
-  animation: none !important;
-}
-
-/* =========================================================
-   DECORATIVE CRESCENT REMOVAL
-
-   The full circular moon remains. Only crescent children and
-   crescent pseudo-elements are suppressed.
-   ========================================================= */
-
-.moon::before,
-.moon::after,
-.vt-full-moon::before,
-.vt-full-moon::after,
-[class*="full-moon"]::before,
-[class*="full-moon"]::after,
-[class*="fullMoon"]::before,
-[class*="fullMoon"]::after,
-[class*="background-moon"]::before,
-[class*="background-moon"]::after,
-[class*="hero-moon"]::before,
-[class*="hero-moon"]::after {
-  display: none !important;
-  content: none !important;
-  background: none !important;
-  animation: none !important;
-}
-
-.moon > span,
-.moon > i,
-.moon > em,
-.moon > b,
-.vt-full-moon > span,
-.vt-full-moon > i,
-.vt-full-moon > em,
-.vt-full-moon > b,
-[class*="full-moon"] > span,
-[class*="fullMoon"] > span {
-  display: none !important;
-}
-
-/*
-  Explicit decorative crescent classes are hidden.
-  Buttons and links are excluded so weather/charm controls survive.
-*/
-.crescent-moon:not(button):not(a),
-.moon-crescent:not(button):not(a),
-.decorative-crescent:not(button):not(a),
-.background-crescent:not(button):not(a),
-[class*="crescent"]:not(button):not(a):not([role="button"]) {
-  display: none !important;
+  pointer-events: none !important;
 }
