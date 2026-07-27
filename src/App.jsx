@@ -42,7 +42,6 @@ const BirthdayMusic = lazy(() => import("./pages/BirthdayMusic"));
 const BirthdayPhotocards = lazy(() =>
   import("./pages/BirthdayPhotocards")
 );
-const OpenWhen = lazy(() => import("./pages/OpenWhen"));
 const Wheel = lazy(() => import("./pages/Wheel"));
 const Tulips = lazy(() => import("./pages/Tulips"));
 const MemoryWall = lazy(() => import("./pages/MemoryWall"));
@@ -52,7 +51,6 @@ const Breathing = lazy(() => import("./pages/Breathing"));
 const Affirmations = lazy(() => import("./pages/Affirmations"));
 const SecretMessage = lazy(() => import("./pages/SecretMessage"));
 const FinalLetter = lazy(() => import("./pages/FinalLetter"));
-const SurpriseRoom = lazy(() => import("./pages/SurpriseRoom"));
 const ChooseMood = lazy(() => import("./pages/ChooseMood"));
 const WhiteRoses = lazy(() => import("./pages/WhiteRoses"));
 const MemeMirror = lazy(() => import("./pages/MemeMirror"));
@@ -177,8 +175,6 @@ function AppRoutes({ location }) {
           }
         />
 
-        <Route path="/open-when" element={<OpenWhen />} />
-        <Route path="/open-when/:mood" element={<OpenWhen />} />
         <Route path="/wheel" element={<Wheel />} />
         <Route path="/tulips" element={<Tulips />} />
         <Route path="/memories" element={<MemoryWall />} />
@@ -194,14 +190,6 @@ function AppRoutes({ location }) {
           element={
             <BirthdayOnly>
               <FinalLetter />
-            </BirthdayOnly>
-          }
-        />
-        <Route
-          path="/surprise-room"
-          element={
-            <BirthdayOnly>
-              <SurpriseRoom />
             </BirthdayOnly>
           }
         />
