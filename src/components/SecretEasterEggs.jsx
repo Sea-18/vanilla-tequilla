@@ -404,7 +404,7 @@ export default function SecretEasterEggs() {
                               <div className="beautiful-things-media-placeholder">
                                 <span>{scene.emoji}</span>
                                 <small>
-                                  poster placeholder
+                                  scene preview
                                 </small>
                               </div>
                             )}

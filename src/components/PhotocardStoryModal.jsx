@@ -366,7 +366,7 @@ export default function PhotocardStoryModal({
                   <span aria-hidden="true">▶</span>
                   <strong>
                     {currentStep.assetLabel ||
-                      "video clip placeholder"}
+                      "A little clip belongs here"}
                   </strong>
                 </div>
               )}
@@ -394,7 +394,7 @@ export default function PhotocardStoryModal({
                   className="pc-story-muted-action"
                   disabled
                 >
-                  ▶ audio file will go here later
+                  🎧 Find this song in the Music Lounge
                 </button>
               </div>
             </div>

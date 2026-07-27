@@ -182,8 +182,8 @@ export default function BeautifulThingsMediaPlayer({ scene }) {
     return (
       <div className="beautiful-things-video-placeholder">
         <span>{scene?.emoji || "🎞️"}</span>
-        <strong>Video placeholder</strong>
-        <p>Add the real clip path to birthdayPersonalization.js.</p>
+        <strong>This scene could not load</strong>
+        <p>Close it once and try opening the scene again.</p>
       </div>
     );
   }

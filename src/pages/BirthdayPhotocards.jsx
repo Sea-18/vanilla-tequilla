@@ -26,7 +26,7 @@ const photocards = [
       },
       {
         type: "gallery",
-        kicker: "placeholder visuals",
+        kicker: "little photo board",
         title: "Emerald glow board",
         text: "Hmmm some absolutely fantastic looking pics.",
         frames
@@ -63,14 +63,14 @@ const photocards = [
         kicker: "enhypen clip 01",
         title: "Performance Clip ",
         text: "Enjoyyyy.",
-        assetLabel: "ENHYPEN clip 01 goes here",
+        assetLabel: "A little ENHYPEN performance moment",
       },
       {
         type: "video",
         kicker: "enhypen clip 02",
         title: "Performance Clip",
         text: "Enjoooyy 2x",
-        assetLabel: "ENHYPEN clip 02 goes here",
+        assetLabel: "Another ENHYPEN performance moment",
       },
       {
         type: "gallery",
@@ -81,7 +81,7 @@ const photocards = [
       },
       {
         type: "audio",
-        kicker: "audio placeholder",
+        kicker: "song moment",
         title: "No Way Back ",
         text: "Hereee iss the song, ain't no way. I'm gonna miss the song",
       },
@@ -117,14 +117,14 @@ const photocards = [
         kicker: "britney clip 01",
         title: "Performance Clip ",
         text: "I wanna go..",
-        assetLabel: "Britney clip 01 goes here",
+        assetLabel: "A little Britney performance moment",
       },
       {
         type: "video",
         kicker: "britney clip 02",
         title: "Performance Clip",
         text: "Britney mata ki jai 🥀🥀",
-        assetLabel: "Britney clip 02 goes here",
+        assetLabel: "Another Britney performance moment",
       },
       {
         type: "gallery",
@@ -135,7 +135,7 @@ const photocards = [
       },
       {
         type: "audio",
-        kicker: "audio placeholder",
+        kicker: "song moment",
         title: "Britney Song Slot",
         text: "My fav britney song ngl",
       },
@@ -172,14 +172,14 @@ const photocards = [
         kicker: "katseye clip 01",
         title: "Performance Clip",
         text: "enjoooyyy.",
-        assetLabel: "KATSEYE clip 01 goes here",
+        assetLabel: "A little KATSEYE performance moment",
       },
       {
         type: "video",
         kicker: "katseye clip 02",
         title: "Performance Clip",
         text: "Idk many katseye references so i can't add any text here 💔😭",
-        assetLabel: "KATSEYE clip 02 goes here",
+        assetLabel: "Another KATSEYE performance moment",
       },
       {
         type: "gallery",
@@ -217,7 +217,7 @@ const photocards = [
       },
       {
         type: "gallery",
-        kicker: "image placeholders",
+        kicker: "white rose gallery",
         title: "White Rose Garden",
         text: "It's really a shame that I can't give u one of these in person 💔💔",
         frames: ["white rose 01", "white rose 02", "garden"],
@@ -254,18 +254,18 @@ const photocards = [
         kicker: "harry potter clip 01",
         title: "Magic Clip",
         text: "Wingardium leviosa (I literally dk what this means😁).",
-        assetLabel: "Harry Potter clip 01 goes here",
+        assetLabel: "A little Harry Potter scene",
       },
       {
         type: "video",
         kicker: "harry potter clip 02",
         title: "Magic Clip",
         text: "Nitwit! Blubber! Oddment! Tweak! (don't ask how ik this lol😂)",
-        assetLabel: "Harry Potter clip 02 goes here",
+        assetLabel: "Another Harry Potter scene",
       },
       {
         type: "gallery",
-        kicker: "magic placeholders",
+        kicker: "magic gallery",
         title: "Comfort World",
         text: "hmmm well some pics, what else?",
         frames: ["spell", "castle", "stars"],
@@ -426,7 +426,7 @@ function CardCoverArtwork({ card }) {
       )}
 
       <div className="card-cover-placeholder" aria-hidden="true">
-        <small>photo placeholder</small>
+        
       </div>
     </div>
   );
@@ -497,7 +497,7 @@ export default function BirthdayPhotocards() {
             <h2 id="photocard-grid-title">Choose a card to open</h2>
           </div>
 
-          <p>Tap any card to enter its existing mini story.</p>
+          <p>Tap any card and see what I hid inside.</p>
         </header>
 
         <div className="photocard-grid">
