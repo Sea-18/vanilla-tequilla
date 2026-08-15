@@ -39,20 +39,6 @@
   background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,.035) 49%, transparent 64%);
 }
 
-.birthday-launch-preview-badge {
-  display: inline-flex;
-  margin-bottom: 18px;
-  padding: 8px 13px;
-  border: 1px solid rgba(255, 224, 165, 0.24);
-  border-radius: 999px;
-  color: #ffe4ae;
-  background: rgba(255, 205, 112, 0.07);
-  font-size: 0.66rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .birthday-launch-gift {
   margin-bottom: 17px;
   font-size: clamp(3.5rem, 10vw, 6rem);
@@ -82,13 +68,6 @@
   margin: 0 auto;
   color: rgba(237, 255, 246, 0.62);
   line-height: 1.72;
-}
-
-.birthday-launch-card time {
-  display: block;
-  margin-top: 9px;
-  color: rgba(235, 255, 245, 0.42);
-  font-size: 0.75rem;
 }
 
 .birthday-launch-open {
@@ -127,23 +106,6 @@
   font-style: normal;
 }
 
-.birthday-launch-sealed {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-  max-width: 470px;
-  margin: 24px auto 0;
-  padding: 13px 17px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 18px;
-  color: rgba(235,255,245,.44);
-  background: rgba(255,255,255,.025);
-}
-
-.birthday-launch-sealed p { margin: 0; font-size: .79rem; }
-.birthday-launch-home { display: inline-block; margin-top: 24px; color: rgba(218,255,236,.58); text-decoration: none; font-size: .78rem; }
-.birthday-launch-home:hover { color: #a9ffd3; }
 
 .birthday-launch-confetti i {
   position: absolute;
@@ -156,6 +118,7 @@
   opacity: .4;
   animation: birthdayLaunchConfetti 8s linear infinite;
 }
+
 .birthday-launch-confetti i:nth-child(1){left:7%;animation-delay:-2s}.birthday-launch-confetti i:nth-child(2){left:19%;background:#e3c1ff;animation-delay:-6s}.birthday-launch-confetti i:nth-child(3){left:34%;background:#fff0ad;animation-delay:-1s}.birthday-launch-confetti i:nth-child(4){left:47%;animation-delay:-5s}.birthday-launch-confetti i:nth-child(5){left:61%;background:#ffc3df;animation-delay:-3s}.birthday-launch-confetti i:nth-child(6){left:74%;background:#b5dfff;animation-delay:-7s}.birthday-launch-confetti i:nth-child(7){left:87%;animation-delay:-4s}.birthday-launch-confetti i:nth-child(8){left:95%;background:#fff0ad;animation-delay:-1.5s}
 
 @keyframes birthdayLaunchCardIn { from { opacity:0; transform:translateY(24px) scale(.97); filter:blur(4px) } to { opacity:1; transform:none; filter:none } }
@@ -165,7 +128,6 @@
 @media (max-width: 560px) {
   .birthday-launch-page { align-items: start; padding-top: 90px; }
   .birthday-launch-open { border-radius: 22px; text-align: left; }
-  .birthday-launch-sealed { align-items: flex-start; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {

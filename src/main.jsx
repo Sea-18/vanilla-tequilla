@@ -32,8 +32,6 @@ import "./styles/affirmations.css";
 import "./styles/secretMessage.css";
 import "./styles/globalMusic.css";
 import "./styles/finalLetter.css";
-import "./styles/birthday.css";
-import "./styles/birthdayHome.css";
 
 import App from "./App";
 

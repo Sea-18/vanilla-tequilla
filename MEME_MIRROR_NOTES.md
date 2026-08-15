@@ -1,50 +1,44 @@
-# Vanilla Meme Mirror — implementation notes
+# Vanilla Meme Mirror — preservation notes
 
 ## Test URL
 
 Run the project with `npm run dev`, then open:
 
-`http://localhost:5173/meme-mirror?preview=vanilla-16`
+`http://localhost:5173/meme-mirror`
 
-The page is intentionally not linked from the homepage or Surprise Room yet. It is being kept hidden until the final birthday flow, letter, and two video clips are completed.
+Meme Mirror is intentionally not linked from the classic homepage. It remains part of the preserved birthday world and can be personalised later.
 
-## Ten reactions
+## Reactions
 
-Seven hand reactions use MediaPipe Gesture Recognizer:
-
-- Victory
-- Thumb Up
-- Thumb Down
-- Open Palm
-- Closed Fist
-- Pointing Up
-- I Love You
-
-Three facial reactions use Face Landmarker blendshapes:
-
-- Smile
-- Shocked
-- Wink
-
-## Change the messages
-
-Edit:
+The current build contains 20 reactions covering hand gestures, facial expressions, and combined/custom poses. The exact reaction map lives in:
 
 `src/data/memeMirrorReactions.js`
 
-Each reaction has a `title` and `message`. The current message is temporary and is ready for personalisation.
+## Personalisation
 
-## Replace the temporary meme artwork
+Change titles, messages, prompts, and local media paths in:
 
-Temporary local SVG cards live in:
+`src/data/memeMirrorReactions.js`
 
-`public/meme-mirror/`
+The actual media files live under:
 
-You may replace any SVG with a JPG, PNG, GIF, WebP, or another SVG. Update the corresponding `image` path in `src/data/memeMirrorReactions.js` when the filename changes.
+`public/meme-mirror/memes/`
+
+The two bonus clips live under:
+
+`public/meme-mirror/bonus-clips/`
 
 ## Important camera behaviour
 
 - The browser asks for camera permission only after the Start button is pressed.
-- Camera frames are processed live in the browser.
-- This feature does not record, upload, or save camera images.
-- Camera access works on localhost and on an HTTPS deployment such as Vercel.
+- Camera frames are processed locally in the browser.
+- The feature does not record, upload, or save camera images.
+- Camera access works on localhost and on an HTTPS deployment.
+
+## MediaPipe models
+
+The WASM runtime is stored locally in:
+
+`public/meme-mirror/mediapipe/wasm/`
+
+The gesture and face `.task` models are currently downloaded from Google's MediaPipe storage at runtime. If those URLs ever stop working, place local model files under `public/meme-mirror/mediapipe/models/` and update the two model constants in `src/pages/MemeMirror.jsx`.

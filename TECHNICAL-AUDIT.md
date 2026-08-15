@@ -1,75 +1,43 @@
-# Vanilla Tequila technical audit
+# Vanilla Tequila preservation audit
 
-## Verification completed
+## Baseline
 
-- Installed dependencies from the current package lock.
-- Ran a full production build successfully.
-- Ran source linting after the fixes: **0 warnings, 0 errors**.
-- Verified **66 active music, image, cover and video paths**: all referenced files exist.
-- Inspected all seven Meme Mirror MP4 files: all use H.264 video and AAC 48 kHz stereo audio.
-- Confirmed Vercel SPA routing configuration and added deployment-safe camera permissions.
+The original project audit completed before this preservation pass reported:
 
-## Fixed
+- production build successful
+- Oxlint: 0 warnings, 0 errors
+- 66 active music/image/cover/video paths verified
+- Meme Mirror MP4 media inspected
+- Vercel SPA routing and camera permissions configured
+- route-level code splitting enabled
+- Meme Mirror/MediaPipe kept out of the initial Home bundle
 
-### Birthday access and journey state
+The exact original project is archived separately as `vanilla-tequilla-OG-2026-birthday-build.zip`.
 
-- Locked birthday routes can no longer be counted as explored before access is granted.
-- Final Letter and Meme Mirror now recognise the same preview session as the main access gate.
-- Preview activation no longer writes to session storage directly during component rendering.
-- Unknown routes now return to Home instead of displaying an empty page.
+## Preservation changes
 
-### Providers and app lifecycle
-
-- Removed the accidental second WeatherProvider.
-- Added safe cleanup for the persistent global audio element.
-- Added a direct `resumeSong()` operation so video modals do not depend on stale play/pause state.
-
-### Modal and media coordination
-
-- Added one reference-counted body-scroll lock shared by the whisper field, Beautiful Things,
-  movie scenes, Memory Album and Meme Mirror bonus videos.
-- Nested modal transitions can no longer accidentally re-enable page scrolling.
-- Global music status now correctly displays loading, playing, paused, blocked and missing states.
-
-### Performance
-
-- Route-level code splitting was added.
-- Meme Mirror and MediaPipe JavaScript no longer load with the Home page.
-- Original main JavaScript: about 455 kB / 138 kB gzip.
-- Audited main JavaScript: about 221 kB / 70 kB gzip.
-- Original main CSS: about 235 kB / 45 kB gzip.
-- Audited main CSS: about 147 kB / 29 kB gzip, with large page styles loaded only when needed.
-
-### Production readiness
-
-- Vercel fallback now explicitly targets `/index.html`.
-- Added `Permissions-Policy: camera=(self), microphone=()` for Meme Mirror.
-- Added safe referrer and MIME-sniffing headers.
-- Added long-term caching only for Vite's hashed `/assets/` files.
-- Added useful page title, description and theme colour.
-- Added `npm run check` to run lint and build together.
-- Replaced the stale old Meme Mirror patch README with current project instructions.
-
-## Expected unfinished content — not technical errors
-
-These remain intentionally empty until personalisation:
-
-- Beautiful Things scene video and poster paths.
-- Real favourite-movie scene files and entries.
-- Opening letter placeholder paragraphs.
-- Final birthday letter placeholder paragraphs.
-- Any remaining Memory Album placeholder media.
+- Removed the temporary birthday teaser from the classic Home page.
+- Removed the hidden Home → Final Letter birthday link.
+- Removed the 2026 countdown/preview gate from the preserved project.
+- Kept the birthday routes and reusable birthday architecture intact.
+- Kept Meme Mirror unchanged in behavior.
+- Kept Real Photocards and its modal architecture intact.
+- Removed obsolete patch files and dead source modules identified by a static import-graph audit.
+- Removed clearly unreferenced legacy assets while keeping all used music, story, photocard, and Meme Mirror media.
+- Kept `package-lock.json` so dependencies can be recreated later with `npm ci`.
 
 ## External runtime dependency
 
-Meme Mirror's gesture and face `.task` models are currently downloaded from Google's MediaPipe
-storage the first time the camera starts. The WASM runtime itself is already local. A working
-internet connection is therefore still required for first-time model loading unless those two
-model files are later copied into `public/meme-mirror/mediapipe/models/` and the two constants in
-`MemeMirror.jsx` are changed to local paths.
+Meme Mirror's gesture and face `.task` models are still downloaded from Google's MediaPipe storage on first camera use. The WASM runtime is local. A working internet connection is therefore still required for first-time model loading unless the two model files are later copied into `public/meme-mirror/mediapipe/models/` and the two constants in `MemeMirror.jsx` are changed to local paths.
 
-## Backup hygiene
+## Final verification to run on the working machine
 
-The ZIP supplied for this audit contained `node_modules`, `.git` and `dist`, even though they are
-not needed in a project backup. Future ZIPs should exclude those folders; this makes the archive
-much smaller and prevents Windows-specific dependencies from being copied between laptops.
+Because the supplied ZIP's `node_modules` bundle is incomplete in this environment, the final executable check must be run after a clean dependency install:
+
+```bash
+npm ci
+npm run check
+npm run dev
+```
+
+Do not deploy the preserved version until `npm run check` succeeds locally.

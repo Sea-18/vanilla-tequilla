@@ -1,12 +1,3 @@
-export const BIRTHDAY_UNLOCK_AT = "2026-08-16T00:00:00+05:30";
-export const BIRTHDAY_UNLOCK_ISO = BIRTHDAY_UNLOCK_AT;
-
-export const BIRTHDAY_PREVIEW_CODE = "vanilla-16";
-export const BIRTHDAY_PREVIEW_VALUE = BIRTHDAY_PREVIEW_CODE;
-export const BIRTHDAY_PREVIEW_TOKEN = BIRTHDAY_PREVIEW_CODE;
-export const BIRTHDAY_PREVIEW_SESSION_KEY =
-  "vanillaBirthdayPreviewSession";
-
 export const friendProfile = {
   name: "Vanilla Tequila",
   birthday: "16 Aug 2026",
@@ -50,88 +41,20 @@ export const birthdayFeatures = [
   },
 ];
 
-function previewQueryIsValid() {
-  if (typeof window === "undefined") return false;
-
-  const params = new URLSearchParams(window.location.search);
-
-  const previewValue = params.get("preview");
-
-  return (
-    previewValue === BIRTHDAY_PREVIEW_CODE ||
-    previewValue === BIRTHDAY_PREVIEW_VALUE ||
-    previewValue === "1" ||
-    params.get("token") === BIRTHDAY_PREVIEW_TOKEN
-  );
-}
-
-export function enableBirthdayPreviewSession() {
-  if (typeof window === "undefined") return;
-
-  try {
-    window.sessionStorage.setItem(
-      BIRTHDAY_PREVIEW_SESSION_KEY,
-      "true"
-    );
-  } catch {
-    // Preview still works on the current URL if session storage is blocked.
-  }
-}
-
-export function disableBirthdayPreviewSession() {
-  if (typeof window === "undefined") return;
-
-  try {
-    window.sessionStorage.removeItem(BIRTHDAY_PREVIEW_SESSION_KEY);
-  } catch {
-    // Nothing else is required.
-  }
-}
-
-function hasBirthdayPreviewSession() {
-  if (typeof window === "undefined") return false;
-
-  try {
-    return (
-      window.sessionStorage.getItem(BIRTHDAY_PREVIEW_SESSION_KEY) ===
-      "true"
-    );
-  } catch {
-    return false;
-  }
-}
-
+// The preserved project is intentionally unlocked.
+// The original 2026 date lock and preview flow live in the archived OG build.
 export function getBirthdayAccess() {
-  const unlockTime = new Date(BIRTHDAY_UNLOCK_AT).getTime();
-  const nowTime = Date.now();
-  const unlockedByDate = nowTime >= unlockTime;
-  const validPreviewQuery = previewQueryIsValid();
-
-  if (validPreviewQuery) {
-    enableBirthdayPreviewSession();
-  }
-
-  const previewMode = validPreviewQuery || hasBirthdayPreviewSession();
-
   return {
-    unlockedByDate,
-    previewMode,
-    canSeeBirthdayUpdate: unlockedByDate || previewMode,
-    canEnterBirthdayWorld: unlockedByDate || previewMode,
-    unlockDate: new Date(BIRTHDAY_UNLOCK_AT),
+    unlockedByDate: true,
+    previewMode: false,
+    canSeeBirthdayUpdate: true,
+    canEnterBirthdayWorld: true,
+    unlockDate: null,
   };
 }
 
 export default {
-  BIRTHDAY_UNLOCK_AT,
-  BIRTHDAY_UNLOCK_ISO,
-  BIRTHDAY_PREVIEW_CODE,
-  BIRTHDAY_PREVIEW_VALUE,
-  BIRTHDAY_PREVIEW_TOKEN,
-  BIRTHDAY_PREVIEW_SESSION_KEY,
   friendProfile,
   birthdayFeatures,
-  enableBirthdayPreviewSession,
-  disableBirthdayPreviewSession,
   getBirthdayAccess,
 };

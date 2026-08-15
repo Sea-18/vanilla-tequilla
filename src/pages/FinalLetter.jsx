@@ -52,11 +52,7 @@ export default function FinalLetter() {
       wait(2100),
     ]);
 
-    navigate(
-      previewMode
-        ? "/meme-mirror?preview=vanilla-16"
-        : "/meme-mirror"
-    );
+    navigate("/meme-mirror");
   }
 
   if (!isComplete && !previewMode) {

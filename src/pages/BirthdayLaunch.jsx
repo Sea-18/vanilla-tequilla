@@ -1,27 +1,9 @@
 import { Link } from "react-router-dom";
-import BirthdayCountdown from "../components/BirthdayCountdown";
-import useBirthdayCountdown from "../hooks/useBirthdayCountdown";
-import {
-  BIRTHDAY_PREVIEW_VALUE,
-  getBirthdayAccess,
-} from "../birthdayConfig";
 import "../styles/birthdayLaunch.css";
 
 export default function BirthdayLaunch() {
-  const { isUnlocked } = useBirthdayCountdown();
-  const { previewMode, canEnterBirthdayWorld } = getBirthdayAccess();
-  const canOpen = isUnlocked || canEnterBirthdayWorld;
-
-  const openingLink = previewMode
-    ? `/birthday-preview?opening=1&preview=${BIRTHDAY_PREVIEW_VALUE}`
-    : "/birthday-preview?opening=1";
-
   return (
-    <main
-      className={`birthday-launch-page ${
-        canOpen ? "is-ready" : "is-waiting"
-      }`}
-    >
+    <main className="birthday-launch-page is-ready">
       <div className="birthday-launch-confetti" aria-hidden="true">
         <i />
         <i />
@@ -34,51 +16,23 @@ export default function BirthdayLaunch() {
       </div>
 
       <section className="birthday-launch-card">
-        {previewMode && !isUnlocked && (
-          <div className="birthday-launch-preview-badge">
-            Private birthday preview
-          </div>
-        )}
-
         <div className="birthday-launch-gift" aria-hidden="true">
-          {canOpen ? "💌" : "🎁"}
+          💌
         </div>
 
-        <p className="birthday-launch-eyebrow">
-          {canOpen ? "THE WAIT IS OVER" : "A LITTLE SOMETHING IS WAITING"}
-        </p>
+        <p className="birthday-launch-eyebrow">A LITTLE SOMETHING IS READY</p>
 
-        <h1>
-          {canOpen
-            ? "Your birthday world is ready"
-            : "Not yet, Vanilla Tequila…"}
-        </h1>
+        <h1>Your birthday world is ready</h1>
 
         <p className="birthday-launch-copy">
-          {canOpen
-            ? "The door is finally open. There is one letter waiting for you before everything else begins."
-            : "The stars are still arranging the lights, the roses, the music, and a few questionable surprises."}
+          The door is open. There is one letter waiting for you before
+          everything else begins.
         </p>
 
-        <BirthdayCountdown />
-
-        {!canOpen && (
-          <time dateTime="2026-08-16T00:00:00+05:30">
-            Unlocking 16 August 2026 · 12:00 AM IST
-          </time>
-        )}
-
-        {canOpen ? (
-          <Link className="birthday-launch-open" to={openingLink}>
-            <span>Open your birthday surprise</span>
-            <i aria-hidden="true">→</i>
-          </Link>
-        ) : (
-          <div className="birthday-launch-sealed" aria-disabled="true">
-            <span>🔒</span>
-            <p>This door will open on its own when the countdown ends.</p>
-          </div>
-        )}
+        <Link className="birthday-launch-open" to="/birthday-preview?opening=1">
+          <span>Open your birthday surprise</span>
+          <i aria-hidden="true">→</i>
+        </Link>
 
         <Link className="birthday-launch-home" to="/">
           ← back to the cozy corner

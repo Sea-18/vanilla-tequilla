@@ -1,39 +1,36 @@
-VANILLA TEQUILA — CURRENT PROJECT GUIDE
+VANILLA TEQUILA — PRESERVED PROJECT GUIDE
+
+Purpose
+- This is the finished reusable project.
+- The 2026 birthday countdown and homepage teaser are intentionally gone.
+- The birthday world remains intact for future personalisation.
+- Meme Mirror and Real Photocards were not redesigned or rewritten.
 
 Run locally
-1. Open the inner vanilla-tequilla folder in VS Code.
-2. Run: npm install
-3. Run: npm run dev
-4. Open: http://localhost:5173
+1. Open the project folder in VS Code.
+2. Run: npm ci
+3. Run: npm run check
+4. Run: npm run dev
+5. Open: http://localhost:5173
 
-Private birthday preview
-- Full entry flow:
-  http://localhost:5173/?preview=vanilla-16
-- Birthday Preview directly:
-  http://localhost:5173/birthday-preview?preview=vanilla-16
-- Meme Mirror directly:
-  http://localhost:5173/meme-mirror?preview=vanilla-16
+Future personalisation
+- Letters/story: src/data/birthdayPersonalization.js
+- Photocards: src/pages/BirthdayPhotocards.jsx
+- Playlist: src/data/birthdayPlaylist.js
+- Meme Mirror: src/data/memeMirrorReactions.js
+- Mood page: src/pages/ChooseMood.jsx
+- White Roses: src/pages/WhiteRoses.jsx
+- Memory Wall: src/data/memories.js
+- Secret messages: src/data/secretMessages.js
+- Voicemails: src/data/voicemails.js
+- Comfort cat: src/data/catComforts.js
+- Profile details: src/birthdayConfig.js
 
-Before every Git checkpoint
-1. Run: npm run check
-2. Run: git status
-3. Run: git add .
-4. Run: git commit -m "your checkpoint message"
-5. Run: git push origin main
+Original build
+- The original 2026 birthday build is archived separately.
+- Do not use the archived build as the future working copy unless you specifically want the exact 2026 state.
 
-Production
-- Build command: npm run build
-- Output folder: dist
-- Vercel uses vercel.json for SPA routing and camera permissions.
-- Camera access works on localhost and HTTPS deployments.
-
-Do not include these in future backup ZIP files
-- node_modules
-- dist
-- .git
-
-The main personalisation files are:
-- src/data/birthdayPersonalization.js
-- src/data/movieSceneEasterEggs.js
-- src/pages/BirthdayPhotocards.jsx
-- src/data/memeMirrorReactions.js
+Deployment
+- npm run build
+- Deploy the generated dist folder with the existing Vercel configuration.
+- Meme Mirror requires HTTPS/localhost camera permission.
